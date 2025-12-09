@@ -1,0 +1,580 @@
+/**
+ * KROT AI Custom Styles
+ * Landing page for 1safety.ru
+ *
+ * Uses Bootstrap 5 utilities where possible.
+ * Custom CSS only for: colors, gradients, animations, and branding.
+ */
+
+/* ==========================================================================
+   CSS Custom Properties (Design Tokens)
+   ========================================================================== */
+
+:root {
+  /* Primary Colors */
+  --krotai-dark: #0f172a;
+  --krotai-dark-lighter: #1e293b;
+  --krotai-slate: #334155;
+
+  /* Accent Colors */
+  --krotai-accent: #06b6d4;
+  --krotai-accent-light: #22d3ee;
+  --krotai-accent-glow: rgba(6, 182, 212, 0.4);
+
+  /* Purple Accent */
+  --krotai-purple: #8b5cf6;
+  --krotai-purple-light: #a78bfa;
+  --krotai-purple-glow: rgba(139, 92, 246, 0.4);
+
+  /* Gradients */
+  --krotai-gradient-accent: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  --krotai-gradient-hero: linear-gradient(160deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+
+  /* Text */
+  --krotai-text: #f8fafc;
+  --krotai-text-muted: #94a3b8;
+
+  /* Misc */
+  --krotai-border: rgba(148, 163, 184, 0.2);
+  --krotai-card-bg: rgba(30, 41, 59, 0.8);
+
+  /* Border Radius System */
+  --krotai-radius-sm: 8px;    /* inner elements, step numbers */
+  --krotai-radius-md: 12px;   /* buttons, pills, badges, inputs */
+  --krotai-radius-lg: 16px;   /* cards, modals */
+  --krotai-radius-pill: 50px; /* fully rounded pills */
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+/* Utility: Gradient Text */
+.text-gradient,
+#hero h1 .highlight {
+  background: var(--krotai-gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Utility: Accent Color */
+.text-accent {
+  color: var(--krotai-accent) !important;
+}
+
+/* ==========================================================================
+   Preloader
+   ========================================================================== */
+
+#preloader {
+  background: var(--krotai-dark);
+}
+
+#preloader:before {
+  border-color: var(--krotai-dark-lighter);
+  border-top-color: var(--krotai-accent);
+}
+
+/* ==========================================================================
+   Header / Navigation
+   ========================================================================== */
+
+#header {
+  background: transparent;
+  transition: all 0.4s ease;
+}
+
+#header.header-scrolled {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+#header .logo a {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  background: var(--krotai-gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar a:hover,
+.navbar .active,
+.navbar li:hover > a {
+  color: var(--krotai-accent);
+}
+
+.navbar .getstarted {
+  background: var(--krotai-accent);
+  border: 2px solid var(--krotai-accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: var(--krotai-radius-md);
+  transition: all 0.3s ease;
+}
+
+.navbar .getstarted:hover {
+  background: var(--krotai-accent-light);
+  border-color: var(--krotai-accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px var(--krotai-accent-glow);
+}
+
+.navbar-mobile {
+  background: rgba(15, 23, 42, 0.98);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+#hero {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--krotai-gradient-hero);
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+
+/* Animated Background Glows */
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(ellipse at center, var(--krotai-accent-glow) 0%, transparent 70%);
+  opacity: 0.4;
+  animation: pulse-glow 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, var(--krotai-purple-glow) 0%, transparent 70%);
+  opacity: 0.3;
+  animation: pulse-glow 10s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.5; }
+}
+
+/* Grid Pattern */
+#hero .hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+#hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero Text Styles */
+#hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--krotai-text);
+  letter-spacing: -0.5px;
+}
+
+#hero .hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--krotai-text-muted);
+  max-width: 540px;
+}
+
+/* Hero Badge (Сколково) */
+#hero .hero-badge {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  color: var(--krotai-accent);
+  padding: 8px 16px;
+  border-radius: var(--krotai-radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+#hero .hero-badge i {
+  font-size: 16px;
+}
+
+/* CTA Buttons - Override Bootstrap */
+#hero .btn-primary {
+  background: var(--krotai-accent);
+  border-color: var(--krotai-accent);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: var(--krotai-radius-md);
+  transition: all 0.3s ease;
+}
+
+#hero .btn-primary:hover {
+  background: var(--krotai-accent-light);
+  border-color: var(--krotai-accent-light);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px var(--krotai-accent-glow);
+}
+
+#hero .btn-outline-light {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: var(--krotai-radius-md);
+  border-width: 2px;
+  transition: all 0.3s ease;
+}
+
+#hero .btn-outline-light:hover {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: var(--krotai-purple);
+  color: var(--krotai-purple-light);
+  transform: translateY(-3px);
+}
+
+/* Trust Trigger */
+#hero .hero-trigger {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid var(--krotai-border);
+  backdrop-filter: blur(10px);
+  border-radius: var(--krotai-radius-md) !important;
+}
+
+#hero .trigger-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--krotai-gradient-accent);
+  border-radius: var(--krotai-radius-sm) !important;
+}
+
+#hero .trigger-icon i {
+  color: var(--krotai-dark);
+  font-size: 20px;
+}
+
+/* Stats */
+#hero .hero-stat-value {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Hero Visual (Card + Pills)
+   ========================================================================== */
+
+#hero .hero-visual {
+  padding: 20px 0;
+}
+
+/* Hero Card */
+#hero .hero-card {
+  background: var(--krotai-card-bg);
+  border: 1px solid var(--krotai-border);
+  backdrop-filter: blur(20px);
+  border-radius: var(--krotai-radius-lg) !important;
+}
+
+/* Time Badge (floating above card) */
+#hero .time-badge {
+  top: -20px;
+  right: -20px;
+  background: var(--krotai-card-bg);
+  border: 1px solid var(--krotai-border);
+  padding: 10px 16px;
+  border-radius: var(--krotai-radius-md);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  animation: float-right 5s ease-in-out infinite;
+}
+
+#hero .time-badge i {
+  font-size: 20px;
+}
+
+/* Card Icon */
+#hero .hero-card-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--krotai-gradient-accent);
+  flex-shrink: 0;
+  border-radius: var(--krotai-radius-sm) !important;
+}
+
+#hero .hero-card-icon i {
+  font-size: 22px;
+  color: var(--krotai-dark);
+}
+
+/* Status Badge */
+#hero .status-dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Hero Steps */
+#hero .hero-step {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  border-radius: var(--krotai-radius-md) !important;
+}
+
+#hero .hero-step:hover {
+  border-color: rgba(6, 182, 212, 0.3);
+  background: rgba(6, 182, 212, 0.05);
+}
+
+#hero .hero-step.active {
+  border-color: var(--krotai-accent);
+  background: rgba(6, 182, 212, 0.1);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+}
+
+#hero .hero-step-number {
+  width: 32px;
+  height: 32px;
+  background: var(--krotai-slate);
+  color: var(--krotai-text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+#hero .hero-step.active .hero-step-number,
+#hero .hero-step:hover .hero-step-number {
+  background: var(--krotai-accent);
+  color: var(--krotai-dark);
+}
+
+/* Feature Pills (floating elements) */
+#hero .hero-pill {
+  background: var(--krotai-card-bg);
+  border: 1px solid var(--krotai-border);
+  padding: 12px 16px;
+  border-radius: var(--krotai-radius-md);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+#hero .hero-pill-left {
+  left: -30px;
+  top: -60px;
+  animation: float-left 6s ease-in-out infinite;
+}
+
+#hero .hero-pill-right {
+  right: -40px;
+  bottom: 60px;
+  animation: float-right 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+@keyframes float-left {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-10px) translateY(-5px); }
+}
+
+@keyframes float-right {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(10px) translateY(-10px); }
+}
+
+#hero .pill-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--krotai-gradient-accent);
+  border-radius: var(--krotai-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#hero .pill-icon i {
+  font-size: 20px;
+  color: var(--krotai-dark);
+}
+
+#hero .pill-icon-purple {
+  background: linear-gradient(135deg, var(--krotai-purple) 0%, var(--krotai-purple-light) 100%);
+}
+
+#hero .pill-text span {
+  color: var(--krotai-text);
+  font-size: 14px;
+}
+
+/* Scroll Indicator */
+#hero .scroll-indicator {
+  bottom: 30px;
+}
+
+#hero .scroll-arrow {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--krotai-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounce 2s infinite;
+  transition: all 0.3s ease;
+}
+
+#hero .scroll-arrow i {
+  color: var(--krotai-text-muted);
+  font-size: 20px;
+}
+
+#hero .scroll-indicator a:hover .scroll-arrow {
+  border-color: var(--krotai-accent);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+#hero .scroll-indicator a:hover .scroll-arrow i {
+  color: var(--krotai-accent);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(8px); }
+  60% { transform: translateY(4px); }
+}
+
+/* ==========================================================================
+   Hero Responsive
+   ========================================================================== */
+
+@media (max-width: 1199px) {
+  #hero .hero-pill-left {
+    left: -20px;
+    top: -55px;
+  }
+  #hero .hero-pill-right {
+    right: -20px;
+    bottom: 40px;
+  }
+  #hero .time-badge {
+    right: -10px;
+    top: -25px;
+  }
+}
+
+@media (max-width: 991px) {
+  #hero {
+    padding: 100px 0 60px;
+    min-height: auto;
+  }
+
+  #hero .hero-content {
+    text-align: center;
+  }
+
+  #hero .hero-subtitle {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #hero .hero-cta {
+    justify-content: center;
+  }
+
+  #hero .hero-trigger {
+    margin: 0 auto;
+  }
+
+  #hero .hero-stats {
+    justify-content: center;
+  }
+
+  #hero .hero-visual {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  #hero .scroll-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  #hero .btn-lg {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+
+  #hero .time-badge {
+    top: -10px;
+    right: 10px;
+    padding: 6px 10px;
+  }
+
+  #hero .time-badge i {
+    font-size: 16px;
+  }
+
+  #hero .time-badge span {
+    font-size: 13px;
+  }
+
+  #hero .time-badge small {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   Back to Top Button
+   ========================================================================== */
+
+.back-to-top {
+  background: var(--krotai-accent);
+  border-radius: var(--krotai-radius-md);
+}
+
+.back-to-top:hover {
+  background: var(--krotai-accent-light);
+}

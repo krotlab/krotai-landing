@@ -1,20 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Arsha Bootstrap Template - Index</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>KROT AI — Расследование инцидентов за минуты | 1Safety.ru</title>
+  <meta name="description" content="KROT AI — ИИ-платформа для цифрового расследования происшествий. Проводит интервью, находит причины и формирует отчёт, экономя время и деньги компании.">
+  <meta name="keywords" content="KROT AI, расследование инцидентов, ИИ, HSE, промышленная безопасность, охрана труда, автоматизация">
+  <meta name="author" content="KROT AI">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://1safety.ru/">
+  <meta property="og:title" content="KROT AI — Расследование инцидентов за минуты">
+  <meta property="og:description" content="ИИ-платформа, которая проводит интервью, находит причины и формирует отчёт.">
+  <meta property="og:image" content="assets/img/og-image.png">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Jost:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
@@ -28,50 +38,27 @@
   <!-- Template Main CSS File -->
   <link href="assets/css/style.css" rel="stylesheet">
 
-  <!-- =======================================================
-  * Template Name: Arsha - v4.3.0
-  * Template URL: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <!-- KROT AI Custom Styles -->
+  <link href="assets/css/krotai.css" rel="stylesheet">
 </head>
 
 <body>
 
   <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top ">
+  <header id="header" class="fixed-top">
     <div class="container d-flex align-items-center">
 
-      <h1 class="logo me-auto"><a href="index.html">Arsha</a></h1>
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <!-- <a href="index.html" class="logo me-auto"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+      <h1 class="logo me-auto"><a href="index.html">KROT AI</a></h1>
 
       <nav id="navbar" class="navbar">
         <ul>
-          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li><a class="nav-link scrollto" href="#about">About</a></li>
-          <li><a class="nav-link scrollto" href="#services">Services</a></li>
-          <li><a class="nav-link   scrollto" href="#portfolio">Portfolio</a></li>
-          <li><a class="nav-link scrollto" href="#team">Team</a></li>
-          <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="#">Drop Down 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a>
-                <ul>
-                  <li><a href="#">Deep Drop Down 1</a></li>
-                  <li><a href="#">Deep Drop Down 2</a></li>
-                  <li><a href="#">Deep Drop Down 3</a></li>
-                  <li><a href="#">Deep Drop Down 4</a></li>
-                  <li><a href="#">Deep Drop Down 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Drop Down 2</a></li>
-              <li><a href="#">Drop Down 3</a></li>
-              <li><a href="#">Drop Down 4</a></li>
-            </ul>
-          </li>
-          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
-          <li><a class="getstarted scrollto" href="#about">Get Started</a></li>
+          <li><a class="nav-link scrollto active" href="#hero">Главная</a></li>
+          <li><a class="nav-link scrollto" href="#about">О продукте</a></li>
+          <li><a class="nav-link scrollto" href="#services">Возможности</a></li>
+          <li><a class="nav-link scrollto" href="#pricing">Пакеты</a></li>
+          <li><a class="nav-link scrollto" href="#faq">FAQ</a></li>
+          <li><a class="nav-link scrollto" href="#contact">Контакты</a></li>
+          <li><a class="getstarted scrollto rounded-pill" href="#contact">Запросить пилот</a></li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
@@ -81,21 +68,153 @@
 
   <!-- ======= Hero Section ======= -->
   <section id="hero" class="d-flex align-items-center">
+    <!-- Background Pattern -->
+    <div class="hero-bg-pattern"></div>
 
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-6 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-2 order-lg-1" data-aos="fade-up" data-aos-delay="200">
-          <h1>Better Solutions For Your Business</h1>
-          <h2>We are team of talented designers making websites with Bootstrap</h2>
-          <div class="d-flex justify-content-center justify-content-lg-start">
-            <a href="#about" class="btn-get-started scrollto">Get Started</a>
-            <a href="https://www.youtube.com/watch?v=jDDaplaOz7Q" class="glightbox btn-watch-video"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>
+    <div class="container position-relative">
+      <div class="row align-items-center gy-5">
+        <!-- Hero Content -->
+        <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right" data-aos-duration="1000">
+          <div class="hero-content">
+            <!-- Badge -->
+            <div class="hero-badge d-inline-flex align-items-center gap-2 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <i class="bi bi-lightning-charge-fill"></i>
+              <span>Резидент Сколково</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="mb-4" data-aos="fade-up" data-aos-delay="200">
+              Расследование инцидента за <span class="highlight">минуты</span>, а не недели
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="hero-subtitle mb-4" data-aos="fade-up" data-aos-delay="300">
+              ИИ-платформа, которая проводит интервью, находит причины и формирует отчёт, экономя время экспертов и деньги компании
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-cta d-flex flex-column gap-3 mb-4" data-aos="fade-up" data-aos-delay="400">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="#contact" class="btn btn-primary btn-lg rounded-pill d-inline-flex align-items-center gap-2 scrollto">
+                  Запросить пилот
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn btn-outline-light btn-lg rounded-pill d-inline-flex align-items-center gap-2 scrollto">
+                  <i class="bi bi-play-circle"></i>
+                  Смотреть демо
+                </a>
+              </div>
+              <div class="hero-cta-note d-flex align-items-center gap-2 mt-2">
+                <i class="bi bi-gift text-accent"></i>
+                <span class="text-muted small"><strong class="text-white">Первые 1-3 кейса</strong> — бесплатно в тестовом формате</span>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero-stats d-flex flex-wrap gap-4 gap-lg-5 pt-4 border-top border-secondary" data-aos="fade-up" data-aos-delay="600">
+              <div class="hero-stat">
+                <div class="hero-stat-value h2 mb-1"><span class="text-gradient">10x</span></div>
+                <div class="hero-stat-label text-muted small">Быстрее расследование</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-value h2 mb-1"><span class="text-gradient">3</span></div>
+                <div class="hero-stat-label text-muted small">Уровня глубины причин</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-value h2 mb-1"><span class="text-gradient">100%</span></div>
+                <div class="hero-stat-label text-muted small">On-premise решение</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-in" data-aos-delay="200">
-          <img src="assets/img/hero-img.png" class="img-fluid animated" alt="">
+
+        <!-- Hero Visual -->
+        <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+          <div class="hero-visual position-relative">
+            <!-- Feature Pills - Left side -->
+            <div class="hero-pill hero-pill-left d-none d-lg-flex align-items-center gap-2 position-absolute" data-aos="fade-right" data-aos-delay="600">
+              <div class="pill-icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <div class="pill-text">
+                <span class="fw-semibold">On-premise</span>
+                <small class="d-block text-muted">данные на вашем сервере</small>
+              </div>
+            </div>
+
+            <!-- Main Card -->
+            <div class="hero-card shadow-lg rounded-4 p-4 position-relative">
+              <!-- Time Badge - Top Right -->
+              <div class="time-badge position-absolute d-flex align-items-center gap-2">
+                <i class="bi bi-clock-history text-accent"></i>
+                <div>
+                  <span class="fw-bold text-white">2 часа</span>
+                  <small class="d-block text-muted">вместо 2 недель</small>
+                </div>
+              </div>
+
+              <!-- Card Header -->
+              <div class="hero-card-header d-flex align-items-center gap-3 mb-4 pb-3 border-bottom border-secondary">
+                <div class="hero-card-icon d-flex align-items-center justify-content-center rounded-3">
+                  <i class="bi bi-search"></i>
+                </div>
+                <div class="hero-card-title flex-grow-1">
+                  <h4 class="h6 mb-1 text-white">Расследование #247</h4>
+                  <span class="small text-muted">Производственный инцидент</span>
+                </div>
+                <span class="badge bg-success-subtle text-success d-flex align-items-center gap-1">
+                  <span class="status-dot"></span>
+                  Завершено
+                </span>
+              </div>
+
+              <!-- Steps Preview -->
+              <div class="hero-steps d-flex flex-column gap-2">
+                <div class="hero-step d-flex align-items-center gap-3 p-3 rounded-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">1</div>
+                  <div class="hero-step-content">
+                    <h5 class="small fw-semibold mb-0 text-white">Загрузка документов</h5>
+                    <p class="small text-muted mb-0">Акты, регламенты, показания</p>
+                  </div>
+                </div>
+                <div class="hero-step d-flex align-items-center gap-3 p-3 rounded-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">2</div>
+                  <div class="hero-step-content">
+                    <h5 class="small fw-semibold mb-0 text-white">ИИ-интервью участников</h5>
+                    <p class="small text-muted mb-0">Адаптивные вопросы по контексту</p>
+                  </div>
+                </div>
+                <div class="hero-step active d-flex align-items-center gap-3 p-3 rounded-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">3</div>
+                  <div class="hero-step-content">
+                    <h5 class="small fw-semibold mb-0 text-white">Дерево причин (3 уровня)</h5>
+                    <p class="small text-muted mb-0">Ишикава, 5 Why — автоматически</p>
+                  </div>
+                </div>
+                <div class="hero-step d-flex align-items-center gap-3 p-3 rounded-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">4</div>
+                  <div class="hero-step-content">
+                    <h5 class="small fw-semibold mb-0 text-white">Готовый отчёт</h5>
+                    <p class="small text-muted mb-0">По стандарту компании</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature Pills - Right side -->
+            <div class="hero-pill hero-pill-right d-none d-lg-flex align-items-center gap-2 position-absolute" data-aos="fade-left" data-aos-delay="700">
+              <div class="pill-icon pill-icon-purple">
+                <i class="bi bi-diagram-3"></i>
+              </div>
+              <div class="pill-text">
+                <span class="fw-semibold">3-й уровень</span>
+                <small class="d-block text-muted">глубины анализа</small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
     </div>
 
   </section><!-- End Hero -->
