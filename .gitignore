@@ -3,10 +3,14 @@
 .vscode/
 *.swp
 *.swo
+*.sublime-project
+*.sublime-workspace
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
+.directory
 
 # Logs
 *.log
@@ -22,11 +26,31 @@ build/
 # Temporary files
 *.tmp
 *.temp
+*~
 
 # Environment files
 .env
 .env.local
 .env.*.local
+
+# MCP / Playwright
+.playwright-mcp/
+
+# Cache
+.cache/
+*.sass-cache/
+
+# Python (PyCharm project)
+__pycache__/
+*.py[cod]
+.Python
+*.so
+venv/
+.venv/
+
+# Backups
+*.bak
+*.backup
 
 # Documentation (except README)
 *.md
