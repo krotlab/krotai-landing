@@ -1,41 +1,50 @@
 <?php
-  /**
-  * Requires the "PHP Email Form" library
-  * The "PHP Email Form" library is available only in the pro version of the template
-  * The library should be uploaded to: vendor/php-email-form/php-email-form.php
-  * For more info and help: https://bootstrapmade.com/php-email-form/
-  */
+/**
+ * KROT AI Contact Form Handler
+ *
+ * IMPORTANT: This form is currently DISABLED for security reasons.
+ * The original implementation had critical security vulnerabilities:
+ * - No input sanitization (XSS risk)
+ * - No email validation (Header Injection risk)
+ * - No CSRF protection
+ * - No rate limiting
+ *
+ * Before enabling, implement proper security measures.
+ * See: audit/04-SECURITY-AUDIT.md for details.
+ */
 
-  // Replace contact@example.com with your real receiving email address
-  $receiving_email_address = 'contact@example.com';
+// Form is disabled
+http_response_code(503);
+header('Content-Type: application/json');
+echo json_encode([
+    'error' => true,
+    'message' => 'Форма временно недоступна. Пожалуйста, свяжитесь с нами по email: info@1safety.ru'
+]);
+exit;
 
-  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+// ============================================================================
+// ORIGINAL CODE (DISABLED - DO NOT USE WITHOUT SECURITY FIXES)
+// ============================================================================
+/*
+$receiving_email_address = 'contact@example.com';
+
+if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
     include( $php_email_form );
-  } else {
+} else {
     die( 'Unable to load the "PHP Email Form" Library!');
-  }
+}
 
-  $contact = new PHP_Email_Form;
-  $contact->ajax = true;
-  
-  $contact->to = $receiving_email_address;
-  $contact->from_name = $_POST['name'];
-  $contact->from_email = $_POST['email'];
-  $contact->subject = $_POST['subject'];
+$contact = new PHP_Email_Form;
+$contact->ajax = true;
 
-  // Uncomment below code if you want to use SMTP to send emails. You need to enter your correct SMTP credentials
-  /*
-  $contact->smtp = array(
-    'host' => 'example.com',
-    'username' => 'example',
-    'password' => 'pass',
-    'port' => '587'
-  );
-  */
+$contact->to = $receiving_email_address;
+$contact->from_name = $_POST['name'];
+$contact->from_email = $_POST['email'];
+$contact->subject = $_POST['subject'];
 
-  $contact->add_message( $_POST['name'], 'From');
-  $contact->add_message( $_POST['email'], 'Email');
-  $contact->add_message( $_POST['message'], 'Message', 10);
+$contact->add_message( $_POST['name'], 'From');
+$contact->add_message( $_POST['email'], 'Email');
+$contact->add_message( $_POST['message'], 'Message', 10);
 
-  echo $contact->send();
-?>
+echo $contact->send();
+*/

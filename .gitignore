@@ -56,3 +56,6 @@ venv/
 *.md
 !README.md
 *.docx
+
+# Audit reports
+audit/
