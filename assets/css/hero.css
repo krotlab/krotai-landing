@@ -70,10 +70,10 @@
    ========================================================================== */
 
 #hero h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.5px;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 #hero h1 .highlight {
@@ -81,12 +81,30 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle underline glow effect */
+#hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--krot-gradient-accent);
+  opacity: 0.3;
+  border-radius: 4px;
+  z-index: -1;
+  transform: translateY(-4px);
 }
 
 #hero .hero-subtitle {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.6;
-  max-width: 540px;
+  font-size: clamp(1.0625rem, 2vw, 1.375rem);
+  line-height: 1.7;
+  max-width: 560px;
+  color: var(--bs-secondary-color);
 }
 
 /* ==========================================================================
@@ -121,150 +139,301 @@
 }
 
 /* ==========================================================================
-   Hero Visual (Card)
+   Bento Grid Layout
    ========================================================================== */
 
-#hero .hero-visual {
-  padding: 20px 0;
+#hero .hero-bento {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 1rem;
+  padding: 1rem 0;
 }
 
-#hero .hero-card {
-  background: var(--krot-glass-bg);
-  border: 1px solid var(--krot-glass-border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: var(--bs-border-radius-lg);
+/* Grid Placement */
+#hero .bento-main {
+  grid-column: 1;
+  grid-row: 1 / 4;
 }
 
-/* Time Badge (floating) */
-#hero .time-badge {
-  top: -20px;
-  right: -20px;
-  background: var(--krot-glass-bg);
-  border: 1px solid var(--krot-glass-border);
-  padding: 10px 16px;
-  border-radius: var(--bs-border-radius);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: var(--bs-box-shadow);
-  z-index: 10;
-  animation: float-badge 5s ease-in-out infinite;
+#hero .bento-time {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-@keyframes float-badge {
-  0%, 100% { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(10px) translateY(-10px); }
+#hero .bento-feature-1 {
+  grid-column: 2;
+  grid-row: 2;
 }
 
-/* Card Icon */
-#hero .hero-card-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--krot-gradient-accent);
-  flex-shrink: 0;
-  border-radius: var(--bs-border-radius-sm);
-}
-
-#hero .hero-card-icon i {
-  font-size: 22px;
-  color: var(--bs-body-bg);
+#hero .bento-feature-2 {
+  grid-column: 2;
+  grid-row: 3;
 }
 
 /* ==========================================================================
-   Hero Steps
+   Bento Card Base
    ========================================================================== */
 
-#hero .hero-step {
+#hero .bento-card {
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 1.5rem;
+  height: 100%;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all var(--krot-transition-base);
+}
+
+#hero .bento-card:hover {
+  border-color: rgba(var(--krot-accent-rgb), 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   Bento Card Variants
+   ========================================================================== */
+
+#hero .bento-card-accent {
+  background: linear-gradient(135deg,
+    rgba(var(--krot-accent-rgb), 0.15) 0%,
+    rgba(var(--krot-accent-rgb), 0.05) 100%);
+  border-color: rgba(var(--krot-accent-rgb), 0.3);
+}
+
+#hero .bento-card-accent:hover {
+  border-color: var(--krot-accent);
+  box-shadow: var(--krot-shadow-glow-accent);
+}
+
+#hero .bento-card-purple {
+  background: linear-gradient(135deg,
+    rgba(var(--krot-purple-rgb), 0.15) 0%,
+    rgba(var(--krot-purple-rgb), 0.05) 100%);
+  border-color: rgba(var(--krot-purple-rgb), 0.3);
+}
+
+#hero .bento-card-purple:hover {
+  border-color: var(--krot-purple);
+  box-shadow: var(--krot-shadow-glow-purple);
+}
+
+/* ==========================================================================
+   Bento Card Header
+   ========================================================================== */
+
+#hero .bento-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+#hero .bento-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--krot-gradient-accent);
+  border-radius: var(--bs-border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#hero .bento-icon i {
+  font-size: 1.5rem;
+  color: var(--bs-body-bg);
+}
+
+#hero .bento-title {
+  flex-grow: 1;
+}
+
+#hero .bento-title h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+#hero .bento-title span {
+  font-size: 0.875rem;
+}
+
+#hero .bento-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+}
+
+/* ==========================================================================
+   Bento Steps
+   ========================================================================== */
+
+#hero .bento-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#hero .bento-step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
   background: rgba(15, 23, 42, 0.5);
+  border-radius: var(--bs-border-radius);
   border: 1px solid transparent;
   transition: all var(--krot-transition-base);
-  border-radius: var(--bs-border-radius);
 }
 
-#hero .hero-step:hover {
+#hero .bento-step:hover,
+#hero .bento-step.active {
   border-color: rgba(var(--krot-accent-rgb), 0.3);
-  background: rgba(var(--krot-accent-rgb), 0.05);
+  background: rgba(var(--krot-accent-rgb), 0.1);
 }
 
-#hero .hero-step.active {
-  border-color: var(--bs-primary);
-  background: rgba(var(--krot-accent-rgb), 0.1);
+#hero .bento-step.active {
   box-shadow: 0 0 20px rgba(var(--krot-accent-rgb), 0.15);
 }
 
-#hero .hero-step-number {
+#hero .bento-step-number {
   width: 32px;
   height: 32px;
   background: var(--bs-tertiary-bg);
-  color: var(--bs-secondary-color);
+  border-radius: var(--bs-border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
   font-size: 0.875rem;
   flex-shrink: 0;
-  border-radius: var(--bs-border-radius-sm);
+  color: var(--bs-secondary-color);
   transition: all var(--krot-transition-base);
 }
 
-#hero .hero-step.active .hero-step-number,
-#hero .hero-step:hover .hero-step-number {
+#hero .bento-step.active .bento-step-number,
+#hero .bento-step:hover .bento-step-number {
   background: var(--bs-primary);
   color: var(--bs-body-bg);
 }
 
+#hero .bento-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+#hero .bento-step-content strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+#hero .bento-step-content small {
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+}
+
 /* ==========================================================================
-   Floating Pills
+   Bento Metric Card (Time)
    ========================================================================== */
 
-#hero .hero-pill {
-  background: var(--krot-glass-bg);
-  border: 1px solid var(--krot-glass-border);
-  padding: 0.75rem 1rem;
-  border-radius: var(--bs-border-radius);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: var(--bs-box-shadow);
-  z-index: 10;
+#hero .bento-time .bento-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 140px;
 }
 
-#hero .hero-pill-left {
-  left: -30px;
-  top: -60px;
-  animation: float-left 6s ease-in-out infinite;
+#hero .bento-time i {
+  font-size: 2rem;
+  color: var(--krot-accent);
+  margin-bottom: 0.5rem;
 }
 
-#hero .hero-pill-right {
-  right: -40px;
-  bottom: 60px;
-  animation: float-right 6s ease-in-out infinite;
-  animation-delay: 2s;
-}
-
-@keyframes float-left {
-  0%, 100% { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(-10px) translateY(-5px); }
-}
-
-@keyframes float-right {
-  0%, 100% { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(10px) translateY(-10px); }
-}
-
-#hero .pill-icon {
-  width: 40px;
-  height: 40px;
+#hero .bento-metric {
+  font-family: var(--krot-font-heading);
+  font-size: 2rem;
+  font-weight: 700;
   background: var(--krot-gradient-accent);
-  border-radius: var(--bs-border-radius-sm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
 }
 
-#hero .pill-icon i {
-  font-size: 20px;
-  color: var(--bs-body-bg);
-}
-
-#hero .pill-icon-purple {
-  background: linear-gradient(135deg, var(--krot-purple) 0%, var(--krot-purple-light) 100%);
-}
-
-#hero .pill-text span {
+#hero .bento-metric-label {
   font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+}
+
+/* ==========================================================================
+   Bento Feature Cards
+   ========================================================================== */
+
+#hero .bento-feature-1 .bento-card,
+#hero .bento-feature-2 .bento-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 120px;
+}
+
+#hero .bento-feature-1 i,
+#hero .bento-feature-2 i {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+#hero .bento-feature-1 i {
+  color: var(--krot-accent);
+}
+
+#hero .bento-feature-2 i {
+  color: var(--krot-purple);
+}
+
+#hero .bento-feature-1 strong,
+#hero .bento-feature-2 strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#hero .bento-feature-1 small,
+#hero .bento-feature-2 small {
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+}
+
+/* ==========================================================================
+   Bento Animations (Maximum Level)
+   ========================================================================== */
+
+@keyframes bento-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+#hero .bento-time {
+  animation: bento-float 6s ease-in-out infinite;
+}
+
+#hero .bento-feature-1 {
+  animation: bento-float 7s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+#hero .bento-feature-2 {
+  animation: bento-float 8s ease-in-out infinite;
+  animation-delay: 2s;
 }
 
 /* ==========================================================================
@@ -299,23 +468,6 @@
    Hero Responsive
    ========================================================================== */
 
-@media (max-width: 1199.98px) {
-  #hero .hero-pill-left {
-    left: -20px;
-    top: -55px;
-  }
-
-  #hero .hero-pill-right {
-    right: -20px;
-    bottom: 40px;
-  }
-
-  #hero .time-badge {
-    right: -10px;
-    top: -25px;
-  }
-}
-
 @media (max-width: 991.98px) {
   #hero {
     padding: 100px 0 60px;
@@ -340,9 +492,48 @@
     justify-content: center;
   }
 
-  #hero .hero-visual {
+  /* Bento Grid Tablet */
+  #hero .hero-bento {
     max-width: 500px;
     margin: 0 auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Bento Grid 2-column on small tablets */
+  #hero .hero-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  #hero .bento-main {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  #hero .bento-time {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  #hero .bento-feature-1 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  #hero .bento-feature-2 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  #hero .bento-time .bento-card {
+    flex-direction: row;
+    min-height: auto;
+    gap: 1rem;
+  }
+
+  #hero .bento-time i {
+    margin-bottom: 0;
   }
 }
 
@@ -352,22 +543,65 @@
     font-size: 0.9375rem;
   }
 
-  #hero .time-badge {
-    top: -10px;
-    right: 10px;
-    padding: 6px 10px;
+  /* Bento Grid Mobile Stack */
+  #hero .hero-bento {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    max-width: 100%;
   }
 
-  #hero .time-badge i {
-    font-size: 1rem;
+  #hero .bento-main,
+  #hero .bento-time,
+  #hero .bento-feature-1,
+  #hero .bento-feature-2 {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  #hero .time-badge span {
-    font-size: 0.8125rem;
+  #hero .bento-card {
+    padding: 1rem;
   }
 
-  #hero .time-badge small {
-    font-size: 0.6875rem;
+  #hero .bento-metric {
+    font-size: 1.5rem;
+  }
+
+  #hero .bento-step {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  #hero .bento-step-content strong {
+    font-size: 0.875rem;
+  }
+
+  #hero .bento-step-content small {
+    font-size: 0.75rem;
+  }
+
+  #hero .bento-time .bento-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: auto;
+    gap: 1rem;
+  }
+
+  #hero .bento-time i {
+    font-size: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  #hero .bento-feature-1 .bento-card,
+  #hero .bento-feature-2 .bento-card {
+    flex-direction: row;
+    align-items: center;
+    min-height: auto;
+    gap: 1rem;
+  }
+
+  #hero .bento-feature-1 i,
+  #hero .bento-feature-2 i {
+    margin-bottom: 0;
   }
 }
 
@@ -378,9 +612,13 @@
 @media (prefers-reduced-motion: reduce) {
   #hero::before,
   #hero::after,
-  #hero .time-badge,
-  #hero .hero-pill-left,
-  #hero .hero-pill-right {
+  #hero .bento-time,
+  #hero .bento-feature-1,
+  #hero .bento-feature-2 {
     animation: none;
+  }
+
+  #hero .bento-card:hover {
+    transform: none;
   }
 }

@@ -157,6 +157,18 @@
   --krot-grid-pattern:
     linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+
+  /* Bento Grid specific */
+  --krot-bento-gap: 1rem;
+  --krot-bento-radius: var(--bs-border-radius-lg);
+
+  /* Enhanced glass effect */
+  --krot-glass-blur-strong: 20px;
+  --krot-glass-bg-stronger: rgba(30, 41, 59, 0.9);
+
+  /* Subtle accent backgrounds */
+  --krot-accent-bg-subtle: rgba(6, 182, 212, 0.08);
+  --krot-purple-bg-subtle: rgba(139, 92, 246, 0.08);
 }
 
 /* ==========================================================================
