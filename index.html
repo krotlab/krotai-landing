@@ -136,7 +136,7 @@
             </div>
 
             <!-- Stats -->
-            <div class="hero-stats d-flex flex-wrap gap-4 gap-lg-5 pt-4 border-top border-secondary" data-aos="fade-up" data-aos-delay="600">
+            <div class="hero-stats d-flex flex-wrap gap-4 gap-lg-5" data-aos="fade-up" data-aos-delay="600">
               <div class="hero-stat">
                 <div class="h2 mb-1 font-heading"><span class="text-gradient">10x</span></div>
                 <div class="text-body-secondary small">Быстрее расследование</div>
@@ -153,85 +153,107 @@
           </div>
         </div>
 
-        <!-- Hero Visual - Bento Grid -->
+        <!-- Hero Visual - Product Demo Animation -->
         <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-          <div class="hero-bento">
+          <div class="hero-demo" id="heroDemo">
             <!-- Main Investigation Card -->
-            <div class="bento-item bento-main" data-aos="fade-up" data-aos-delay="200">
-              <div class="bento-card">
-                <!-- Card Header -->
-                <div class="bento-header">
-                  <div class="bento-icon">
-                    <i class="bi bi-search" aria-hidden="true"></i>
-                  </div>
-                  <div class="bento-title">
-                    <h4>Расследование #247</h4>
-                    <span class="text-body-secondary">Производственный инцидент</span>
-                  </div>
-                  <span class="badge bg-success-subtle text-success bento-badge">
-                    <span class="status-dot status-dot-success"></span>
-                    Завершено
-                  </span>
+            <div class="demo-card" data-aos="fade-up" data-aos-delay="200">
+              <!-- Card Header -->
+              <div class="demo-header">
+                <div class="demo-icon">
+                  <i class="bi bi-search" aria-hidden="true"></i>
                 </div>
+                <div class="demo-title">
+                  <h4>Расследование #247</h4>
+                  <span class="text-body-secondary">Производственный инцидент</span>
+                </div>
+                <span class="demo-status" data-status="progress">
+                  <span class="status-indicator"></span>
+                  <span class="status-text">В процессе</span>
+                </span>
+              </div>
 
-                <!-- All 4 Steps -->
-                <div class="bento-steps">
-                  <div class="bento-step">
-                    <div class="bento-step-number">1</div>
-                    <div class="bento-step-content">
-                      <strong>Загрузка документов</strong>
-                      <small>Акты, регламенты, показания</small>
-                    </div>
+              <!-- Progress Bar -->
+              <div class="demo-progress">
+                <div class="demo-progress-bar"></div>
+              </div>
+
+              <!-- Animated Steps -->
+              <div class="demo-steps">
+                <div class="demo-step" data-step="1">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">1</div>
+                    <div class="demo-step-line"></div>
                   </div>
-                  <div class="bento-step">
-                    <div class="bento-step-number">2</div>
-                    <div class="bento-step-content">
-                      <strong>ИИ-интервью участников</strong>
-                      <small>Адаптивные вопросы по контексту</small>
-                    </div>
+                  <div class="demo-step-content">
+                    <strong>Загрузка документов</strong>
+                    <small>Акты, регламенты, показания</small>
                   </div>
-                  <div class="bento-step active">
-                    <div class="bento-step-number">3</div>
-                    <div class="bento-step-content">
-                      <strong>Дерево причин (3 уровня)</strong>
-                      <small>Ишикава, 5 Why — автоматически</small>
-                    </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
                   </div>
-                  <div class="bento-step">
-                    <div class="bento-step-number">4</div>
-                    <div class="bento-step-content">
-                      <strong>Готовый отчёт</strong>
-                      <small>По стандарту компании</small>
-                    </div>
+                </div>
+                <div class="demo-step" data-step="2">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">2</div>
+                    <div class="demo-step-line"></div>
+                  </div>
+                  <div class="demo-step-content">
+                    <strong>ИИ-интервью участников</strong>
+                    <small>Адаптивные вопросы по контексту</small>
+                  </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                </div>
+                <div class="demo-step" data-step="3">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">3</div>
+                    <div class="demo-step-line"></div>
+                  </div>
+                  <div class="demo-step-content">
+                    <strong>Дерево причин (3 уровня)</strong>
+                    <small>Ишикава, 5 Why — автоматически</small>
+                  </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                </div>
+                <div class="demo-step" data-step="4">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">4</div>
+                  </div>
+                  <div class="demo-step-content">
+                    <strong>Готовый отчёт</strong>
+                    <small>По стандарту компании</small>
+                  </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Time Metric Card -->
-            <div class="bento-item bento-time" data-aos="fade-up" data-aos-delay="300">
-              <div class="bento-card bento-card-accent">
+            <!-- Floating Metrics -->
+            <div class="demo-metrics">
+              <!-- Time Metric -->
+              <div class="demo-metric demo-metric-time" data-aos="fade-up" data-aos-delay="400">
                 <i class="bi bi-clock-history" aria-hidden="true"></i>
-                <div class="bento-metric">2 часа</div>
-                <small class="bento-metric-label">вместо 2 недель</small>
+                <div class="demo-metric-value">2 часа</div>
+                <small>вместо 2 недель</small>
               </div>
-            </div>
 
-            <!-- On-premise Feature -->
-            <div class="bento-item bento-feature-1" data-aos="fade-up" data-aos-delay="400">
-              <div class="bento-card">
-                <i class="bi bi-shield-check" aria-hidden="true"></i>
-                <strong>On-premise</strong>
-                <small>Данные на вашем сервере</small>
-              </div>
-            </div>
-
-            <!-- Depth Level Feature -->
-            <div class="bento-item bento-feature-2" data-aos="fade-up" data-aos-delay="500">
-              <div class="bento-card bento-card-purple">
+              <!-- Depth Level -->
+              <div class="demo-metric demo-metric-depth" data-aos="fade-up" data-aos-delay="500">
                 <i class="bi bi-diagram-3" aria-hidden="true"></i>
-                <strong>3-й уровень</strong>
-                <small>Глубины анализа</small>
+                <div class="demo-metric-value">3 уровня</div>
+                <small>глубины анализа</small>
+              </div>
+
+              <!-- On-premise Badge -->
+              <div class="demo-badge" data-aos="fade-up" data-aos-delay="600">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span>On-premise</span>
               </div>
             </div>
           </div>

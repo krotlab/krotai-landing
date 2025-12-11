@@ -13,7 +13,7 @@
   background: transparent;
   position: relative;
   overflow: visible;
-  padding: 120px 0 80px;
+  padding: 100px 0 60px; /* Minimal padding for header clearance */
 }
 
 /* ==========================================================================
@@ -139,101 +139,41 @@
 }
 
 /* ==========================================================================
-   Bento Grid Layout
+   Product Demo Animation - Main Layout
    ========================================================================== */
 
-#hero .hero-bento {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: auto auto auto;
-  gap: 1rem;
+#hero .hero-demo {
+  position: relative;
   padding: 1rem 0;
 }
 
-/* Grid Placement */
-#hero .bento-main {
-  grid-column: 1;
-  grid-row: 1 / 4;
-}
-
-#hero .bento-time {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-#hero .bento-feature-1 {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-#hero .bento-feature-2 {
-  grid-column: 2;
-  grid-row: 3;
-}
-
 /* ==========================================================================
-   Bento Card Base
+   Demo Card - Main Container
    ========================================================================== */
 
-#hero .bento-card {
+#hero .demo-card {
   background: var(--krot-glass-bg);
   border: 1px solid var(--krot-glass-border);
-  border-radius: var(--bs-border-radius-lg);
+  border-radius: var(--bs-border-radius-xl);
   padding: 1.5rem;
-  height: 100%;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  transition: all var(--krot-transition-base);
-}
-
-#hero .bento-card:hover {
-  border-color: rgba(var(--krot-accent-rgb), 0.4);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
 }
 
 /* ==========================================================================
-   Bento Card Variants
+   Demo Header
    ========================================================================== */
 
-#hero .bento-card-accent {
-  background: linear-gradient(135deg,
-    rgba(var(--krot-accent-rgb), 0.15) 0%,
-    rgba(var(--krot-accent-rgb), 0.05) 100%);
-  border-color: rgba(var(--krot-accent-rgb), 0.3);
-}
-
-#hero .bento-card-accent:hover {
-  border-color: var(--krot-accent);
-  box-shadow: var(--krot-shadow-glow-accent);
-}
-
-#hero .bento-card-purple {
-  background: linear-gradient(135deg,
-    rgba(var(--krot-purple-rgb), 0.15) 0%,
-    rgba(var(--krot-purple-rgb), 0.05) 100%);
-  border-color: rgba(var(--krot-purple-rgb), 0.3);
-}
-
-#hero .bento-card-purple:hover {
-  border-color: var(--krot-purple);
-  box-shadow: var(--krot-shadow-glow-purple);
-}
-
-/* ==========================================================================
-   Bento Card Header
-   ========================================================================== */
-
-#hero .bento-header {
+#hero .demo-header {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--bs-border-color);
+  margin-bottom: 1rem;
 }
 
-#hero .bento-icon {
+#hero .demo-icon {
   width: 48px;
   height: 48px;
   background: var(--krot-gradient-accent);
@@ -244,123 +184,288 @@
   flex-shrink: 0;
 }
 
-#hero .bento-icon i {
+#hero .demo-icon i {
   font-size: 1.5rem;
   color: var(--bs-body-bg);
 }
 
-#hero .bento-title {
+#hero .demo-title {
   flex-grow: 1;
 }
 
-#hero .bento-title h4 {
+#hero .demo-title h4 {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
 }
 
-#hero .bento-title span {
+#hero .demo-title span {
   font-size: 0.875rem;
 }
 
-#hero .bento-badge {
+/* Demo Status Badge */
+#hero .demo-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--bs-border-radius-pill);
   font-size: 0.75rem;
-  padding: 0.375rem 0.75rem;
+  font-weight: 500;
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  color: var(--krot-accent);
+  border: 1px solid rgba(var(--krot-accent-rgb), 0.3);
+  transition: all 0.5s ease;
+}
+
+#hero .demo-status[data-status="complete"] {
+  background: rgba(var(--bs-success-rgb), 0.15);
+  color: var(--bs-success);
+  border-color: rgba(var(--bs-success-rgb), 0.3);
+}
+
+#hero .demo-status .status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: status-pulse 2s ease-in-out infinite;
 }
 
 /* ==========================================================================
-   Bento Steps
+   Demo Progress Bar
    ========================================================================== */
 
-#hero .bento-steps {
+#hero .demo-progress {
+  height: 3px;
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  border-radius: 2px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+#hero .demo-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+}
+
+/* Progress bar animation - controlled by .animating class */
+#hero .demo-progress-bar.animating {
+  animation: progress-fill 5s linear forwards;
+}
+
+@keyframes progress-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ==========================================================================
+   Demo Steps - Animated Timeline
+   ========================================================================== */
+
+#hero .demo-steps {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0;
 }
 
-#hero .bento-step {
+#hero .demo-step {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
-  padding: 1rem;
-  background: rgba(15, 23, 42, 0.5);
+  padding: 0.875rem 1rem;
+  background: transparent;
   border-radius: var(--bs-border-radius);
-  border: 1px solid transparent;
-  transition: all var(--krot-transition-base);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
 }
 
-#hero .bento-step:hover,
-#hero .bento-step.active {
-  border-color: rgba(var(--krot-accent-rgb), 0.3);
-  background: rgba(var(--krot-accent-rgb), 0.1);
+#hero .demo-step:hover {
+  background: rgba(var(--krot-accent-rgb), 0.05);
 }
 
-#hero .bento-step.active {
-  box-shadow: 0 0 20px rgba(var(--krot-accent-rgb), 0.15);
+/* Step Indicator (number + line) */
+#hero .demo-step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-#hero .bento-step-number {
+#hero .demo-step-number {
   width: 32px;
   height: 32px;
   background: var(--bs-tertiary-bg);
-  border-radius: var(--bs-border-radius-sm);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
   font-size: 0.875rem;
-  flex-shrink: 0;
   color: var(--bs-secondary-color);
-  transition: all var(--krot-transition-base);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
 }
 
-#hero .bento-step.active .bento-step-number,
-#hero .bento-step:hover .bento-step-number {
-  background: var(--bs-primary);
-  color: var(--bs-body-bg);
+#hero .demo-step-line {
+  width: 2px;
+  height: 24px;
+  background: var(--bs-tertiary-bg);
+  margin-top: 4px;
+  transition: all 0.4s ease;
 }
 
-#hero .bento-step-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
+#hero .demo-step:last-child .demo-step-line {
+  display: none;
 }
 
-#hero .bento-step-content strong {
+/* Step Content */
+#hero .demo-step-content {
+  flex-grow: 1;
+  padding-top: 4px;
+}
+
+#hero .demo-step-content strong {
+  display: block;
   font-size: 0.9375rem;
   font-weight: 600;
+  margin-bottom: 0.125rem;
+  transition: color 0.4s ease;
 }
 
-#hero .bento-step-content small {
+#hero .demo-step-content small {
   color: var(--bs-secondary-color);
   font-size: 0.8125rem;
+  transition: color 0.4s ease;
+}
+
+/* Step Status (checkmark) */
+#hero .demo-step-status {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.4s ease;
+  color: var(--bs-success);
+  margin-top: 4px;
+}
+
+#hero .demo-step-status i {
+  font-size: 1rem;
 }
 
 /* ==========================================================================
-   Bento Metric Card (Time)
+   Demo Step States
    ========================================================================== */
 
-#hero .bento-time .bento-card {
+/* Completed step */
+#hero .demo-step.completed .demo-step-number {
+  background: var(--bs-success);
+  color: var(--bs-body-bg);
+}
+
+#hero .demo-step.completed .demo-step-line {
+  background: var(--bs-success);
+}
+
+#hero .demo-step.completed .demo-step-status {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Active step */
+#hero .demo-step.active {
+  background: rgba(var(--krot-accent-rgb), 0.1);
+}
+
+#hero .demo-step.active .demo-step-number {
+  background: var(--bs-primary);
+  color: var(--bs-body-bg);
+  box-shadow: 0 0 0 4px rgba(var(--krot-accent-rgb), 0.2);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+#hero .demo-step.active .demo-step-content strong {
+  color: var(--bs-primary);
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(var(--krot-accent-rgb), 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(var(--krot-accent-rgb), 0.1); }
+}
+
+/* ==========================================================================
+   Demo Floating Metrics - Scattered Layout
+   ========================================================================== */
+
+#hero .demo-metrics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#hero .demo-metric,
+#hero .demo-badge {
+  pointer-events: auto;
+  position: absolute;
+}
+
+#hero .demo-metric {
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 1rem 1.25rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  min-height: 140px;
+  min-width: 130px;
+  transition: all var(--krot-transition-base);
 }
 
-#hero .bento-time i {
-  font-size: 2rem;
-  color: var(--krot-accent);
+/* Time metric - Top Right */
+#hero .demo-metric-time {
+  top: -90px;
+  right: -30px;
+}
+
+/* Depth metric - Bottom Right */
+#hero .demo-metric-depth {
+  bottom: 60px;
+  right: -100px;
+}
+
+#hero .demo-metric:hover {
+  border-color: rgba(var(--krot-accent-rgb), 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+#hero .demo-metric i {
+  font-size: 1.5rem;
   margin-bottom: 0.5rem;
 }
 
-#hero .bento-metric {
+#hero .demo-metric-time i {
+  color: var(--krot-accent);
+}
+
+#hero .demo-metric-depth i {
+  color: var(--krot-purple);
+}
+
+#hero .demo-metric-value {
   font-family: var(--krot-font-heading);
-  font-size: 2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   background: var(--krot-gradient-accent);
   -webkit-background-clip: text;
@@ -369,71 +474,106 @@
   line-height: 1.2;
 }
 
-#hero .bento-metric-label {
-  font-size: 0.875rem;
+#hero .demo-metric-depth .demo-metric-value {
+  background: linear-gradient(135deg, var(--krot-purple) 0%, var(--krot-purple-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+#hero .demo-metric small {
+  font-size: 0.75rem;
   color: var(--bs-secondary-color);
 }
 
-/* ==========================================================================
-   Bento Feature Cards
-   ========================================================================== */
-
-#hero .bento-feature-1 .bento-card,
-#hero .bento-feature-2 .bento-card {
+/* On-premise Badge - Bottom Left */
+#hero .demo-badge {
+  background: var(--krot-glass-bg);
+  border: 1px solid rgba(var(--bs-success-rgb), 0.3);
+  border-radius: var(--bs-border-radius-pill);
+  padding: 0.625rem 1rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.5rem;
-  min-height: 120px;
-}
-
-#hero .bento-feature-1 i,
-#hero .bento-feature-2 i {
-  font-size: 1.5rem;
-  margin-bottom: 0.25rem;
-}
-
-#hero .bento-feature-1 i {
-  color: var(--krot-accent);
-}
-
-#hero .bento-feature-2 i {
-  color: var(--krot-purple);
-}
-
-#hero .bento-feature-1 strong,
-#hero .bento-feature-2 strong {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-#hero .bento-feature-1 small,
-#hero .bento-feature-2 small {
-  color: var(--bs-secondary-color);
   font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--bs-success);
+  transition: all var(--krot-transition-base);
+  /* Position: Bottom Left */
+  bottom: -15px;
+  left: -40px;
+}
+
+#hero .demo-badge:hover {
+  border-color: var(--bs-success);
+  box-shadow: 0 5px 20px rgba(var(--bs-success-rgb), 0.2);
+}
+
+#hero .demo-badge i {
+  font-size: 1rem;
 }
 
 /* ==========================================================================
-   Bento Animations (Maximum Level)
+   Demo Floating Animations - Different directions for scattered effect
    ========================================================================== */
 
-@keyframes bento-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+@keyframes float-top-right {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(5px, -8px); }
 }
 
-#hero .bento-time {
-  animation: bento-float 6s ease-in-out infinite;
+@keyframes float-bottom-right {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, 6px); }
 }
 
-#hero .bento-feature-1 {
-  animation: bento-float 7s ease-in-out infinite;
+@keyframes float-bottom-left {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-6px, -5px); }
+}
+
+#hero .demo-metric-time {
+  animation: float-top-right 5s ease-in-out infinite;
+}
+
+#hero .demo-metric-depth {
+  animation: float-bottom-right 6s ease-in-out infinite;
   animation-delay: 1s;
 }
 
-#hero .bento-feature-2 {
-  animation: bento-float 8s ease-in-out infinite;
+#hero .demo-badge {
+  animation: float-bottom-left 7s ease-in-out infinite;
   animation-delay: 2s;
+}
+
+
+/* ==========================================================================
+   Staggered Step Entrance Animation
+   ========================================================================== */
+
+#hero .demo-step {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+#hero .hero-demo.initialized .demo-step {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#hero .demo-step[data-step="1"] { transition-delay: 0.1s; }
+#hero .demo-step[data-step="2"] { transition-delay: 0.2s; }
+#hero .demo-step[data-step="3"] { transition-delay: 0.3s; }
+#hero .demo-step[data-step="4"] { transition-delay: 0.4s; }
+
+/* ==========================================================================
+   Status Pulse Animation
+   ========================================================================== */
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 /* ==========================================================================
@@ -441,7 +581,7 @@
    ========================================================================== */
 
 #hero .hero-stats {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
 #hero .hero-stat .h2 {
@@ -492,48 +632,76 @@
     justify-content: center;
   }
 
-  /* Bento Grid Tablet */
-  #hero .hero-bento {
+  /* Demo tablet adjustments */
+  #hero .hero-demo {
     max-width: 500px;
     margin: 0 auto;
+  }
+
+  #hero .demo-metrics {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    pointer-events: auto;
+  }
+
+  #hero .demo-metric,
+  #hero .demo-badge {
+    position: static;
+    min-width: auto;
+    animation: none;
+  }
+
+  #hero .demo-metric:hover,
+  #hero .demo-badge:hover {
+    transform: translateY(-5px);
   }
 }
 
 @media (max-width: 767.98px) {
-  /* Bento Grid 2-column on small tablets */
-  #hero .hero-bento {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
+  /* Demo card adjustments */
+  #hero .demo-card {
+    padding: 1.25rem;
   }
 
-  #hero .bento-main {
-    grid-column: 1 / -1;
-    grid-row: 1;
+  #hero .demo-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
-  #hero .bento-time {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  #hero .demo-status {
+    margin-left: auto;
   }
 
-  #hero .bento-feature-1 {
-    grid-column: 1;
-    grid-row: 3;
+  #hero .demo-step {
+    padding: 0.75rem;
+    gap: 0.75rem;
   }
 
-  #hero .bento-feature-2 {
-    grid-column: 2;
-    grid-row: 3;
+  #hero .demo-step-number {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8125rem;
   }
 
-  #hero .bento-time .bento-card {
-    flex-direction: row;
-    min-height: auto;
-    gap: 1rem;
+  #hero .demo-step-content strong {
+    font-size: 0.875rem;
   }
 
-  #hero .bento-time i {
-    margin-bottom: 0;
+  #hero .demo-step-content small {
+    font-size: 0.75rem;
+  }
+
+  #hero .demo-metrics {
+    gap: 0.75rem;
+  }
+
+  #hero .demo-metric {
+    padding: 0.875rem 1rem;
   }
 }
 
@@ -543,65 +711,46 @@
     font-size: 0.9375rem;
   }
 
-  /* Bento Grid Mobile Stack */
-  #hero .hero-bento {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    max-width: 100%;
-  }
-
-  #hero .bento-main,
-  #hero .bento-time,
-  #hero .bento-feature-1,
-  #hero .bento-feature-2 {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  #hero .bento-card {
+  #hero .demo-card {
     padding: 1rem;
   }
 
-  #hero .bento-metric {
-    font-size: 1.5rem;
+  #hero .demo-icon {
+    width: 40px;
+    height: 40px;
   }
 
-  #hero .bento-step {
-    padding: 0.75rem;
-    gap: 0.75rem;
+  #hero .demo-icon i {
+    font-size: 1.25rem;
   }
 
-  #hero .bento-step-content strong {
-    font-size: 0.875rem;
+  #hero .demo-title h4 {
+    font-size: 0.9375rem;
   }
 
-  #hero .bento-step-content small {
+  #hero .demo-title span {
+    font-size: 0.8125rem;
+  }
+
+  #hero .demo-status {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.6875rem;
+  }
+
+  #hero .demo-step-line {
+    height: 16px;
+  }
+
+  #hero .demo-metric-value {
+    font-size: 1.125rem;
+  }
+
+  #hero .demo-metric i {
+    font-size: 1.25rem;
+  }
+
+  #hero .demo-badge {
     font-size: 0.75rem;
-  }
-
-  #hero .bento-time .bento-card {
-    flex-direction: row;
-    justify-content: flex-start;
-    min-height: auto;
-    gap: 1rem;
-  }
-
-  #hero .bento-time i {
-    font-size: 1.5rem;
-    margin-bottom: 0;
-  }
-
-  #hero .bento-feature-1 .bento-card,
-  #hero .bento-feature-2 .bento-card {
-    flex-direction: row;
-    align-items: center;
-    min-height: auto;
-    gap: 1rem;
-  }
-
-  #hero .bento-feature-1 i,
-  #hero .bento-feature-2 i {
-    margin-bottom: 0;
   }
 }
 
@@ -612,13 +761,27 @@
 @media (prefers-reduced-motion: reduce) {
   #hero::before,
   #hero::after,
-  #hero .bento-time,
-  #hero .bento-feature-1,
-  #hero .bento-feature-2 {
+  #hero .demo-metric,
+  #hero .demo-badge,
+  #hero .demo-status .status-indicator,
+  #hero .demo-step.active .demo-step-number {
     animation: none;
   }
 
-  #hero .bento-card:hover {
+  #hero .demo-card:hover,
+  #hero .demo-metric:hover,
+  #hero .demo-badge:hover,
+  #hero .demo-step:hover {
     transform: none;
+  }
+
+  #hero .demo-step {
+    opacity: 1;
+    transform: none;
+  }
+
+  #hero .hero-demo.running .demo-progress-bar {
+    animation: none;
+    width: 100%;
   }
 }

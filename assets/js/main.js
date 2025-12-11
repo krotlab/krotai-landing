@@ -263,4 +263,225 @@
     }
   }
 
+  /**
+   * Hero Demo Animation - Tab Carousel with auto-switching steps
+   */
+  const heroDemo = select('#heroDemo');
+  if (heroDemo) {
+    const steps = select('.demo-step', true);
+    const progressBar = select('.demo-progress-bar');
+    const statusBadge = select('.demo-status');
+    const statusText = select('.demo-status .status-text');
+    const totalSteps = steps.length;
+    let currentStep = 0;
+    let animationInterval = null;
+    let progressAnimation = null;
+    let isPaused = false;
+    const stepDuration = 5000; // 5 seconds per step
+
+    /**
+     * Initialize the demo animation
+     */
+    function initDemo() {
+      // Trigger staggered entrance animation
+      setTimeout(() => {
+        heroDemo.classList.add('initialized');
+      }, 500);
+
+      // Start the carousel after entrance animation completes
+      setTimeout(() => {
+        startCarousel();
+      }, 1500);
+    }
+
+    /**
+     * Set active step and update UI
+     */
+    function setActiveStep(index, isClick = false) {
+      // Mark previous steps as completed
+      steps.forEach((step, i) => {
+        step.classList.remove('active');
+        if (i < index) {
+          step.classList.add('completed');
+        } else if (i > index) {
+          step.classList.remove('completed');
+        }
+      });
+
+      // Activate current step
+      if (index < totalSteps) {
+        steps[index].classList.add('active');
+        currentStep = index;
+
+        // Animate progress bar
+        animateProgressBar();
+      }
+
+      // Check if all steps completed
+      if (index >= totalSteps) {
+        completeDemo();
+      }
+    }
+
+    /**
+     * Animate the progress bar for current step
+     * Each step has its own 0% → 100% animation cycle
+     * Uses CSS animation restart technique
+     */
+    function animateProgressBar() {
+      if (!progressBar) return;
+
+      // Remove animation class to reset
+      progressBar.classList.remove('animating');
+
+      // Force reflow to ensure the class removal is processed
+      void progressBar.offsetWidth;
+
+      // Re-add animation class to start fresh animation
+      progressBar.classList.add('animating');
+    }
+
+    /**
+     * Start the auto-switching carousel
+     */
+    function startCarousel() {
+      if (animationInterval) return;
+
+      heroDemo.classList.add('running');
+      setActiveStep(0);
+
+      animationInterval = setInterval(() => {
+        if (!isPaused) {
+          currentStep++;
+          if (currentStep >= totalSteps) {
+            // All steps completed, restart after delay
+            setTimeout(() => {
+              resetDemo();
+              startCarousel();
+            }, 2000);
+            stopCarousel();
+          } else {
+            setActiveStep(currentStep);
+          }
+        }
+      }, stepDuration);
+    }
+
+    /**
+     * Stop the carousel
+     */
+    function stopCarousel() {
+      if (animationInterval) {
+        clearInterval(animationInterval);
+        animationInterval = null;
+      }
+      heroDemo.classList.remove('running');
+    }
+
+    /**
+     * Mark demo as complete
+     */
+    function completeDemo() {
+      steps.forEach(step => {
+        step.classList.remove('active');
+        step.classList.add('completed');
+      });
+
+      if (statusBadge) {
+        statusBadge.setAttribute('data-status', 'complete');
+      }
+      if (statusText) {
+        statusText.textContent = 'Завершено';
+      }
+      // Progress bar stays at 100% (animation finished state)
+    }
+
+    /**
+     * Reset demo to initial state
+     */
+    function resetDemo() {
+      steps.forEach(step => {
+        step.classList.remove('active', 'completed');
+      });
+      currentStep = 0;
+
+      if (statusBadge) {
+        statusBadge.setAttribute('data-status', 'progress');
+      }
+      if (statusText) {
+        statusText.textContent = 'В процессе';
+      }
+      if (progressBar) {
+        // Remove animation class to reset to 0%
+        progressBar.classList.remove('animating');
+      }
+    }
+
+    /**
+     * Handle step click - jump to specific step
+     */
+    steps.forEach((step, index) => {
+      step.addEventListener('click', () => {
+        stopCarousel();
+        setActiveStep(index, true);
+
+        // Resume carousel after a delay
+        setTimeout(() => {
+          if (!isPaused) {
+            currentStep++;
+            if (currentStep < totalSteps) {
+              animationInterval = setInterval(() => {
+                if (!isPaused) {
+                  currentStep++;
+                  if (currentStep >= totalSteps) {
+                    setTimeout(() => {
+                      resetDemo();
+                      startCarousel();
+                    }, 2000);
+                    stopCarousel();
+                  } else {
+                    setActiveStep(currentStep);
+                  }
+                }
+              }, stepDuration);
+            } else {
+              // Clicked last step, complete and restart
+              completeDemo();
+              setTimeout(() => {
+                resetDemo();
+                startCarousel();
+              }, 2000);
+            }
+          }
+        }, stepDuration);
+      });
+    });
+
+    /**
+     * Respect reduced motion preference
+     */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+      // Show all steps as completed without animation
+      steps.forEach(step => step.classList.add('completed'));
+      if (progressBar) {
+        progressBar.classList.add('animating');
+        progressBar.style.animationDuration = '0s'; // Instant fill
+      }
+      completeDemo();
+    } else {
+      // Initialize with Intersection Observer for performance
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            initDemo();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(heroDemo);
+    }
+  }
+
 })();
