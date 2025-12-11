@@ -1,126 +1,140 @@
 /**
  * KROT AI Components
- * Reusable UI components: cards, buttons, timeline, table
+ * Custom component styles extending Bootstrap
  */
 
 /* ==========================================================================
-   Glass Card
+   Card Enhancements
+   Using Bootstrap .card + glass effect
    ========================================================================== */
 
-.glass-card {
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
-  transition: all var(--transition-base);
+.card.card-glass {
+  --bs-card-bg: var(--krot-glass-bg);
+  --bs-card-border-color: var(--krot-glass-border);
+  backdrop-filter: blur(var(--krot-glass-blur));
+  -webkit-backdrop-filter: blur(var(--krot-glass-blur));
+  transition: all var(--krot-transition-base);
 }
 
-.glass-card:hover {
+.card.card-glass:hover {
   transform: translateY(-5px);
-  border-color: rgba(6, 182, 212, 0.3);
-  box-shadow: var(--shadow-lg);
+  --bs-card-border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: var(--bs-box-shadow-lg);
 }
 
-/* ==========================================================================
-   Card Icons
-   ========================================================================== */
-
+/* Card Icons */
 .card-icon {
   width: 56px;
   height: 56px;
-  border-radius: var(--radius-md);
+  border-radius: var(--bs-border-radius);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto;
 }
 
 .card-icon i {
   font-size: 26px;
-  color: var(--color-dark);
+  color: var(--bs-body-bg);
 }
 
-.card-icon-accent {
-  background: var(--color-accent);
+.card-icon-primary {
+  background: var(--bs-primary);
 }
 
-.card-icon-purple {
-  background: var(--color-purple);
+.card-icon-secondary {
+  background: var(--bs-secondary);
 }
 
-.card-icon-danger {
+.card-icon-danger-subtle {
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
-.card-icon-danger i {
-  color: var(--color-danger);
+.card-icon-danger-subtle i {
+  color: var(--bs-danger);
 }
 
 /* ==========================================================================
-   Buttons
+   Button Enhancements
    ========================================================================== */
 
-.btn-outline-accent {
-  display: inline-flex;
-  align-items: center;
-  font-weight: 500;
-  font-size: 15px;
-  color: var(--color-accent);
-  background: transparent;
-  border: 2px solid var(--color-accent);
-  text-decoration: none;
-  transition: all var(--transition-base);
-}
-
-.btn-outline-accent:hover {
-  background: var(--color-accent);
-  color: var(--color-dark);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow-accent);
-}
-
-.btn-accent-glow {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-heading);
+/* Primary button with glow on hover */
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--krot-accent-light);
+  --bs-btn-hover-border-color: var(--krot-accent-light);
+  font-family: var(--krot-font-heading);
   font-weight: 600;
-  font-size: 16px;
-  color: var(--color-dark);
-  background: var(--color-accent);
-  border: none;
-  text-decoration: none;
-  transition: all var(--transition-base);
+  transition: all var(--krot-transition-base);
 }
 
-.btn-accent-glow:hover {
-  background: var(--color-accent-light);
-  color: var(--color-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 15px 40px var(--color-accent-glow);
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--krot-shadow-glow-accent);
+}
+
+/* Secondary button */
+.btn-secondary {
+  --bs-btn-bg: var(--bs-secondary);
+  --bs-btn-border-color: var(--bs-secondary);
+  --bs-btn-hover-bg: var(--krot-purple-light);
+  --bs-btn-hover-border-color: var(--krot-purple-light);
+  font-family: var(--krot-font-heading);
+  font-weight: 600;
+}
+
+/* Outline Primary */
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  font-weight: 500;
+  transition: all var(--krot-transition-base);
+}
+
+.btn-outline-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--krot-shadow-glow-accent);
+}
+
+/* Outline Light */
+.btn-outline-light {
+  font-family: var(--krot-font-heading);
+  font-weight: 600;
+  transition: all var(--krot-transition-base);
+}
+
+.btn-outline-light:hover {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: var(--bs-secondary);
+  color: var(--krot-purple-light);
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   Timeline (Dark Theme)
+   Timeline Component
    ========================================================================== */
 
-.timeline-dark {
+.timeline {
   position: relative;
-  padding: var(--space-5) 0;
+  padding: 1.25rem 0;
 }
 
-.timeline-dark::before {
+.timeline::before {
   content: '';
   position: absolute;
   left: 28px;
   top: 0;
   bottom: 0;
   width: 3px;
-  background: var(--gradient-accent);
+  background: var(--krot-gradient-accent);
   border-radius: 3px;
 }
 
-.timeline-item-dark {
+.timeline-item {
   position: relative;
   padding-left: 80px;
   padding-bottom: 30px;
@@ -128,533 +142,296 @@
   align-items: flex-start;
 }
 
-.timeline-item-dark:last-child {
+.timeline-item:last-child {
   padding-bottom: 0;
 }
 
-.timeline-marker-dark {
+.timeline-marker {
   position: absolute;
   left: 0;
   top: 0;
   width: 56px;
   height: 56px;
-  background: var(--color-accent);
+  background: var(--bs-primary);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-dark);
-  font-size: 20px;
+  color: var(--bs-body-bg);
+  font-size: 1.25rem;
   font-weight: 700;
-  font-family: var(--font-heading);
-  box-shadow: 0 0 30px var(--color-accent-glow);
+  font-family: var(--krot-font-heading);
+  box-shadow: 0 0 30px var(--krot-accent-glow);
   z-index: 1;
   flex-shrink: 0;
-  transition: all var(--transition-base);
+  transition: all var(--krot-transition-base);
 }
 
-.timeline-content-dark {
+.timeline-content {
   flex-grow: 1;
-  padding: var(--space-5) var(--space-6);
-  border-left: 3px solid var(--color-accent);
-  transition: all var(--transition-base);
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--bs-primary);
+  transition: all var(--krot-transition-base);
 }
 
-.timeline-content-dark h4 {
-  font-size: 18px;
+.timeline-content h4 {
+  font-size: 1.125rem;
   font-weight: 600;
-  margin-bottom: 10px;
-  color: var(--color-text);
+  margin-bottom: 0.625rem;
 }
 
-.timeline-content-dark p {
-  font-size: 14px;
+.timeline-content p {
+  font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--color-text-muted);
   margin-bottom: 0;
 }
 
-.timeline-item-dark:hover .timeline-content-dark {
-  border-color: var(--color-accent-light);
+.timeline-item:hover .timeline-content {
+  border-color: var(--krot-accent-light);
   transform: translateX(5px);
 }
 
-.timeline-item-dark:hover .timeline-marker-dark {
+.timeline-item:hover .timeline-marker {
   transform: scale(1.1);
-  box-shadow: 0 0 40px var(--color-accent-glow);
+  box-shadow: 0 0 40px var(--krot-accent-glow);
 }
 
 /* Timeline Responsive */
-@media (max-width: 768px) {
-  .timeline-dark::before {
+@media (max-width: 767.98px) {
+  .timeline::before {
     left: 20px;
   }
 
-  .timeline-item-dark {
+  .timeline-item {
     padding-left: 60px;
   }
 
-  .timeline-marker-dark {
+  .timeline-marker {
     width: 40px;
     height: 40px;
-    font-size: 16px;
+    font-size: 1rem;
   }
 
-  .timeline-content-dark {
-    padding: 15px 20px;
+  .timeline-content {
+    padding: 0.9375rem 1.25rem;
   }
 
-  .timeline-content-dark h4 {
-    font-size: 16px;
+  .timeline-content h4 {
+    font-size: 1rem;
   }
 }
 
 /* ==========================================================================
-   Comparison Table (Dark Theme)
+   Table Enhancements
+   Using Bootstrap .table + dark theme
    ========================================================================== */
 
-.table-comparison-dark {
-  background: transparent;
-  border-collapse: separate;
-  border-spacing: 0;
-  width: 100%;
+.table-comparison {
+  --bs-table-bg: transparent;
 }
 
-.table-comparison-dark thead {
-  background: linear-gradient(135deg, var(--color-slate) 0%, var(--color-dark-lighter) 100%);
+.table-comparison thead {
+  background: linear-gradient(135deg, var(--bs-tertiary-bg) 0%, var(--bs-secondary-bg) 100%);
 }
 
-.table-comparison-dark thead th {
-  color: var(--color-text);
+.table-comparison thead th {
   font-weight: 600;
-  font-size: 15px;
-  padding: var(--space-4) var(--space-6);
+  font-size: 0.9375rem;
   border: none;
-  text-align: left;
   vertical-align: middle;
 }
 
-.table-comparison-dark tbody td {
-  padding: var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--color-border);
+.table-comparison tbody td {
   vertical-align: middle;
-  font-size: 14px;
-  color: var(--color-text-muted);
-  text-align: left;
+  font-size: 0.875rem;
 }
 
-.table-comparison-dark tbody tr:nth-child(odd) {
-  background: rgba(15, 23, 42, 0.3);
+.table-comparison tbody tr:nth-child(odd) {
+  --bs-table-bg: rgba(15, 23, 42, 0.3);
 }
 
-.table-comparison-dark tbody td:first-child {
-  color: var(--color-text);
-  font-weight: 500;
-}
-
-.table-comparison-dark tbody tr:last-child td {
+.table-comparison tbody tr:last-child td {
   border-bottom: none;
 }
 
-.table-comparison-dark tbody tr:hover td {
-  background-color: rgba(6, 182, 212, 0.05);
+/* ==========================================================================
+   Accordion Enhancements
+   Using Bootstrap .accordion
+   ========================================================================== */
+
+.accordion-item {
+  background: transparent;
+  border-color: var(--bs-border-color);
 }
 
-/* Table Responsive */
-@media (max-width: 768px) {
-  .table-comparison-dark thead th,
-  .table-comparison-dark tbody td {
-    padding: var(--space-3) var(--space-2);
-    font-size: 12px;
-  }
+.accordion-button {
+  background: var(--krot-glass-bg);
+  color: var(--bs-body-color);
+  font-family: var(--krot-font-heading);
+  font-weight: 500;
+}
+
+.accordion-button:not(.collapsed) {
+  background: rgba(6, 182, 212, 0.1);
+  color: var(--bs-primary);
+  box-shadow: none;
+}
+
+.accordion-button::after {
+  filter: brightness(0) invert(1);
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2306b6d4'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+  border-color: var(--bs-primary);
+}
+
+.accordion-body {
+  color: var(--bs-secondary-color);
+}
+
+/* ==========================================================================
+   Pricing Cards
+   ========================================================================== */
+
+.pricing-card {
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 2rem;
+  height: 100%;
+  transition: all var(--krot-transition-base);
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.pricing-card.featured {
+  border-color: var(--bs-primary);
+  position: relative;
+}
+
+.pricing-card.featured::before {
+  content: 'Рекомендуем';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bs-primary);
+  color: var(--bs-body-bg);
+  padding: 0.25rem 1rem;
+  border-radius: var(--bs-border-radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pricing-card .price {
+  font-family: var(--krot-font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.pricing-card ul li {
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pricing-card ul li i {
+  color: var(--bs-success);
 }
 
 /* ==========================================================================
    CTA Section
    ========================================================================== */
 
-.cta {
-  background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url("../img/cta-bg.jpg") fixed center center;
+.cta-section {
+  background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)),
+              url("../img/cta-bg.jpg") center center;
   background-size: cover;
-  padding: 120px 0;
+  background-attachment: scroll; /* Fixed causes issues on mobile */
 }
 
-.cta h3 {
-  color: var(--color-text);
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.cta p {
-  color: var(--color-text-muted);
-}
-
-.cta .cta-btn {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: 1px;
-  display: inline-block;
-  padding: 12px 40px;
-  border-radius: var(--radius-pill);
-  transition: var(--transition-base);
-  margin: 10px;
-  border: 2px solid var(--color-accent);
-  color: var(--color-text);
-}
-
-.cta .cta-btn:hover {
-  background: var(--color-accent);
-  color: var(--color-dark);
-}
-
-@media (max-width: 1024px) {
-  .cta {
-    background-attachment: scroll;
-  }
-}
-
-@media (min-width: 769px) {
-  .cta .cta-btn-container {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+@media (min-width: 992px) {
+  .cta-section {
+    background-attachment: fixed;
   }
 }
 
 /* ==========================================================================
-   Pricing (Light Theme - Legacy)
+   Form Enhancements
    ========================================================================== */
 
-.pricing {
-  background: #f8fafc;
+.form-control,
+.form-select {
+  background: var(--krot-glass-bg);
+  border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
 }
 
-.pricing .row {
-  padding-top: 40px;
+.form-control:focus,
+.form-select:focus {
+  background: var(--krot-glass-bg);
+  border-color: var(--bs-primary);
+  color: var(--bs-body-color);
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
 }
 
-.pricing .box {
-  padding: 60px 40px;
-  box-shadow: var(--shadow-sm);
-  background: #fff;
-  height: 100%;
-  border-top: 4px solid #fff;
-  border-radius: 5px;
+.form-control::placeholder {
+  color: var(--bs-secondary-color);
 }
 
-.pricing h3 {
+/* Form Labels */
+.form-label {
   font-weight: 500;
-  margin-bottom: 15px;
-  font-size: 20px;
-  color: var(--color-slate);
+  margin-bottom: 0.5rem;
 }
 
-.pricing h4 {
-  font-size: 48px;
-  color: var(--color-slate);
-  font-weight: 400;
-  font-family: var(--font-heading);
-  margin-bottom: 25px;
+/* Checkbox/Radio Custom */
+.form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
 }
 
-.pricing h4 sup {
-  font-size: 28px;
-}
-
-.pricing h4 span {
-  color: var(--color-accent);
-  font-size: 18px;
-  display: block;
-}
-
-.pricing ul {
-  padding: 20px 0;
-  list-style: none;
-  color: #999;
-  text-align: left;
-  line-height: 20px;
-}
-
-.pricing ul li {
-  padding: 10px 0 10px 30px;
-  position: relative;
-}
-
-.pricing ul i {
-  color: var(--color-success);
-  font-size: 24px;
-  position: absolute;
-  left: 0;
-  top: 6px;
-}
-
-.pricing ul .na {
-  color: #ccc;
-}
-
-.pricing ul .na i {
-  color: #ccc;
-}
-
-.pricing ul .na span {
-  text-decoration: line-through;
-}
-
-.pricing .buy-btn {
-  display: inline-block;
-  padding: 12px 35px;
-  border-radius: var(--radius-pill);
-  color: var(--color-accent);
-  transition: var(--transition-base);
-  font-size: 16px;
-  font-weight: 500;
-  font-family: var(--font-heading);
-  border: 1px solid var(--color-accent);
-}
-
-.pricing .buy-btn:hover {
-  background: var(--color-accent);
-  color: #fff;
-}
-
-.pricing .featured {
-  border-top-color: var(--color-accent);
-}
-
-.pricing .featured .buy-btn {
-  background: var(--color-accent);
-  color: #fff;
-}
-
-@media (max-width: 992px) {
-  .pricing .box {
-    max-width: 60%;
-    margin: 0 auto 30px auto;
-  }
-}
-
-@media (max-width: 767px) {
-  .pricing .box {
-    max-width: 80%;
-  }
-}
-
-@media (max-width: 420px) {
-  .pricing .box {
-    max-width: 100%;
-  }
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
 }
 
 /* ==========================================================================
-   FAQ (Light Theme - Legacy)
+   Badge Enhancements
    ========================================================================== */
 
-.faq {
-  background: #f3f5fa;
-}
-
-.faq .faq-list {
-  padding: 0 100px;
-}
-
-.faq .faq-list ul {
-  padding: 0;
-  list-style: none;
-}
-
-.faq .faq-list li + li {
-  margin-top: 15px;
-}
-
-.faq .faq-list li {
-  padding: 20px;
-  background: #fff;
-  border-radius: 4px;
-  position: relative;
-}
-
-.faq .faq-list a {
-  display: block;
-  position: relative;
-  font-family: var(--font-heading);
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 500;
-  padding: 0 30px;
-  outline: none;
-  cursor: pointer;
-  color: var(--color-slate);
-}
-
-.faq .faq-list .icon-help {
-  font-size: 24px;
-  position: absolute;
-  right: 0;
-  left: 20px;
-  color: var(--color-accent);
-}
-
-.faq .faq-list .icon-show,
-.faq .faq-list .icon-close {
-  font-size: 24px;
-  position: absolute;
-  right: 0;
-  top: 0;
-}
-
-.faq .faq-list p {
-  margin-bottom: 0;
-  padding: 10px 0 0 0;
-}
-
-.faq .faq-list .icon-show {
-  display: none;
-}
-
-.faq .faq-list a.collapsed {
-  color: var(--color-slate);
-}
-
-.faq .faq-list a.collapsed:hover {
-  color: var(--color-accent);
-}
-
-.faq .faq-list a.collapsed .icon-show {
-  display: inline-block;
-}
-
-.faq .faq-list a.collapsed .icon-close {
-  display: none;
-}
-
-@media (max-width: 1200px) {
-  .faq .faq-list {
-    padding: 0;
-  }
-}
-
-/* ==========================================================================
-   Contact (Light Theme - Legacy)
-   ========================================================================== */
-
-.contact .info {
-  border-top: 3px solid var(--color-accent);
-  border-bottom: 3px solid var(--color-accent);
-  padding: 30px;
-  background: #fff;
-  width: 100%;
-  box-shadow: var(--shadow-sm);
-}
-
-.contact .info i {
-  font-size: 20px;
-  color: var(--color-accent);
-  float: left;
-  width: 44px;
-  height: 44px;
-  background: rgba(6, 182, 212, 0.1);
-  display: flex;
-  justify-content: center;
+.badge-status {
+  display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-pill);
-  transition: all var(--transition-base);
+  gap: 0.375rem;
 }
 
-.contact .info h4 {
-  padding: 0 0 0 60px;
-  font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 5px;
-  color: var(--color-slate);
+.badge-status .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: status-pulse 2s ease-in-out infinite;
 }
 
-.contact .info p {
-  padding: 0 0 10px 60px;
-  margin-bottom: 20px;
-  font-size: 14px;
-  color: var(--color-text-muted);
+.badge-status .status-dot-success {
+  background: var(--bs-success);
 }
 
-.contact .info .email:hover i,
-.contact .info .address:hover i,
-.contact .info .phone:hover i {
-  background: var(--color-accent);
-  color: #fff;
-}
-
-.contact .php-email-form {
-  width: 100%;
-  border-top: 3px solid var(--color-accent);
-  border-bottom: 3px solid var(--color-accent);
-  padding: 30px;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-
-.contact .php-email-form .form-group {
-  padding-bottom: 8px;
-  margin-bottom: 20px;
-}
-
-.contact .php-email-form label {
-  padding-bottom: 8px;
-}
-
-.contact .php-email-form input,
-.contact .php-email-form textarea {
-  border-radius: 4px;
-  box-shadow: none;
-  font-size: 14px;
-}
-
-.contact .php-email-form input:focus,
-.contact .php-email-form textarea:focus {
-  border-color: var(--color-accent);
-}
-
-.contact .php-email-form input {
-  height: 44px;
-}
-
-.contact .php-email-form textarea {
-  padding: 10px 12px;
-}
-
-.contact .php-email-form button[type="submit"] {
-  background: var(--color-accent);
-  border: 0;
-  padding: 12px 34px;
-  color: #fff;
-  transition: var(--transition-base);
-  border-radius: var(--radius-pill);
-}
-
-.contact .php-email-form button[type="submit"]:hover {
-  background: var(--color-accent-light);
-}
-
-.contact .php-email-form .loading {
-  display: none;
-  background: #fff;
-  text-align: center;
-  padding: 15px;
-}
-
-.contact .php-email-form .error-message {
-  display: none;
-  color: #fff;
-  background: var(--color-danger);
-  text-align: left;
-  padding: 15px;
-  font-weight: 600;
-}
-
-.contact .php-email-form .sent-message {
-  display: none;
-  color: #fff;
-  background: var(--color-success);
-  text-align: center;
-  padding: 15px;
-  font-weight: 600;
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }

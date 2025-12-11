@@ -1,6 +1,6 @@
 /**
  * KROT AI Hero Section
- * Main landing hero with card and floating elements
+ * Main landing hero with animated background and card
  */
 
 /* ==========================================================================
@@ -27,7 +27,7 @@
   right: -10%;
   width: 70%;
   height: 140%;
-  background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.35) 0%, transparent 55%);
+  background: radial-gradient(ellipse at center, rgba(var(--krot-accent-rgb), 0.35) 0%, transparent 55%);
   animation: hero-glow-pulse 10s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
@@ -40,7 +40,7 @@
   left: -15%;
   width: 60%;
   height: 120%;
-  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.3) 0%, transparent 55%);
+  background: radial-gradient(ellipse at center, rgba(var(--krot-purple-rgb), 0.3) 0%, transparent 55%);
   animation: hero-glow-pulse 12s ease-in-out infinite reverse;
   pointer-events: none;
   z-index: 0;
@@ -55,9 +55,7 @@
 #hero .hero-bg-pattern {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-image: var(--krot-grid-pattern);
   background-size: 50px 50px;
   pointer-events: none;
 }
@@ -75,12 +73,11 @@
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.15;
-  color: var(--color-text);
   letter-spacing: -0.5px;
 }
 
 #hero h1 .highlight {
-  background: var(--gradient-accent);
+  background: var(--krot-gradient-accent);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -89,8 +86,22 @@
 #hero .hero-subtitle {
   font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.6;
-  color: var(--color-text-muted);
   max-width: 540px;
+}
+
+/* ==========================================================================
+   Hero CTA Buttons
+   ========================================================================== */
+
+#hero .btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+#hero .btn-outline-light {
+  border-width: 2px;
 }
 
 /* ==========================================================================
@@ -98,66 +109,15 @@
    ========================================================================== */
 
 #hero .hero-badge {
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-  color: var(--color-accent);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  font-size: 14px;
+  background: rgba(var(--krot-accent-rgb), 0.1);
+  border: 1px solid rgba(var(--krot-accent-rgb), 0.3);
+  color: var(--bs-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--bs-border-radius-pill);
+  font-size: 0.875rem;
   font-weight: 500;
   backdrop-filter: blur(10px);
-}
-
-#hero .hero-badge i {
-  font-size: 16px;
-}
-
-/* ==========================================================================
-   CTA Buttons
-   ========================================================================== */
-
-#hero .btn-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #fff;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  padding: 14px 28px;
-  border-radius: var(--radius-md);
-  transition: all var(--transition-base);
-}
-
-#hero .btn-primary:hover {
-  background: var(--color-accent-light);
-  border-color: var(--color-accent-light);
-  color: #fff;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px var(--color-accent-glow);
-}
-
-#hero .btn-outline-light {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  padding: 14px 28px;
-  border-radius: var(--radius-md);
-  border-width: 2px;
-  transition: all var(--transition-base);
-}
-
-#hero .btn-outline-light:hover {
-  background: rgba(139, 92, 246, 0.1);
-  border-color: var(--color-purple);
-  color: var(--color-purple-light);
-  transform: translateY(-3px);
-}
-
-/* ==========================================================================
-   Hero Stats
-   ========================================================================== */
-
-#hero .hero-stat-value {
-  font-family: var(--font-heading);
-  font-weight: 700;
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* ==========================================================================
@@ -169,28 +129,26 @@
 }
 
 #hero .hero-card {
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-border);
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
   backdrop-filter: blur(20px);
-  border-radius: var(--radius-lg) !important;
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--bs-border-radius-lg);
 }
 
 /* Time Badge (floating) */
 #hero .time-badge {
   top: -20px;
   right: -20px;
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-border);
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
   padding: 10px 16px;
-  border-radius: var(--radius-md);
+  border-radius: var(--bs-border-radius);
   backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--bs-box-shadow);
   z-index: 10;
   animation: float-badge 5s ease-in-out infinite;
-}
-
-#hero .time-badge i {
-  font-size: 20px;
 }
 
 @keyframes float-badge {
@@ -202,28 +160,14 @@
 #hero .hero-card-icon {
   width: 48px;
   height: 48px;
-  background: var(--gradient-accent);
+  background: var(--krot-gradient-accent);
   flex-shrink: 0;
-  border-radius: var(--radius-sm) !important;
+  border-radius: var(--bs-border-radius-sm);
 }
 
 #hero .hero-card-icon i {
   font-size: 22px;
-  color: var(--color-dark);
-}
-
-/* Status Badge */
-#hero .status-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--color-success);
-  border-radius: 50%;
-  animation: status-pulse 2s ease-in-out infinite;
-}
-
-@keyframes status-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+  color: var(--bs-body-bg);
 }
 
 /* ==========================================================================
@@ -233,39 +177,36 @@
 #hero .hero-step {
   background: rgba(15, 23, 42, 0.5);
   border: 1px solid transparent;
-  transition: all var(--transition-base);
-  border-radius: var(--radius-md) !important;
+  transition: all var(--krot-transition-base);
+  border-radius: var(--bs-border-radius);
 }
 
 #hero .hero-step:hover {
-  border-color: rgba(6, 182, 212, 0.3);
-  background: rgba(6, 182, 212, 0.05);
+  border-color: rgba(var(--krot-accent-rgb), 0.3);
+  background: rgba(var(--krot-accent-rgb), 0.05);
 }
 
 #hero .hero-step.active {
-  border-color: var(--color-accent);
-  background: rgba(6, 182, 212, 0.1);
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+  border-color: var(--bs-primary);
+  background: rgba(var(--krot-accent-rgb), 0.1);
+  box-shadow: 0 0 20px rgba(var(--krot-accent-rgb), 0.15);
 }
 
 #hero .hero-step-number {
   width: 32px;
   height: 32px;
-  background: var(--color-slate);
-  color: var(--color-text-muted);
-  font-size: 14px;
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-base);
+  border-radius: var(--bs-border-radius-sm);
+  transition: all var(--krot-transition-base);
 }
 
 #hero .hero-step.active .hero-step-number,
 #hero .hero-step:hover .hero-step-number {
-  background: var(--color-accent);
-  color: var(--color-dark);
+  background: var(--bs-primary);
+  color: var(--bs-body-bg);
 }
 
 /* ==========================================================================
@@ -273,12 +214,13 @@
    ========================================================================== */
 
 #hero .hero-pill {
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-border);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  padding: 0.75rem 1rem;
+  border-radius: var(--bs-border-radius);
   backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-md);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--bs-box-shadow);
   z-index: 10;
 }
 
@@ -308,33 +250,56 @@
 #hero .pill-icon {
   width: 40px;
   height: 40px;
-  background: var(--gradient-accent);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  background: var(--krot-gradient-accent);
+  border-radius: var(--bs-border-radius-sm);
 }
 
 #hero .pill-icon i {
   font-size: 20px;
-  color: var(--color-dark);
+  color: var(--bs-body-bg);
 }
 
 #hero .pill-icon-purple {
-  background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-purple-light) 100%);
+  background: linear-gradient(135deg, var(--krot-purple) 0%, var(--krot-purple-light) 100%);
 }
 
 #hero .pill-text span {
-  color: var(--color-text);
-  font-size: 14px;
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Hero Stats
+   ========================================================================== */
+
+#hero .hero-stats {
+  margin-top: 0.5rem;
+}
+
+#hero .hero-stat .h2 {
+  font-family: var(--krot-font-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+#hero .hero-stat .text-gradient {
+  background: var(--krot-gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#hero .hero-stat .small {
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
    Hero Responsive
    ========================================================================== */
 
-@media (max-width: 1199px) {
+@media (max-width: 1199.98px) {
   #hero .hero-pill-left {
     left: -20px;
     top: -55px;
@@ -351,7 +316,7 @@
   }
 }
 
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
   #hero {
     padding: 100px 0 60px;
     min-height: auto;
@@ -381,10 +346,10 @@
   }
 }
 
-@media (max-width: 575px) {
+@media (max-width: 575.98px) {
   #hero .btn-lg {
-    padding: 12px 20px;
-    font-size: 15px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9375rem;
   }
 
   #hero .time-badge {
@@ -394,14 +359,28 @@
   }
 
   #hero .time-badge i {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   #hero .time-badge span {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   #hero .time-badge small {
-    font-size: 11px;
+    font-size: 0.6875rem;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  #hero::before,
+  #hero::after,
+  #hero .time-badge,
+  #hero .hero-pill-left,
+  #hero .hero-pill-right {
+    animation: none;
   }
 }

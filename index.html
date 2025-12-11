@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8">
@@ -30,9 +30,7 @@
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
 
   <!-- KROT AI Styles -->
   <link href="assets/css/variables.css" rel="stylesheet">
@@ -45,26 +43,52 @@
 
 <body>
 
-  <!-- ======= Header ======= -->
+  <!-- ======= Header with Bootstrap Navbar ======= -->
   <header id="header" class="fixed-top">
-    <div class="container d-flex align-items-center">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">KROT AI</a>
 
-      <h1 class="logo me-auto"><a href="index.html">KROT AI</a></h1>
+        <!-- Mobile Toggle Button -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Открыть меню">
+          <i class="bi bi-list text-white fs-2"></i>
+        </button>
 
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#hero">Главная</a></li>
-          <li><a class="nav-link scrollto" href="#solution">Решение</a></li>
-          <li><a class="nav-link scrollto" href="#how-it-works">Как работает</a></li>
-          <li><a class="nav-link scrollto" href="#pricing">Пакеты</a></li>
-          <li><a class="nav-link scrollto" href="#faq">FAQ</a></li>
-          <li><a class="nav-link scrollto" href="#contact">Контакты</a></li>
-          <li><a class="getstarted scrollto rounded-pill" href="#contact">Запросить пилот</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-    </div>
+        <!-- Responsive Offcanvas Navigation -->
+        <!-- offcanvas-lg: shows as offcanvas on <lg, inline on lg+ -->
+        <div class="offcanvas-lg offcanvas-end" tabindex="-1" id="navbarOffcanvas" aria-labelledby="navbarOffcanvasLabel">
+          <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title text-gradient" id="navbarOffcanvasLabel">KROT AI</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#navbarOffcanvas" aria-label="Закрыть"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item">
+                <a class="nav-link active" href="#hero">Главная</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#solution">Решение</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#how-it-works">Как работает</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#pricing">Пакеты</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#faq">FAQ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact">Контакты</a>
+              </li>
+              <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                <a class="btn btn-primary rounded-pill w-100 w-lg-auto" href="#contact">Запросить пилот</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
   </header><!-- End Header -->
 
   <!-- ======= Hero Section ======= -->
@@ -79,7 +103,7 @@
           <div class="hero-content">
             <!-- Badge -->
             <div class="hero-badge d-inline-flex align-items-center gap-2 mb-4" data-aos="fade-up" data-aos-delay="100">
-              <i class="bi bi-lightning-charge-fill"></i>
+              <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
               <span>Резидент Сколково</span>
             </div>
 
@@ -89,7 +113,7 @@
             </h1>
 
             <!-- Subtitle -->
-            <p class="hero-subtitle mb-4" data-aos="fade-up" data-aos-delay="300">
+            <p class="hero-subtitle text-body-secondary mb-4" data-aos="fade-up" data-aos-delay="300">
               ИИ-платформа, которая проводит интервью, находит причины и формирует отчёт, экономя время экспертов и деньги компании
             </p>
 
@@ -98,32 +122,32 @@
               <div class="d-flex flex-wrap align-items-center gap-3">
                 <a href="#contact" class="btn btn-primary btn-lg rounded-pill d-inline-flex align-items-center gap-2 scrollto">
                   Запросить пилот
-                  <i class="bi bi-arrow-right"></i>
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
                 <a href="#contact" class="btn btn-outline-light btn-lg rounded-pill d-inline-flex align-items-center gap-2 scrollto">
-                  <i class="bi bi-play-circle"></i>
+                  <i class="bi bi-play-circle" aria-hidden="true"></i>
                   Смотреть демо
                 </a>
               </div>
-              <div class="hero-cta-note d-flex align-items-center gap-2 mt-2">
-                <i class="bi bi-gift text-accent"></i>
-                <span class="text-muted small"><strong class="text-white">Первые 1-3 кейса</strong> — бесплатно в тестовом формате</span>
+              <div class="d-flex align-items-center gap-2 mt-2">
+                <i class="bi bi-gift text-accent" aria-hidden="true"></i>
+                <span class="text-body-secondary small"><strong class="text-body">Первые 1-3 кейса</strong> — бесплатно в тестовом формате</span>
               </div>
             </div>
 
             <!-- Stats -->
             <div class="hero-stats d-flex flex-wrap gap-4 gap-lg-5 pt-4 border-top border-secondary" data-aos="fade-up" data-aos-delay="600">
               <div class="hero-stat">
-                <div class="hero-stat-value h2 mb-1"><span class="text-gradient">10x</span></div>
-                <div class="hero-stat-label text-muted small">Быстрее расследование</div>
+                <div class="h2 mb-1 font-heading"><span class="text-gradient">10x</span></div>
+                <div class="text-body-secondary small">Быстрее расследование</div>
               </div>
               <div class="hero-stat">
-                <div class="hero-stat-value h2 mb-1"><span class="text-gradient">3</span></div>
-                <div class="hero-stat-label text-muted small">Уровня глубины причин</div>
+                <div class="h2 mb-1 font-heading"><span class="text-gradient">3</span></div>
+                <div class="text-body-secondary small">Уровня глубины причин</div>
               </div>
               <div class="hero-stat">
-                <div class="hero-stat-value h2 mb-1"><span class="text-gradient">100%</span></div>
-                <div class="hero-stat-label text-muted small">On-premise решение</div>
+                <div class="h2 mb-1 font-heading"><span class="text-gradient">100%</span></div>
+                <div class="text-body-secondary small">On-premise решение</div>
               </div>
             </div>
           </div>
@@ -134,12 +158,12 @@
           <div class="hero-visual position-relative">
             <!-- Feature Pills - Left side -->
             <div class="hero-pill hero-pill-left d-none d-lg-flex align-items-center gap-2 position-absolute" data-aos="fade-right" data-aos-delay="600">
-              <div class="pill-icon">
-                <i class="bi bi-shield-check"></i>
+              <div class="pill-icon d-flex align-items-center justify-content-center">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
               </div>
               <div class="pill-text">
-                <span class="fw-semibold">On-premise</span>
-                <small class="d-block text-muted">данные на вашем сервере</small>
+                <span class="fw-semibold text-body">On-premise</span>
+                <small class="d-block text-body-secondary">данные на вашем сервере</small>
               </div>
             </div>
 
@@ -147,56 +171,56 @@
             <div class="hero-card shadow-lg rounded-4 p-4 position-relative">
               <!-- Time Badge - Top Right -->
               <div class="time-badge position-absolute d-flex align-items-center gap-2">
-                <i class="bi bi-clock-history text-accent"></i>
+                <i class="bi bi-clock-history text-accent" aria-hidden="true"></i>
                 <div>
-                  <span class="fw-bold text-white">2 часа</span>
-                  <small class="d-block text-muted">вместо 2 недель</small>
+                  <span class="fw-bold text-body">2 часа</span>
+                  <small class="d-block text-body-secondary">вместо 2 недель</small>
                 </div>
               </div>
 
               <!-- Card Header -->
               <div class="hero-card-header d-flex align-items-center gap-3 mb-4 pb-3 border-bottom border-secondary">
                 <div class="hero-card-icon d-flex align-items-center justify-content-center rounded-3">
-                  <i class="bi bi-search"></i>
+                  <i class="bi bi-search" aria-hidden="true"></i>
                 </div>
-                <div class="hero-card-title flex-grow-1">
-                  <h4 class="h6 mb-1 text-white">Расследование #247</h4>
-                  <span class="small text-muted">Производственный инцидент</span>
+                <div class="flex-grow-1">
+                  <h4 class="h6 mb-1">Расследование #247</h4>
+                  <span class="small text-body-secondary">Производственный инцидент</span>
                 </div>
-                <span class="badge bg-success-subtle text-success d-flex align-items-center gap-1">
-                  <span class="status-dot"></span>
+                <span class="badge bg-success-subtle text-success badge-status">
+                  <span class="status-dot status-dot-success"></span>
                   Завершено
                 </span>
               </div>
 
               <!-- Steps Preview -->
-              <div class="hero-steps d-flex flex-column gap-2">
-                <div class="hero-step d-flex align-items-center gap-3 p-3 rounded-3">
-                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">1</div>
-                  <div class="hero-step-content">
-                    <h5 class="small fw-semibold mb-0 text-white">Загрузка документов</h5>
-                    <p class="small text-muted mb-0">Акты, регламенты, показания</p>
+              <div class="d-flex flex-column gap-2">
+                <div class="hero-step d-flex align-items-center gap-3 p-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center fw-bold">1</div>
+                  <div>
+                    <h5 class="small fw-semibold mb-0">Загрузка документов</h5>
+                    <p class="small text-body-secondary mb-0">Акты, регламенты, показания</p>
                   </div>
                 </div>
-                <div class="hero-step d-flex align-items-center gap-3 p-3 rounded-3">
-                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">2</div>
-                  <div class="hero-step-content">
-                    <h5 class="small fw-semibold mb-0 text-white">ИИ-интервью участников</h5>
-                    <p class="small text-muted mb-0">Адаптивные вопросы по контексту</p>
+                <div class="hero-step d-flex align-items-center gap-3 p-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center fw-bold">2</div>
+                  <div>
+                    <h5 class="small fw-semibold mb-0">ИИ-интервью участников</h5>
+                    <p class="small text-body-secondary mb-0">Адаптивные вопросы по контексту</p>
                   </div>
                 </div>
-                <div class="hero-step active d-flex align-items-center gap-3 p-3 rounded-3">
-                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">3</div>
-                  <div class="hero-step-content">
-                    <h5 class="small fw-semibold mb-0 text-white">Дерево причин (3 уровня)</h5>
-                    <p class="small text-muted mb-0">Ишикава, 5 Why — автоматически</p>
+                <div class="hero-step active d-flex align-items-center gap-3 p-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center fw-bold">3</div>
+                  <div>
+                    <h5 class="small fw-semibold mb-0">Дерево причин (3 уровня)</h5>
+                    <p class="small text-body-secondary mb-0">Ишикава, 5 Why — автоматически</p>
                   </div>
                 </div>
-                <div class="hero-step d-flex align-items-center gap-3 p-3 rounded-3">
-                  <div class="hero-step-number d-flex align-items-center justify-content-center rounded-2 fw-bold">4</div>
-                  <div class="hero-step-content">
-                    <h5 class="small fw-semibold mb-0 text-white">Готовый отчёт</h5>
-                    <p class="small text-muted mb-0">По стандарту компании</p>
+                <div class="hero-step d-flex align-items-center gap-3 p-3">
+                  <div class="hero-step-number d-flex align-items-center justify-content-center fw-bold">4</div>
+                  <div>
+                    <h5 class="small fw-semibold mb-0">Готовый отчёт</h5>
+                    <p class="small text-body-secondary mb-0">По стандарту компании</p>
                   </div>
                 </div>
               </div>
@@ -204,80 +228,86 @@
 
             <!-- Feature Pills - Right side -->
             <div class="hero-pill hero-pill-right d-none d-lg-flex align-items-center gap-2 position-absolute" data-aos="fade-left" data-aos-delay="700">
-              <div class="pill-icon pill-icon-purple">
-                <i class="bi bi-diagram-3"></i>
+              <div class="pill-icon pill-icon-purple d-flex align-items-center justify-content-center">
+                <i class="bi bi-diagram-3" aria-hidden="true"></i>
               </div>
               <div class="pill-text">
-                <span class="fw-semibold">3-й уровень</span>
-                <small class="d-block text-muted">глубины анализа</small>
+                <span class="fw-semibold text-body">3-й уровень</span>
+                <small class="d-block text-body-secondary">глубины анализа</small>
               </div>
             </div>
           </div>
         </div>
       </div>
-
     </div>
-
   </section><!-- End Hero -->
 
   <main id="main">
 
     <!-- ======= Problems Section ======= -->
-    <section id="problems" class="problems dark-section">
+    <section id="problems" class="section-dark section-padding">
       <div class="container" data-aos="fade-up">
 
-        <div class="section-title-dark">
+        <div class="section-header">
           <h2>Проблема</h2>
-          <p>Традиционное расследование инцидентов отнимает много времени и ресурсов, при этом часто не достигает глубины анализа</p>
+          <p class="text-body-secondary">Традиционное расследование инцидентов отнимает много времени и ресурсов, при этом часто не достигает глубины анализа</p>
         </div>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
 
           <div class="col" data-aos="fade-up" data-aos-delay="100">
-            <div class="glass-card h-100 text-center p-4">
-              <div class="card-icon card-icon-danger mb-3">
-                <i class="bi bi-hourglass-split"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Долго</h4>
+                <p class="text-body-secondary mb-0">Расследование занимает недели и месяцы. Сбор показаний, согласования, переписка — всё это растягивает процесс</p>
               </div>
-              <h4 class="text-white mb-3">Долго</h4>
-              <p class="text-muted mb-0">Расследование занимает недели и месяцы. Сбор показаний, согласования, переписка — всё это растягивает процесс</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="200">
-            <div class="glass-card h-100 text-center p-4">
-              <div class="card-icon card-icon-danger mb-3">
-                <i class="bi bi-file-earmark-text"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Формально</h4>
+                <p class="text-body-secondary mb-0">Расследования часто проводятся «для галочки». Отчёты пишутся по шаблону без реального анализа причин</p>
               </div>
-              <h4 class="text-white mb-3">Формально</h4>
-              <p class="text-muted mb-0">Расследования часто проводятся «для галочки». Отчёты пишутся по шаблону без реального анализа причин</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="300">
-            <div class="glass-card h-100 text-center p-4">
-              <div class="card-icon card-icon-danger mb-3">
-                <i class="bi bi-layers-half"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-layers-half" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Поверхностно</h4>
+                <p class="text-body-secondary mb-0">Анализ останавливается на 1-2 уровне причин. Системные и корневые факторы остаются незамеченными</p>
               </div>
-              <h4 class="text-white mb-3">Поверхностно</h4>
-              <p class="text-muted mb-0">Анализ останавливается на 1-2 уровне причин. Системные и корневые факторы остаются незамеченными</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="400">
-            <div class="glass-card h-100 text-center p-4">
-              <div class="card-icon card-icon-danger mb-3">
-                <i class="bi bi-cash-stack"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Дорого</h4>
+                <p class="text-body-secondary mb-0">Отвлечение HSE-специалистов, внешние консультанты, простои — скрытые затраты превышают очевидные</p>
               </div>
-              <h4 class="text-white mb-3">Дорого</h4>
-              <p class="text-muted mb-0">Отвлечение HSE-специалистов, внешние консультанты, простои — скрытые затраты превышают очевидные</p>
             </div>
           </div>
 
         </div>
 
         <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="500">
-          <a href="#how-it-works" class="btn-outline-accent rounded-pill px-4 py-2 scrollto">
-            Посмотреть, как делает KROT AI <i class="bi bi-arrow-right ms-2"></i>
+          <a href="#how-it-works" class="btn btn-outline-primary rounded-pill px-4 scrollto">
+            Посмотреть, как делает KROT AI <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -285,73 +315,85 @@
     </section><!-- End Problems Section -->
 
     <!-- ======= Solution Section ======= -->
-    <section id="solution" class="solution dark-section">
+    <section id="solution" class="section-dark section-padding">
       <div class="container" data-aos="fade-up">
 
-        <div class="section-title-dark">
+        <div class="section-header">
           <h2>Решение</h2>
-          <p>KROT AI автоматизирует расследование инцидентов с помощью генеративного ИИ, обеспечивая скорость, глубину и объективность анализа</p>
+          <p class="text-body-secondary">KROT AI автоматизирует расследование инцидентов с помощью генеративного ИИ, обеспечивая скорость, глубину и объективность анализа</p>
         </div>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 
           <div class="col" data-aos="fade-up" data-aos-delay="100">
-            <div class="glass-card h-100 p-4">
-              <div class="card-icon card-icon-accent mb-3">
-                <i class="bi bi-lightning-charge"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-primary mb-3">
+                  <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Скорость</h4>
+                <p class="text-body-secondary mb-0">Сокращаем время расследования в разы: ИИ собирает показания, строит версию и отчёт за часы вместо недель</p>
               </div>
-              <h4 class="text-white mb-3">Скорость</h4>
-              <p class="text-muted mb-0">Сокращаем время расследования в разы: ИИ собирает показания, строит версию и отчёт за часы вместо недель</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="150">
-            <div class="glass-card h-100 p-4">
-              <div class="card-icon card-icon-purple mb-3">
-                <i class="bi bi-diagram-3"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-secondary mb-3">
+                  <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Глубина анализа</h4>
+                <p class="text-body-secondary mb-0">Алгоритмы доходят до 3-го уровня причин — корневых и системных факторов, которые человек часто не видит</p>
               </div>
-              <h4 class="text-white mb-3">Глубина анализа</h4>
-              <p class="text-muted mb-0">Алгоритмы доходят до 3-го уровня причин — корневых и системных факторов, которые человек часто не видит</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="200">
-            <div class="glass-card h-100 p-4">
-              <div class="card-icon card-icon-accent mb-3">
-                <i class="bi bi-piggy-bank"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-primary mb-3">
+                  <i class="bi bi-piggy-bank" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Экономия ресурсов</h4>
+                <p class="text-body-secondary mb-0">Снижение нагрузки на HSE-команду и внешних консультантов, меньше совещаний и переписки</p>
               </div>
-              <h4 class="text-white mb-3">Экономия ресурсов</h4>
-              <p class="text-muted mb-0">Снижение нагрузки на HSE-команду и внешних консультантов, меньше совещаний и переписки</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="250">
-            <div class="glass-card h-100 p-4">
-              <div class="card-icon card-icon-purple mb-3">
-                <i class="bi bi-check2-square"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-secondary mb-3">
+                  <i class="bi bi-check2-square" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Объективность</h4>
+                <p class="text-body-secondary mb-0">Чёткие вопросы, одинаковый подход к кейсам, отсутствие «личных симпатий/антипатий» в расследовании</p>
               </div>
-              <h4 class="text-white mb-3">Объективность</h4>
-              <p class="text-muted mb-0">Чёткие вопросы, одинаковый подход к кейсам, отсутствие «личных симпатий/антипатий» в расследовании</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="300">
-            <div class="glass-card h-100 p-4">
-              <div class="card-icon card-icon-accent mb-3">
-                <i class="bi bi-shield-lock"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-primary mb-3">
+                  <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">On-premise</h4>
+                <p class="text-body-secondary mb-0">Работа на серверах клиента, без передачи чувствительных данных наружу. Полный контроль над информацией</p>
               </div>
-              <h4 class="text-white mb-3">On-premise</h4>
-              <p class="text-muted mb-0">Работа на серверах клиента, без передачи чувствительных данных наружу. Полный контроль над информацией</p>
             </div>
           </div>
 
           <div class="col" data-aos="fade-up" data-aos-delay="350">
-            <div class="glass-card h-100 p-4">
-              <div class="card-icon card-icon-purple mb-3">
-                <i class="bi bi-plug"></i>
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-secondary mb-3">
+                  <i class="bi bi-plug" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Интеграции</h4>
+                <p class="text-body-secondary mb-0">Готовность к интеграции с 1С, HR-системами, СКУД, СУОТ и корпоративными порталами</p>
               </div>
-              <h4 class="text-white mb-3">Интеграции</h4>
-              <p class="text-muted mb-0">Готовность к интеграции с 1С, HR-системами, СКУД, СУОТ и корпоративными порталами</p>
             </div>
           </div>
 
@@ -361,63 +403,63 @@
     </section><!-- End Solution Section -->
 
     <!-- ======= How It Works Section ======= -->
-    <section id="how-it-works" class="how-it-works dark-section">
+    <section id="how-it-works" class="section-dark section-padding">
       <div class="container" data-aos="fade-up">
 
-        <div class="section-title-dark">
+        <div class="section-header">
           <h2>Как работает KROT AI</h2>
-          <p>От инцидента до готового отчёта — 5 простых шагов с полной автоматизацией процесса</p>
+          <p class="text-body-secondary">От инцидента до готового отчёта — 5 простых шагов с полной автоматизацией процесса</p>
         </div>
 
         <div class="row justify-content-center">
           <div class="col-lg-10">
-            <div class="timeline-dark">
+            <div class="timeline">
 
-              <div class="timeline-item-dark" data-aos="fade-up" data-aos-delay="100">
-                <div class="timeline-marker-dark">1</div>
-                <div class="timeline-content-dark glass-card">
-                  <h4 class="text-white">Загрузка документов и данных</h4>
-                  <p class="text-muted mb-0">Инструкции, регламенты, акты, первичные показания — всё, что поможет системе понять контекст инцидента</p>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="timeline-marker">1</div>
+                <div class="timeline-content glass">
+                  <h4>Загрузка документов и данных</h4>
+                  <p class="text-body-secondary">Инструкции, регламенты, акты, первичные показания — всё, что поможет системе понять контекст инцидента</p>
                 </div>
               </div>
 
-              <div class="timeline-item-dark" data-aos="fade-up" data-aos-delay="150">
-                <div class="timeline-marker-dark">2</div>
-                <div class="timeline-content-dark glass-card">
-                  <h4 class="text-white">ИИ проводит интервью с участниками</h4>
-                  <p class="text-muted mb-0">Пострадавший, очевидец, руководитель, технолог — вопросы адаптируются по ходу диалога для максимальной глубины</p>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="150">
+                <div class="timeline-marker">2</div>
+                <div class="timeline-content glass">
+                  <h4>ИИ проводит интервью с участниками</h4>
+                  <p class="text-body-secondary">Пострадавший, очевидец, руководитель, технолог — вопросы адаптируются по ходу диалога для максимальной глубины</p>
                 </div>
               </div>
 
-              <div class="timeline-item-dark" data-aos="fade-up" data-aos-delay="200">
-                <div class="timeline-marker-dark">3</div>
-                <div class="timeline-content-dark glass-card">
-                  <h4 class="text-white">Построение дерева причин (3 уровня)</h4>
-                  <p class="text-muted mb-0">Ишикава, 5 Why, дерево причин — система автоматически выявляет корневые и системные факторы</p>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="timeline-marker">3</div>
+                <div class="timeline-content glass">
+                  <h4>Построение дерева причин (3 уровня)</h4>
+                  <p class="text-body-secondary">Ишикава, 5 Why, дерево причин — система автоматически выявляет корневые и системные факторы</p>
                 </div>
               </div>
 
-              <div class="timeline-item-dark" data-aos="fade-up" data-aos-delay="250">
-                <div class="timeline-marker-dark">4</div>
-                <div class="timeline-content-dark glass-card">
-                  <h4 class="text-white">Формирование отчёта</h4>
-                  <p class="text-muted mb-0">Готовый документ по стандарту компании или законодательства с выводами и предложениями мероприятий</p>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="250">
+                <div class="timeline-marker">4</div>
+                <div class="timeline-content glass">
+                  <h4>Формирование отчёта</h4>
+                  <p class="text-body-secondary">Готовый документ по стандарту компании или законодательства с выводами и предложениями мероприятий</p>
                 </div>
               </div>
 
-              <div class="timeline-item-dark" data-aos="fade-up" data-aos-delay="300">
-                <div class="timeline-marker-dark">5</div>
-                <div class="timeline-content-dark glass-card">
-                  <h4 class="text-white">Готовое решение и база знаний</h4>
-                  <p class="text-muted mb-0">Данные используются для анализа трендов, развития культуры безопасности и предотвращения будущих инцидентов</p>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="timeline-marker">5</div>
+                <div class="timeline-content glass">
+                  <h4>Готовое решение и база знаний</h4>
+                  <p class="text-body-secondary">Данные используются для анализа трендов, развития культуры безопасности и предотвращения будущих инцидентов</p>
                 </div>
               </div>
 
             </div>
 
             <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
-              <a href="#contact" class="btn-accent-glow rounded-pill px-5 py-3 scrollto">
-                Хочу такой сценарий для своего кейса <i class="bi bi-arrow-right ms-2"></i>
+              <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 scrollto">
+                Хочу такой сценарий для своего кейса <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -427,53 +469,55 @@
     </section><!-- End How It Works Section -->
 
     <!-- ======= Comparison Section ======= -->
-    <section id="comparison" class="comparison dark-section">
+    <section id="comparison" class="section-dark section-padding">
       <div class="container" data-aos="fade-up">
 
-        <div class="section-title-dark">
+        <div class="section-header">
           <h2>Сравнение</h2>
-          <p>Наглядное сопоставление традиционного подхода и расследования с KROT AI</p>
+          <p class="text-body-secondary">Наглядное сопоставление традиционного подхода и расследования с KROT AI</p>
         </div>
 
         <div class="row justify-content-center">
           <div class="col-lg-10">
-            <div class="table-responsive glass-card p-0 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
-              <table class="table table-comparison-dark mb-0">
-                <thead>
-                  <tr>
-                    <th>Параметр</th>
-                    <th>Классическое расследование</th>
-                    <th>KROT AI</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Время</td>
-                    <td><i class="bi bi-x-circle-fill text-danger me-2"></i>Недели / месяцы</td>
-                    <td><i class="bi bi-check-circle-fill text-accent me-2"></i>Часы / дни</td>
-                  </tr>
-                  <tr>
-                    <td>Число участников</td>
-                    <td><i class="bi bi-x-circle-fill text-danger me-2"></i>Много специалистов</td>
-                    <td><i class="bi bi-check-circle-fill text-accent me-2"></i>Минимум</td>
-                  </tr>
-                  <tr>
-                    <td>Глубина причин</td>
-                    <td><i class="bi bi-x-circle-fill text-danger me-2"></i>До 1-2 уровня</td>
-                    <td><i class="bi bi-check-circle-fill text-accent me-2"></i>До 3-го уровня</td>
-                  </tr>
-                  <tr>
-                    <td>Субъективность</td>
-                    <td><i class="bi bi-x-circle-fill text-danger me-2"></i>Высокая</td>
-                    <td><i class="bi bi-check-circle-fill text-accent me-2"></i>Минимальная</td>
-                  </tr>
-                  <tr>
-                    <td>Стоимость</td>
-                    <td><i class="bi bi-x-circle-fill text-danger me-2"></i>Высокие затраты</td>
-                    <td><i class="bi bi-check-circle-fill text-accent me-2"></i>Оптимизированы</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="table-wrapper glass p-0 overflow-hidden rounded-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="table-responsive">
+                <table class="table table-comparison mb-0">
+                  <thead>
+                    <tr>
+                      <th class="py-3 px-4">Параметр</th>
+                      <th class="py-3 px-4">Классическое расследование</th>
+                      <th class="py-3 px-4">KROT AI</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="py-3 px-4 fw-medium">Время</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Недели / месяцы</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Часы / дни</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 fw-medium">Число участников</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Много специалистов</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Минимум</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 fw-medium">Глубина причин</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>До 1-2 уровня</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>До 3-го уровня</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 fw-medium">Субъективность</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Высокая</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Минимальная</td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 px-4 fw-medium">Стоимость</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Высокие затраты</td>
+                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Оптимизированы</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -481,76 +525,78 @@
       </div>
     </section><!-- End Comparison Section -->
 
-    <!-- ======= Cta Section ======= -->
-    <section id="cta" class="cta">
+    <!-- ======= CTA Section ======= -->
+    <section id="cta" class="cta-section section-padding">
       <div class="container" data-aos="zoom-in">
 
-        <div class="row">
+        <div class="row align-items-center">
           <div class="col-lg-9 text-center text-lg-start">
-            <h3>Готовы увидеть KROT AI в действии?</h3>
-            <p>Первые 1-3 кейса — бесплатно в тестовом формате. Убедитесь в скорости и глубине анализа на примере вашего реального инцидента.</p>
+            <h3 class="h2 mb-3">Готовы увидеть KROT AI в действии?</h3>
+            <p class="text-body-secondary mb-lg-0">Первые 1-3 кейса — бесплатно в тестовом формате. Убедитесь в скорости и глубине анализа на примере вашего реального инцидента.</p>
           </div>
-          <div class="col-lg-3 cta-btn-container text-center">
-            <a class="cta-btn align-middle scrollto" href="#contact">Запросить тест</a>
+          <div class="col-lg-3 text-center text-lg-end">
+            <a class="btn btn-outline-primary btn-lg rounded-pill scrollto" href="#contact">Запросить тест</a>
           </div>
         </div>
 
       </div>
-    </section><!-- End Cta Section -->
+    </section><!-- End CTA Section -->
 
     <!-- ======= Pricing Section ======= -->
-    <section id="pricing" class="pricing">
+    <section id="pricing" class="section-dark section-padding">
       <div class="container" data-aos="fade-up">
 
-        <div class="section-title">
-          <h2>Pricing</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+        <div class="section-header">
+          <h2>Пакеты услуг</h2>
+          <p class="text-body-secondary">Выберите подходящий формат сотрудничества — от тестового расследования до полноценного внедрения</p>
         </div>
 
-        <div class="row">
+        <div class="row row-cols-1 row-cols-lg-3 g-4 justify-content-center">
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="box">
-              <h3>Free Plan</h3>
-              <h4><sup>$</sup>0<span>per month</span></h4>
-              <ul>
-                <li><i class="bx bx-check"></i> Quam adipiscing vitae proin</li>
-                <li><i class="bx bx-check"></i> Nec feugiat nisl pretium</li>
-                <li><i class="bx bx-check"></i> Nulla at volutpat diam uteera</li>
-                <li class="na"><i class="bx bx-x"></i> <span>Pharetra massa massa ultricies</span></li>
-                <li class="na"><i class="bx bx-x"></i> <span>Massa ultricies mi quis hendrerit</span></li>
+          <div class="col" data-aos="fade-up" data-aos-delay="100">
+            <div class="pricing-card">
+              <h3 class="h5 text-body-secondary mb-3">Тестовое расследование</h3>
+              <div class="price text-gradient mb-3">1 кейс</div>
+              <p class="text-body-secondary mb-4">Идеально для знакомства с возможностями платформы</p>
+              <ul class="mb-4">
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> 1 инцидент</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Полный цикл расследования</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Готовый отчёт</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Демонстрация глубины анализа</li>
               </ul>
-              <a href="#" class="buy-btn">Get Started</a>
+              <a href="#contact" class="btn btn-outline-primary w-100 rounded-pill scrollto">Заказать тест</a>
             </div>
           </div>
 
-          <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="200">
-            <div class="box featured">
-              <h3>Business Plan</h3>
-              <h4><sup>$</sup>29<span>per month</span></h4>
-              <ul>
-                <li><i class="bx bx-check"></i> Quam adipiscing vitae proin</li>
-                <li><i class="bx bx-check"></i> Nec feugiat nisl pretium</li>
-                <li><i class="bx bx-check"></i> Nulla at volutpat diam uteera</li>
-                <li><i class="bx bx-check"></i> Pharetra massa massa ultricies</li>
-                <li><i class="bx bx-check"></i> Massa ultricies mi quis hendrerit</li>
+          <div class="col" data-aos="fade-up" data-aos-delay="200">
+            <div class="pricing-card featured">
+              <h3 class="h5 text-body-secondary mb-3">Пилотный проект</h3>
+              <div class="price text-gradient mb-3">3-10 кейсов</div>
+              <p class="text-body-secondary mb-4">Полноценное тестирование на вашем подразделении</p>
+              <ul class="mb-4">
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> 3-10 инцидентов за 1-2 месяца</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Интеграция с вашими документами</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Обучение команды</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Поддержка на всех этапах</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Оценка эффективности</li>
               </ul>
-              <a href="#" class="buy-btn">Get Started</a>
+              <a href="#contact" class="btn btn-primary w-100 rounded-pill scrollto">Оставить заявку</a>
             </div>
           </div>
 
-          <div class="col-lg-4 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="300">
-            <div class="box">
-              <h3>Developer Plan</h3>
-              <h4><sup>$</sup>49<span>per month</span></h4>
-              <ul>
-                <li><i class="bx bx-check"></i> Quam adipiscing vitae proin</li>
-                <li><i class="bx bx-check"></i> Nec feugiat nisl pretium</li>
-                <li><i class="bx bx-check"></i> Nulla at volutpat diam uteera</li>
-                <li><i class="bx bx-check"></i> Pharetra massa massa ultricies</li>
-                <li><i class="bx bx-check"></i> Massa ultricies mi quis hendrerit</li>
+          <div class="col" data-aos="fade-up" data-aos-delay="300">
+            <div class="pricing-card">
+              <h3 class="h5 text-body-secondary mb-3">Полное внедрение</h3>
+              <div class="price text-gradient mb-3">Лицензия</div>
+              <p class="text-body-secondary mb-4">On-premise решение для всей компании</p>
+              <ul class="mb-4">
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Неограниченное количество кейсов</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Развёртывание на ваших серверах</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Интеграция с 1С, HR, СКУД</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Кастомизация под стандарты</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Техническая поддержка 24/7</li>
               </ul>
-              <a href="#" class="buy-btn">Get Started</a>
+              <a href="#contact" class="btn btn-outline-primary w-100 rounded-pill scrollto">Обсудить внедрение</a>
             </div>
           </div>
 
@@ -559,131 +605,189 @@
       </div>
     </section><!-- End Pricing Section -->
 
-    <!-- ======= Frequently Asked Questions Section ======= -->
-    <section id="faq" class="faq section-bg">
+    <!-- ======= FAQ Section ======= -->
+    <section id="faq" class="section-dark section-padding">
       <div class="container" data-aos="fade-up">
 
-        <div class="section-title">
-          <h2>Frequently Asked Questions</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+        <div class="section-header">
+          <h2>Частые вопросы</h2>
+          <p class="text-body-secondary">Ответы на популярные вопросы о KROT AI</p>
         </div>
 
-        <div class="faq-list">
-          <ul>
-            <li data-aos="fade-up" data-aos-delay="100">
-              <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" class="collapse" data-bs-target="#faq-list-1">Non consectetur a erat nam at lectus urna duis? <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-1" class="collapse show" data-bs-parent=".faq-list">
-                <p>
-                  Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.
-                </p>
-              </div>
-            </li>
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="accordion" id="faqAccordion">
 
-            <li data-aos="fade-up" data-aos-delay="200">
-              <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" data-bs-target="#faq-list-2" class="collapsed">Feugiat scelerisque varius morbi enim nunc? <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-2" class="collapse" data-bs-parent=".faq-list">
-                <p>
-                  Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.
-                </p>
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">
+                    Насколько безопасны наши данные?
+                  </button>
+                </h2>
+                <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Мы предлагаем on-premise развёртывание — система работает полностью на ваших серверах. Данные никогда не покидают ваш контур безопасности. Все коммуникации шифруются, доступ строго разграничен по ролям.
+                  </div>
+                </div>
               </div>
-            </li>
 
-            <li data-aos="fade-up" data-aos-delay="300">
-              <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" data-bs-target="#faq-list-3" class="collapsed">Dolor sit amet consectetur adipiscing elit? <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-3" class="collapse" data-bs-parent=".faq-list">
-                <p>
-                  Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis
-                </p>
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="150">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">
+                    Где физически будет работать ИИ?
+                  </button>
+                </h2>
+                <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    При on-premise внедрении ИИ-модели развёртываются на серверах вашей компании. Для пилотных проектов возможна работа в защищённом облаке с соблюдением всех требований безопасности и NDA.
+                  </div>
+                </div>
               </div>
-            </li>
 
-            <li data-aos="fade-up" data-aos-delay="400">
-              <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" data-bs-target="#faq-list-4" class="collapsed">Tempus quam pellentesque nec nam aliquam sem et tortor consequat? <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-4" class="collapse" data-bs-parent=".faq-list">
-                <p>
-                  Molestie a iaculis at erat pellentesque adipiscing commodo. Dignissim suspendisse in est ante in. Nunc vel risus commodo viverra maecenas accumsan. Sit amet nisl suscipit adipiscing bibendum est. Purus gravida quis blandit turpis cursus in.
-                </p>
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">
+                    Нужен ли отдельный персонал для работы с системой?
+                  </button>
+                </h2>
+                <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Нет. Система спроектирована для использования существующей HSE-командой. Интерфейс интуитивно понятен, а мы проводим обучение в рамках внедрения. Один специалист может вести несколько расследований параллельно.
+                  </div>
+                </div>
               </div>
-            </li>
 
-            <li data-aos="fade-up" data-aos-delay="500">
-              <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" data-bs-target="#faq-list-5" class="collapsed">Tortor vitae purus faucibus ornare. Varius vel pharetra vel turpis nunc eget lorem dolor? <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-5" class="collapse" data-bs-parent=".faq-list">
-                <p>
-                  Laoreet sit amet cursus sit amet dictum sit amet justo. Mauris vitae ultricies leo integer malesuada nunc vel. Tincidunt eget nullam non nisi est sit amet. Turpis nunc eget lorem dolor sed. Ut venenatis tellus in metus vulputate eu scelerisque.
-                </p>
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="250">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">
+                    Можно ли использовать систему на нескольких площадках?
+                  </button>
+                </h2>
+                <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Да. Лицензия на полное внедрение позволяет использовать KROT AI на всех площадках компании. Единая база знаний помогает выявлять системные проблемы и тренды по всей организации.
+                  </div>
+                </div>
               </div>
-            </li>
 
-          </ul>
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">
+                    Что нужно от нас для пилота?
+                  </button>
+                </h2>
+                <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Для запуска пилотного проекта достаточно: выбрать 3-10 инцидентов для расследования, предоставить базовые регламенты и инструкции, назначить ответственного со стороны компании. Мы берём на себя всё остальное.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
         </div>
 
       </div>
-    </section><!-- End Frequently Asked Questions Section -->
+    </section><!-- End FAQ Section -->
 
     <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
+    <section id="contact" class="section-dark section-padding">
       <div class="container" data-aos="fade-up">
 
-        <div class="section-title">
-          <h2>Contact</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+        <div class="section-header">
+          <h2>Контакты</h2>
+          <p class="text-body-secondary">Оставьте заявку, и мы свяжемся с вами в течение рабочего дня</p>
         </div>
 
-        <div class="row">
+        <div class="row g-4">
 
-          <div class="col-lg-5 d-flex align-items-stretch">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Location:</h4>
-                <p>A108 Adam Street, New York, NY 535022</p>
+          <div class="col-lg-5">
+            <div class="glass rounded-4 p-4 p-lg-5 h-100">
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="card-icon card-icon-primary flex-shrink-0" style="width: 48px; height: 48px;">
+                  <i class="bi bi-geo-alt" aria-hidden="true" style="font-size: 22px;"></i>
+                </div>
+                <div>
+                  <h4 class="h6 mb-1">Адрес</h4>
+                  <p class="text-body-secondary mb-0">Москва, Инновационный центр Сколково</p>
+                </div>
               </div>
 
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>info@example.com</p>
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="card-icon card-icon-primary flex-shrink-0" style="width: 48px; height: 48px;">
+                  <i class="bi bi-envelope" aria-hidden="true" style="font-size: 22px;"></i>
+                </div>
+                <div>
+                  <h4 class="h6 mb-1">Email</h4>
+                  <p class="text-body-secondary mb-0"><a href="mailto:info@1safety.ru">info@1safety.ru</a></p>
+                </div>
               </div>
 
-              <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+7 (XXX) XXX-XX-XX</p>
+              <div class="d-flex align-items-start gap-3">
+                <div class="card-icon card-icon-primary flex-shrink-0" style="width: 48px; height: 48px;">
+                  <i class="bi bi-award" aria-hidden="true" style="font-size: 22px;"></i>
+                </div>
+                <div>
+                  <h4 class="h6 mb-1">Статус</h4>
+                  <p class="text-body-secondary mb-0">Резидент Сколково</p>
+                </div>
               </div>
-
-              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12097.433213460943!2d-74.0062269!3d40.7101282!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb89d1fe6bc499443!2sDowntown+Conference+Center!5e0!3m2!1smk!2sbg!4v1539943755621" frameborder="0" style="border:0; width: 100%; height: 290px;" allowfullscreen></iframe>
             </div>
-
           </div>
 
-          <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
-            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-              <div class="row">
-                <div class="form-group col-md-6">
-                  <label for="name">Your Name</label>
-                  <input type="text" name="name" class="form-control" id="name" required>
+          <div class="col-lg-7">
+            <div class="glass rounded-4 p-4 p-lg-5">
+              <form class="needs-validation" novalidate>
+                <div class="mb-4">
+                  <label class="form-label mb-2 fw-medium">Что вас интересует?</label>
+                  <div class="d-flex flex-wrap gap-3">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="interest" id="interest-test" value="test" checked>
+                      <label class="form-check-label" for="interest-test">Тест-расследование</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="interest" id="interest-pilot" value="pilot">
+                      <label class="form-check-label" for="interest-pilot">Пилот</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="interest" id="interest-demo" value="demo">
+                      <label class="form-check-label" for="interest-demo">Демо/Презентация</label>
+                    </div>
+                  </div>
                 </div>
-                <div class="form-group col-md-6">
-                  <label for="email">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email" required>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contact-name" class="form-label">Имя <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="contact-name" required>
+                    <div class="invalid-feedback">Пожалуйста, введите имя</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contact-company" class="form-label">Компания <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="contact-company" required>
+                    <div class="invalid-feedback">Пожалуйста, введите название компании</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contact-email" class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="contact-email" required>
+                    <div class="invalid-feedback">Пожалуйста, введите корректный email</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contact-phone" class="form-label">Телефон</label>
+                    <input type="tel" class="form-control" id="contact-phone">
+                  </div>
+                  <div class="col-12">
+                    <label for="contact-message" class="form-label">Комментарий</label>
+                    <textarea class="form-control" id="contact-message" rows="4" placeholder="Расскажите о вашей задаче или задайте вопрос"></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">
+                      Отправить заявку <i class="bi bi-send ms-2" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div class="form-group">
-                <label for="subject">Subject</label>
-                <input type="text" class="form-control" name="subject" id="subject" required>
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea class="form-control" name="message" id="message" rows="10" required></textarea>
-              </div>
-              <div class="my-3">
-                <div class="loading">Loading</div>
-                <div class="error-message"></div>
-                <div class="sent-message">Your message has been sent. Thank you!</div>
-              </div>
-              <div class="text-center"><button type="submit">Send Message</button></div>
-            </form>
+              </form>
+            </div>
           </div>
 
         </div>
@@ -695,76 +799,62 @@
 
   <!-- ======= Footer ======= -->
   <footer id="footer">
-    <div class="footer-top">
-      <div class="container">
-        <div class="row">
+    <div class="container py-5">
+      <div class="row g-4">
 
-          <div class="col-lg-3 col-md-6 footer-contact">
-            <h3>KROT AI</h3>
-            <p>
-              Москва, Инновационный центр Сколково<br><br>
-              <strong>Телефон:</strong> +7 (XXX) XXX-XX-XX<br>
-              <strong>Email:</strong> info@1safety.ru<br>
-            </p>
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-logo mb-3">KROT AI</div>
+          <p class="text-body-secondary mb-3">
+            ИИ-платформа для цифрового расследования происшествий. Резидент Сколково.
+          </p>
+          <div class="social-links d-flex gap-2">
+            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
-
-          <div class="col-lg-3 col-md-6 footer-links">
-            <h4>Useful Links</h4>
-            <ul>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Services</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Terms of service</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-md-6 footer-links">
-            <h4>Our Services</h4>
-            <ul>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Web Design</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Web Development</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Product Management</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Marketing</a></li>
-              <li><i class="bx bx-chevron-right"></i> <a href="#">Graphic Design</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3 col-md-6 footer-links">
-            <h4>Our Social Networks</h4>
-            <p>Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p>
-            <div class="social-links mt-3">
-              <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
-              <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
-              <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
-              <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
-              <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-            </div>
-          </div>
-
         </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="mb-3">Навигация</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#hero" class="scrollto">Главная</a></li>
+            <li><a href="#solution" class="scrollto">Решение</a></li>
+            <li><a href="#how-it-works" class="scrollto">Как работает</a></li>
+            <li><a href="#pricing" class="scrollto">Пакеты</a></li>
+            <li><a href="#faq" class="scrollto">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="mb-3">Контакты</h5>
+          <ul class="footer-links list-unstyled">
+            <li class="text-body-secondary">Москва, Инновационный центр Сколково</li>
+            <li><a href="mailto:info@1safety.ru">info@1safety.ru</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="mb-3">Статус</h5>
+          <p class="text-body-secondary mb-2">Резидент инновационного центра</p>
+          <span class="badge bg-primary-subtle text-primary">Сколково</span>
+        </div>
+
       </div>
     </div>
 
-    <div class="container footer-bottom clearfix">
-      <div class="copyright">
-        &copy; 2025 <strong><span>KROT AI</span></strong>. Все права защищены
+    <div class="footer-bottom bg-body-tertiary">
+      <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="text-body-secondary small">
+          &copy; 2025 KROT AI. Все права защищены
+        </div>
+        <div class="text-body-secondary small">
+          <a href="https://1safety.ru" class="text-body-secondary">1safety.ru</a>
+        </div>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/ -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-      </div>
-
-    
-    
     </div>
   </footer><!-- End Footer -->
 
   <div id="preloader"></div>
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Наверх"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/aos/aos.js"></script>

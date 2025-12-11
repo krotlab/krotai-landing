@@ -1,145 +1,62 @@
 /**
- * KROT AI Dark Sections
- * Problems, Solution, How It Works, Comparison
+ * KROT AI Sections
+ * Styles for content sections (Problems, Solution, How It Works, etc.)
+ * All sections use Bootstrap utilities + minimal custom styles
  */
 
 /* ==========================================================================
-   Dark Section Base
+   Section Base with Grid Pattern Background
    ========================================================================== */
 
-.dark-section {
-  background: transparent;
-  padding: var(--space-20) 0;
+.section-dark {
   position: relative;
   overflow: visible;
 }
 
-/* Subtle grid pattern */
-.dark-section::before {
+/* Subtle grid pattern overlay */
+.section-dark::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-image: var(--krot-grid-pattern);
   background-size: 50px 50px;
   pointer-events: none;
 }
 
-.dark-section .container {
+.section-dark .container {
   position: relative;
   z-index: 1;
 }
 
 /* ==========================================================================
-   Section Title (Dark)
+   Problems Section - Card specific styles
    ========================================================================== */
 
-.section-title-dark {
-  text-align: center;
-  padding-bottom: var(--space-10);
-}
-
-.section-title-dark h2 {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: var(--space-5);
-  position: relative;
-  padding-bottom: var(--space-5);
-}
-
-.section-title-dark h2::after {
-  content: '';
-  position: absolute;
-  display: block;
-  width: 60px;
-  height: 3px;
-  background: var(--gradient-accent);
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 2px;
-}
-
-.section-title-dark p {
-  margin-bottom: 0;
-  color: var(--color-text-muted);
-  font-size: 16px;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ==========================================================================
-   Problems Section
-   ========================================================================== */
-
-.problems .glass-card {
+#problems .card-body {
   text-align: center;
 }
 
-.problems .glass-card h4 {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.problems .glass-card p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-text-muted);
+#problems .card-icon {
+  margin: 0 auto 1rem;
 }
 
 /* ==========================================================================
-   Solution Section
+   Solution Section - Alternate card icon colors
    ========================================================================== */
 
-.solution .glass-card h4 {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-text);
+#solution .card:nth-child(odd) .card-icon {
+  background: var(--bs-primary);
 }
 
-.solution .glass-card p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-text-muted);
+#solution .card:nth-child(even) .card-icon {
+  background: var(--bs-secondary);
 }
 
 /* ==========================================================================
-   Dark Section Utility Overrides
+   Comparison Section - Table wrapper
    ========================================================================== */
 
-/* Override Bootstrap text-muted in dark sections */
-.dark-section .text-muted {
-  color: var(--color-text-muted) !important;
-}
-
-/* Ensure text-white works properly */
-.dark-section .text-white {
-  color: var(--color-text) !important;
-}
-
-/* Override Bootstrap text-danger in dark sections */
-.dark-section .text-danger {
-  color: var(--color-danger) !important;
-}
-
-/* ==========================================================================
-   Dark Section Responsive
-   ========================================================================== */
-
-@media (max-width: 768px) {
-  .dark-section {
-    padding: 60px 0;
-  }
-
-  .section-title-dark h2 {
-    font-size: 26px;
-  }
-
-  .section-title-dark p {
-    font-size: 14px;
-  }
+#comparison .table-wrapper {
+  border-radius: var(--bs-border-radius-lg);
+  overflow: hidden;
 }

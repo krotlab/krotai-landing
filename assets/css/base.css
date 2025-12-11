@@ -1,31 +1,26 @@
 /**
  * KROT AI Base Styles
- * Reset, typography, preloader, utilities
+ * Minimal overrides - most handled by Bootstrap + variables.css
  */
 
 /* ==========================================================================
-   Base Reset & Typography
+   Typography Override
    ========================================================================== */
 
 body {
-  font-family: var(--font-primary);
-  background: var(--color-dark);
-  color: var(--color-text);
+  font-family: var(--krot-font-primary);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--krot-font-heading);
 }
 
 a {
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color var(--transition-base);
-}
-
-a:hover {
-  color: var(--color-accent-light);
+  transition: color var(--krot-transition-base);
 }
 
 /* ==========================================================================
@@ -34,13 +29,10 @@ a:hover {
 
 #preloader {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 9999;
   overflow: hidden;
-  background: var(--color-dark);
+  background: var(--bs-body-bg);
 }
 
 #preloader::before {
@@ -48,8 +40,8 @@ a:hover {
   position: fixed;
   top: calc(50% - 30px);
   left: calc(50% - 30px);
-  border: 6px solid var(--color-dark-lighter);
-  border-top-color: var(--color-accent);
+  border: 6px solid var(--bs-secondary-bg);
+  border-top-color: var(--bs-primary);
   border-radius: 50%;
   width: 60px;
   height: 60px;
@@ -71,15 +63,12 @@ a:hover {
   opacity: 0;
   right: 15px;
   bottom: 15px;
-  z-index: var(--z-fixed);
-  background: var(--color-accent);
+  z-index: var(--krot-z-fixed);
+  background: var(--bs-primary);
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-md);
-  transition: all var(--transition-base);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: var(--bs-border-radius);
+  transition: all var(--krot-transition-base);
 }
 
 .back-to-top i {
@@ -89,7 +78,7 @@ a:hover {
 }
 
 .back-to-top:hover {
-  background: var(--color-accent-light);
+  background: var(--krot-accent-light);
 }
 
 .back-to-top.active {
@@ -98,77 +87,66 @@ a:hover {
 }
 
 /* ==========================================================================
-   Section Base
+   Section Title (Dark Theme)
    ========================================================================== */
 
-section {
-  padding: var(--space-20) 0;
-  overflow: hidden;
-}
-
-/* Light section title (for non-dark sections) */
-.section-title {
+.section-header {
   text-align: center;
-  padding-bottom: var(--space-8);
+  padding-bottom: 2.5rem;
 }
 
-.section-title h2 {
-  font-size: 32px;
-  font-weight: bold;
-  text-transform: uppercase;
-  margin-bottom: var(--space-5);
-  padding-bottom: var(--space-5);
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
   position: relative;
-  color: var(--color-slate);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
-.section-title h2::before {
+.section-header h2::after {
   content: '';
   position: absolute;
   display: block;
-  width: 120px;
-  height: 1px;
-  background: #ddd;
-  bottom: 1px;
-  left: calc(50% - 60px);
-}
-
-.section-title h2::after {
-  content: '';
-  position: absolute;
-  display: block;
-  width: 40px;
+  width: 60px;
   height: 3px;
-  background: var(--color-accent);
+  background: var(--krot-gradient-accent);
   bottom: 0;
-  left: calc(50% - 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
 }
 
-.section-title p {
-  margin-bottom: 0;
+.section-header p {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 767.98px) {
+  .section-header h2 {
+    font-size: 1.625rem;
+  }
+
+  .section-header p {
+    font-size: 0.875rem;
+  }
 }
 
 /* ==========================================================================
-   Utility Classes
+   Accessibility: Reduced Motion
    ========================================================================== */
 
-/* Gradient text */
-.text-gradient {
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 
-/* Accent color */
-.text-accent {
-  color: var(--color-accent) !important;
-}
-
-/* Grid pattern background */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
+  #preloader::before {
+    animation: none;
+  }
 }
