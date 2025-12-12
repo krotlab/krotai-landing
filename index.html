@@ -70,6 +70,9 @@
                 <a class="nav-link" href="#solution">Решение</a>
               </li>
               <li class="nav-item">
+                <a class="nav-link" href="#advantages">Преимущества</a>
+              </li>
+              <li class="nav-item">
                 <a class="nav-link" href="#how-it-works">Как работает</a>
               </li>
               <li class="nav-item">
@@ -109,12 +112,12 @@
 
             <!-- Main Heading -->
             <h1 class="mb-4" data-aos="fade-up" data-aos-delay="200">
-              Расследование инцидента за <span class="highlight">минуты</span>, а не недели
+              <span class="text-gradient">KROT AI</span> — цифровое расследование происшествий
             </h1>
 
             <!-- Subtitle -->
             <p class="hero-subtitle text-body-secondary mb-4" data-aos="fade-up" data-aos-delay="300">
-              ИИ-платформа, которая проводит интервью, находит причины и формирует отчёт, экономя время экспертов и деньги компании
+              Скорость. Точность. Экономия ресурсов.
             </p>
 
             <!-- CTA Buttons -->
@@ -266,6 +269,9 @@
 
     <!-- ======= Problems Section ======= -->
     <section id="problems" class="section-dark section-padding">
+      <!-- Decorative glow element -->
+      <div class="problems-glow-secondary" aria-hidden="true"></div>
+
       <div class="container" data-aos="fade-up">
 
         <div class="section-header">
@@ -334,155 +340,531 @@
       </div>
     </section><!-- End Problems Section -->
 
-    <!-- ======= Solution Section ======= -->
+    <!-- ======= Solution Section (Redesigned Pipeline) ======= -->
     <section id="solution" class="section-dark section-padding">
+      <!-- Background Glow Effects -->
+      <div class="solution-glow-primary" aria-hidden="true"></div>
+      <div class="solution-glow-secondary" aria-hidden="true"></div>
+      <div class="solution-glow-center" aria-hidden="true"></div>
+
       <div class="container" data-aos="fade-up">
 
+        <!-- Section Header -->
         <div class="section-header">
-          <h2>Решение</h2>
-          <p class="text-body-secondary">KROT AI автоматизирует расследование инцидентов с помощью генеративного ИИ, обеспечивая скорость, глубину и объективность анализа</p>
+          <h2>Решение <span class="text-gradient">KROT AI</span></h2>
+          <p class="text-body-secondary">Как искусственный интеллект трансформирует расследование инцидентов</p>
         </div>
 
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <!-- Main Pipeline Visualization -->
+        <div class="solution-pipeline" id="solutionPipeline" data-progress="0">
 
-          <div class="col" data-aos="fade-up" data-aos-delay="100">
-            <div class="card card-glass h-100">
-              <div class="card-body p-4">
-                <div class="card-icon card-icon-primary mb-3">
-                  <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+          <!-- Pipeline Flow Container -->
+          <div class="pipeline-flow">
+
+            <!-- Stage 1: Input (Incident) -->
+            <div class="pipeline-stage" data-stage="1">
+              <div class="stage-card glass">
+                <div class="stage-icon stage-icon-input">
+                  <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                  <div class="stage-pulse"></div>
                 </div>
-                <h4 class="h5 mb-3">Скорость</h4>
-                <p class="text-body-secondary mb-0">Сокращаем время расследования в разы: ИИ собирает показания, строит версию и отчёт за часы вместо недель</p>
+                <div class="stage-content">
+                  <h4>Инцидент</h4>
+                  <p class="text-body-secondary">Входные данные</p>
+                </div>
+                <div class="stage-items">
+                  <span class="stage-item"><i class="bi bi-file-earmark-text"></i> Акты</span>
+                  <span class="stage-item"><i class="bi bi-chat-quote"></i> Показания</span>
+                  <span class="stage-item"><i class="bi bi-image"></i> Фото</span>
+                </div>
               </div>
+            </div>
+
+            <!-- Animated Connection Line 1 -->
+            <div class="pipeline-connector">
+              <div class="connector-line">
+                <div class="connector-flow"></div>
+              </div>
+              <div class="connector-particles">
+                <span class="particle" style="--delay: 0s"></span>
+                <span class="particle" style="--delay: 0.5s"></span>
+                <span class="particle" style="--delay: 1s"></span>
+              </div>
+            </div>
+
+            <!-- Stage 2: KROT AI Processing (Central Hero) -->
+            <div class="pipeline-stage pipeline-stage-center" data-stage="2">
+              <div class="stage-card stage-card-hero glass">
+                <!-- KROT AI Logo with Gradient Border -->
+                <div class="krot-ai-core">
+                  <div class="krot-ring krot-ring-outer"></div>
+                  <div class="krot-ring krot-ring-inner"></div>
+                  <div class="krot-icon">
+                    <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+                  </div>
+                  <div class="krot-pulse-rings">
+                    <span class="krot-pulse" style="--delay: 0s"></span>
+                    <span class="krot-pulse" style="--delay: 1s"></span>
+                    <span class="krot-pulse" style="--delay: 2s"></span>
+                  </div>
+                </div>
+                <div class="stage-content">
+                  <h4 class="text-gradient-krot">KROT AI</h4>
+                  <p class="text-body-secondary">Интеллектуальный анализ</p>
+                </div>
+                <!-- Processing Steps Inside KROT -->
+                <div class="krot-processes">
+                  <div class="krot-process" data-process="1">
+                    <i class="bi bi-chat-dots"></i>
+                    <span>ИИ-интервью</span>
+                  </div>
+                  <div class="krot-process" data-process="2">
+                    <i class="bi bi-diagram-3"></i>
+                    <span>RCA-анализ</span>
+                  </div>
+                  <div class="krot-process" data-process="3">
+                    <i class="bi bi-tree"></i>
+                    <span>Дерево причин</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Animated Connection Line 2 -->
+            <div class="pipeline-connector">
+              <div class="connector-line">
+                <div class="connector-flow"></div>
+              </div>
+              <div class="connector-particles">
+                <span class="particle" style="--delay: 0.2s"></span>
+                <span class="particle" style="--delay: 0.7s"></span>
+                <span class="particle" style="--delay: 1.2s"></span>
+              </div>
+            </div>
+
+            <!-- Stage 3: Output (Results) -->
+            <div class="pipeline-stage" data-stage="3">
+              <div class="stage-card glass">
+                <div class="stage-icon stage-icon-output">
+                  <i class="bi bi-file-earmark-check-fill" aria-hidden="true"></i>
+                  <div class="stage-pulse stage-pulse-success"></div>
+                </div>
+                <div class="stage-content">
+                  <h4>Результат</h4>
+                  <p class="text-body-secondary">Готовые документы</p>
+                </div>
+                <div class="stage-items stage-items-output">
+                  <span class="stage-item"><i class="bi bi-file-text"></i> Отчёт</span>
+                  <span class="stage-item"><i class="bi bi-diagram-2"></i> Причины</span>
+                  <span class="stage-item"><i class="bi bi-check2-all"></i> Меры</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Progress Indicator -->
+          <div class="pipeline-progress">
+            <div class="pipeline-progress-bar"></div>
+            <div class="pipeline-progress-steps">
+              <span class="progress-step" data-step="1">Вход</span>
+              <span class="progress-step" data-step="2">Обработка</span>
+              <span class="progress-step" data-step="3">Результат</span>
             </div>
           </div>
 
-          <div class="col" data-aos="fade-up" data-aos-delay="150">
-            <div class="card card-glass h-100">
-              <div class="card-body p-4">
-                <div class="card-icon card-icon-secondary mb-3">
-                  <i class="bi bi-diagram-3" aria-hidden="true"></i>
+        </div>
+
+        <!-- Floating Metrics (Around Pipeline) -->
+        <div class="solution-metrics">
+          <div class="solution-metric solution-metric-speed glass" data-aos="fade-up" data-aos-delay="300">
+            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+            <div class="metric-value" data-count="10">10x</div>
+            <div class="metric-label">Быстрее</div>
+          </div>
+          <div class="solution-metric solution-metric-depth glass" data-aos="fade-up" data-aos-delay="400">
+            <i class="bi bi-layers-fill" aria-hidden="true"></i>
+            <div class="metric-value" data-count="3">3</div>
+            <div class="metric-label">Уровня глубины</div>
+          </div>
+          <div class="solution-metric solution-metric-accuracy glass" data-aos="fade-up" data-aos-delay="500">
+            <i class="bi bi-bullseye" aria-hidden="true"></i>
+            <div class="metric-value" data-count="100">100%</div>
+            <div class="metric-label">Объективность</div>
+          </div>
+        </div>
+
+        <!-- Features List (Below Pipeline) -->
+        <div class="row justify-content-center mt-5">
+          <div class="col-lg-11">
+            <div class="solution-features-grid" data-aos="fade-up" data-aos-delay="600">
+              <div class="feature-card glass">
+                <div class="feature-icon">
+                  <i class="bi bi-chat-square-dots"></i>
                 </div>
-                <h4 class="h5 mb-3">Глубина анализа</h4>
-                <p class="text-body-secondary mb-0">Алгоритмы доходят до 3-го уровня причин — корневых и системных факторов, которые человек часто не видит</p>
+                <div class="feature-content">
+                  <h5>Адаптивные интервью</h5>
+                  <p>ИИ задаёт вопросы, которые подстраиваются под контекст инцидента</p>
+                </div>
+              </div>
+              <div class="feature-card glass">
+                <div class="feature-icon">
+                  <i class="bi bi-tree"></i>
+                </div>
+                <div class="feature-content">
+                  <h5>Глубокий анализ</h5>
+                  <p>Автоматическое построение дерева причин до 3-го уровня</p>
+                </div>
+              </div>
+              <div class="feature-card glass">
+                <div class="feature-icon">
+                  <i class="bi bi-file-earmark-richtext"></i>
+                </div>
+                <div class="feature-content">
+                  <h5>Готовый отчёт</h5>
+                  <p>По стандартам вашей компании за часы вместо недель</p>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="col" data-aos="fade-up" data-aos-delay="200">
-            <div class="card card-glass h-100">
-              <div class="card-body p-4">
-                <div class="card-icon card-icon-primary mb-3">
-                  <i class="bi bi-piggy-bank" aria-hidden="true"></i>
-                </div>
-                <h4 class="h5 mb-3">Экономия ресурсов</h4>
-                <p class="text-body-secondary mb-0">Снижение нагрузки на HSE-команду и внешних консультантов, меньше совещаний и переписки</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col" data-aos="fade-up" data-aos-delay="250">
-            <div class="card card-glass h-100">
-              <div class="card-body p-4">
-                <div class="card-icon card-icon-secondary mb-3">
-                  <i class="bi bi-check2-square" aria-hidden="true"></i>
-                </div>
-                <h4 class="h5 mb-3">Объективность</h4>
-                <p class="text-body-secondary mb-0">Чёткие вопросы, одинаковый подход к кейсам, отсутствие «личных симпатий/антипатий» в расследовании</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col" data-aos="fade-up" data-aos-delay="300">
-            <div class="card card-glass h-100">
-              <div class="card-body p-4">
-                <div class="card-icon card-icon-primary mb-3">
-                  <i class="bi bi-shield-lock" aria-hidden="true"></i>
-                </div>
-                <h4 class="h5 mb-3">On-premise</h4>
-                <p class="text-body-secondary mb-0">Работа на серверах клиента, без передачи чувствительных данных наружу. Полный контроль над информацией</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col" data-aos="fade-up" data-aos-delay="350">
-            <div class="card card-glass h-100">
-              <div class="card-body p-4">
-                <div class="card-icon card-icon-secondary mb-3">
-                  <i class="bi bi-plug" aria-hidden="true"></i>
-                </div>
-                <h4 class="h5 mb-3">Интеграции</h4>
-                <p class="text-body-secondary mb-0">Готовность к интеграции с 1С, HR-системами, СКУД, СУОТ и корпоративными порталами</p>
-              </div>
-            </div>
-          </div>
-
+        <!-- CTA Button -->
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
+          <a href="#how-it-works" class="btn btn-primary btn-lg rounded-pill scrollto">
+            Подробнее о процессе <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
         </div>
 
       </div>
     </section><!-- End Solution Section -->
 
-    <!-- ======= How It Works Section ======= -->
-    <section id="how-it-works" class="section-dark section-padding">
+    <!-- ======= Advantages Section ======= -->
+    <section id="advantages" class="section-dark section-padding">
+      <!-- Decorative glow elements -->
+      <div class="advantages-glow-secondary" aria-hidden="true"></div>
+      <div class="advantages-glow-tertiary" aria-hidden="true"></div>
+
       <div class="container" data-aos="fade-up">
 
         <div class="section-header">
-          <h2>Как работает KROT AI</h2>
-          <p class="text-body-secondary">От инцидента до готового отчёта — 5 простых шагов с полной автоматизацией процесса</p>
+          <h2>Преимущества продукта</h2>
+          <p class="text-body-secondary">KROT AI автоматизирует расследование инцидентов с помощью генеративного ИИ, обеспечивая скорость, глубину анализа и стандартизацию процесса</p>
         </div>
 
-        <div class="row justify-content-center">
-          <div class="col-lg-10">
-            <div class="timeline">
+        <!-- Key Metrics - Hero style stats row -->
+        <div class="advantages-metrics">
+          <div class="advantage-metric advantage-metric-speed" data-aos="fade-up" data-aos-delay="100">
+            <i class="bi bi-stopwatch" aria-hidden="true"></i>
+            <div class="advantage-metric-value">10x</div>
+            <small>быстрее</small>
+          </div>
+          <div class="advantage-metric advantage-metric-depth" data-aos="fade-up" data-aos-delay="200">
+            <i class="bi bi-layers" aria-hidden="true"></i>
+            <div class="advantage-metric-value">3 уровня</div>
+            <small>глубины причин</small>
+          </div>
+          <div class="advantage-metric advantage-metric-accuracy" data-aos="fade-up" data-aos-delay="300">
+            <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+            <div class="advantage-metric-value">RCA</div>
+            <small>стандартизация</small>
+          </div>
+        </div>
 
-              <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
-                <div class="timeline-marker">1</div>
-                <div class="timeline-content glass">
-                  <h4>Загрузка документов и данных</h4>
-                  <p class="text-body-secondary">Инструкции, регламенты, акты, первичные показания — всё, что поможет системе понять контекст инцидента</p>
+        <div class="advantages-grid">
+          <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-primary mb-3">
+                    <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Скорость анализа</h4>
+                  <p class="text-body-secondary mb-0">Сокращаем время расследования в разы: ИИ собирает показания, строит версию и отчёт за часы вместо недель</p>
                 </div>
               </div>
-
-              <div class="timeline-item" data-aos="fade-up" data-aos-delay="150">
-                <div class="timeline-marker">2</div>
-                <div class="timeline-content glass">
-                  <h4>ИИ проводит интервью с участниками</h4>
-                  <p class="text-body-secondary">Пострадавший, очевидец, руководитель, технолог — вопросы адаптируются по ходу диалога для максимальной глубины</p>
-                </div>
-              </div>
-
-              <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
-                <div class="timeline-marker">3</div>
-                <div class="timeline-content glass">
-                  <h4>Построение дерева причин (3 уровня)</h4>
-                  <p class="text-body-secondary">Ишикава, 5 Why, дерево причин — система автоматически выявляет корневые и системные факторы</p>
-                </div>
-              </div>
-
-              <div class="timeline-item" data-aos="fade-up" data-aos-delay="250">
-                <div class="timeline-marker">4</div>
-                <div class="timeline-content glass">
-                  <h4>Формирование отчёта</h4>
-                  <p class="text-body-secondary">Готовый документ по стандарту компании или законодательства с выводами и предложениями мероприятий</p>
-                </div>
-              </div>
-
-              <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
-                <div class="timeline-marker">5</div>
-                <div class="timeline-content glass">
-                  <h4>Готовое решение и база знаний</h4>
-                  <p class="text-body-secondary">Данные используются для анализа трендов, развития культуры безопасности и предотвращения будущих инцидентов</p>
-                </div>
-              </div>
-
             </div>
 
-            <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
-              <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 scrollto">
-                Хочу такой сценарий для своего кейса <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-              </a>
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="150">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-secondary mb-3">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Выявление скрытых причин</h4>
+                  <p class="text-body-secondary mb-0">Алгоритмы автоматически находят корневые и системные факторы до 3-го уровня, которые человек часто не видит</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-primary mb-3">
+                    <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Стандартизация RCA</h4>
+                  <p class="text-body-secondary mb-0">Единая методология анализа корневых причин: Ишикава, 5 Why, дерево причин — применяется последовательно к каждому кейсу</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="250">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-secondary mb-3">
+                    <i class="bi bi-piggy-bank" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Экономия ресурсов</h4>
+                  <p class="text-body-secondary mb-0">Снижение нагрузки на HSE-команду и внешних консультантов, меньше совещаний и переписки</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="300">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-primary mb-3">
+                    <i class="bi bi-person-check" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Снижение человеческого фактора</h4>
+                  <p class="text-body-secondary mb-0">Чёткие вопросы, одинаковый подход к кейсам, отсутствие субъективности и «личных симпатий» в расследовании</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Advantages Section -->
+
+    <!-- ======= How It Works Section ======= -->
+    <section id="how-it-works" class="section-dark section-padding">
+      <!-- Background glow effects -->
+      <div class="hiw-glow-primary" aria-hidden="true"></div>
+      <div class="hiw-glow-secondary" aria-hidden="true"></div>
+      <div class="hiw-glow-center" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Как работает <span class="text-gradient">KROT AI</span></h2>
+          <p class="text-body-secondary">От инцидента до готового отчёта — 5 шагов с полной автоматизацией</p>
+        </div>
+
+        <!-- Process Flow Visualization -->
+        <div class="hiw-process-flow" id="hiwProcessFlow">
+
+          <!-- Main Flow Container -->
+          <div class="hiw-flow-wrapper">
+
+            <!-- Step 1: Input -->
+            <div class="hiw-step" data-step="1">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>01</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon">
+                  <i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>Загрузка данных</h4>
+                  <p>Инструкции, регламенты, акты, первичные показания</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-file-earmark-text"></i> Документы</span>
+                  <span class="step-tag"><i class="bi bi-image"></i> Фото</span>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 2: Interview -->
+            <div class="hiw-step" data-step="2">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>02</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon hiw-step-icon-secondary">
+                  <i class="bi bi-chat-square-dots-fill" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>ИИ-интервью</h4>
+                  <p>Адаптивные вопросы участникам инцидента</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-person"></i> Очевидцы</span>
+                  <span class="step-tag"><i class="bi bi-people"></i> Команда</span>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 3: KROT AI Core (Central Element) -->
+            <div class="hiw-step hiw-step-hero" data-step="3">
+              <div class="hiw-step-card hiw-krot-card glass">
+                <!-- KROT AI Core Animation -->
+                <div class="hiw-krot-core">
+                  <div class="krot-orbit krot-orbit-1"></div>
+                  <div class="krot-orbit krot-orbit-2"></div>
+                  <div class="krot-orbit krot-orbit-3"></div>
+                  <div class="krot-center">
+                    <div class="krot-icon-wrapper">
+                      <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+                    </div>
+                    <div class="krot-pulse-ring"></div>
+                    <div class="krot-pulse-ring krot-pulse-ring-2"></div>
+                    <div class="krot-pulse-ring krot-pulse-ring-3"></div>
+                  </div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4 class="hiw-krot-title">KROT AI</h4>
+                  <p>Интеллектуальный анализ</p>
+                </div>
+                <!-- KROT Processes -->
+                <div class="hiw-krot-processes">
+                  <div class="krot-process-item" data-process="1">
+                    <i class="bi bi-tree"></i>
+                    <span>Дерево причин</span>
+                  </div>
+                  <div class="krot-process-item" data-process="2">
+                    <i class="bi bi-diagram-3"></i>
+                    <span>Ишикава / 5 Why</span>
+                  </div>
+                  <div class="krot-process-item" data-process="3">
+                    <i class="bi bi-layers"></i>
+                    <span>3 уровня глубины</span>
+                  </div>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 4: Report -->
+            <div class="hiw-step" data-step="4">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>04</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon hiw-step-icon-success">
+                  <i class="bi bi-file-earmark-check-fill" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>Готовый отчёт</h4>
+                  <p>По стандарту компании с выводами и мерами</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-check2-circle"></i> Выводы</span>
+                  <span class="step-tag"><i class="bi bi-list-check"></i> Меры</span>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 5: Knowledge Base -->
+            <div class="hiw-step" data-step="5">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>05</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon hiw-step-icon-purple">
+                  <i class="bi bi-database-fill-gear" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>База знаний</h4>
+                  <p>Анализ трендов и предотвращение будущих инцидентов</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-graph-up"></i> Тренды</span>
+                  <span class="step-tag"><i class="bi bi-shield-check"></i> Превенция</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Progress Indicator -->
+          <div class="hiw-progress">
+            <div class="hiw-progress-track">
+              <div class="hiw-progress-fill"></div>
+            </div>
+            <div class="hiw-progress-steps">
+              <button class="hiw-progress-dot" data-step="1" aria-label="Шаг 1"><span>1</span></button>
+              <button class="hiw-progress-dot" data-step="2" aria-label="Шаг 2"><span>2</span></button>
+              <button class="hiw-progress-dot hiw-progress-dot-krot" data-step="3" aria-label="KROT AI"><span><i class="bi bi-cpu"></i></span></button>
+              <button class="hiw-progress-dot" data-step="4" aria-label="Шаг 4"><span>4</span></button>
+              <button class="hiw-progress-dot" data-step="5" aria-label="Шаг 5"><span>5</span></button>
             </div>
           </div>
+
+          <!-- Floating Metrics -->
+          <div class="hiw-floating-metrics">
+            <div class="hiw-metric hiw-metric-time glass" data-aos="fade-up" data-aos-delay="300">
+              <i class="bi bi-stopwatch-fill"></i>
+              <div class="hiw-metric-value">2 часа</div>
+              <small>вместо 2 недель</small>
+            </div>
+            <div class="hiw-metric hiw-metric-depth glass" data-aos="fade-up" data-aos-delay="400">
+              <i class="bi bi-layers-fill"></i>
+              <div class="hiw-metric-value">3 уровня</div>
+              <small>глубины причин</small>
+            </div>
+            <div class="hiw-metric hiw-metric-accuracy glass" data-aos="fade-up" data-aos-delay="500">
+              <i class="bi bi-bullseye"></i>
+              <div class="hiw-metric-value">100%</div>
+              <small>объективность</small>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="600">
+          <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 scrollto">
+            Хочу такой сценарий для своего кейса <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
         </div>
 
       </div>
@@ -838,6 +1220,7 @@
           <ul class="footer-links list-unstyled">
             <li><a href="#hero" class="scrollto">Главная</a></li>
             <li><a href="#solution" class="scrollto">Решение</a></li>
+            <li><a href="#advantages" class="scrollto">Преимущества</a></li>
             <li><a href="#how-it-works" class="scrollto">Как работает</a></li>
             <li><a href="#pricing" class="scrollto">Пакеты</a></li>
             <li><a href="#faq" class="scrollto">FAQ</a></li>

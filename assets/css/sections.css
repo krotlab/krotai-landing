@@ -41,15 +41,1259 @@
 }
 
 /* ==========================================================================
-   Solution Section - Alternate card icon colors
+   Problems Section - Background Glow Effects
    ========================================================================== */
 
-#solution .card:nth-child(odd) .card-icon {
-  background: var(--bs-primary);
+/* Danger glow - top right corner */
+#problems::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--krot-danger-rgb), 0.12) 0%,
+    transparent 60%
+  );
+  animation: problems-glow-pulse 12s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 
-#solution .card:nth-child(even) .card-icon {
-  background: var(--bs-secondary);
+/* Orange glow - bottom left corner */
+#problems .problems-glow-secondary {
+  position: absolute;
+  bottom: -15%;
+  left: -10%;
+  width: 40%;
+  height: 60%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--krot-orange-rgb), 0.1) 0%,
+    transparent 60%
+  );
+  animation: problems-glow-pulse 15s ease-in-out infinite reverse;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes problems-glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+}
+
+/* ==========================================================================
+   Problems Section - Enhanced Card Hover Effects
+   ========================================================================== */
+
+#problems .card.card-glass {
+  transition: all var(--krot-transition-base);
+}
+
+#problems .card.card-glass:hover {
+  transform: translateY(-8px);
+  --bs-card-border-color: rgba(var(--krot-danger-rgb), 0.4);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(var(--krot-danger-rgb), 0.15);
+}
+
+/* Icon glow on card hover */
+#problems .card.card-glass:hover .card-icon-danger-subtle {
+  box-shadow: 0 0 20px rgba(var(--krot-danger-rgb), 0.3);
+  transform: scale(1.05);
+}
+
+/* Stop pulse animation on hover */
+#problems .card.card-glass:hover .card-icon-danger-subtle::before {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+/* Title color shift on hover */
+#problems .card.card-glass:hover .h5 {
+  color: var(--bs-danger);
+  transition: color var(--krot-transition-base);
+}
+
+/* ==========================================================================
+   Problems Section - Card Icon Pulse Animation
+   ========================================================================== */
+
+#problems .card-icon-danger-subtle {
+  position: relative;
+  transition: all var(--krot-transition-base);
+}
+
+/* Pulse ring effect */
+#problems .card-icon-danger-subtle::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: transparent;
+  border: 2px solid rgba(var(--krot-danger-rgb), 0.3);
+  animation: icon-pulse-ring 3s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes icon-pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Staggered animation delays for each card */
+#problems .col:nth-child(1) .card-icon-danger-subtle::before {
+  animation-delay: 0s;
+}
+#problems .col:nth-child(2) .card-icon-danger-subtle::before {
+  animation-delay: 0.75s;
+}
+#problems .col:nth-child(3) .card-icon-danger-subtle::before {
+  animation-delay: 1.5s;
+}
+#problems .col:nth-child(4) .card-icon-danger-subtle::before {
+  animation-delay: 2.25s;
+}
+
+/* ==========================================================================
+   Problems Section - Accessibility & Responsive
+   ========================================================================== */
+
+/* Reduced motion: disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  #problems::after,
+  #problems .problems-glow-secondary {
+    animation: none;
+  }
+
+  #problems .card-icon-danger-subtle::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Mobile: reduce glow intensity */
+@media (max-width: 767.98px) {
+  #problems::after,
+  #problems .problems-glow-secondary {
+    opacity: 0.5;
+  }
+}
+
+/* ==========================================================================
+   Solution Section - Pipeline Redesign
+   ========================================================================== */
+
+#solution {
+  position: relative;
+  overflow: visible;
+}
+
+/* Background Glow Effects (3 layers) */
+#solution .solution-glow-primary {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 55%;
+  height: 90%;
+  background: radial-gradient(ellipse at center, rgba(var(--krot-accent-rgb), 0.15) 0%, transparent 55%);
+  animation: solution-glow-pulse 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#solution .solution-glow-secondary {
+  position: absolute;
+  bottom: -20%;
+  left: -12%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, rgba(var(--krot-purple-rgb), 0.12) 0%, transparent 55%);
+  animation: solution-glow-pulse 12s ease-in-out infinite reverse;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#solution .solution-glow-center {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  height: 50%;
+  background: radial-gradient(circle at center, rgba(var(--krot-accent-rgb), 0.1) 0%, rgba(var(--krot-purple-rgb), 0.08) 30%, transparent 60%);
+  animation: solution-center-glow 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes solution-glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.85; }
+}
+
+@keyframes solution-center-glow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+/* --- Pipeline Container --- */
+.solution-pipeline {
+  position: relative;
+  padding: 2rem 0 3rem;
+  z-index: 1;
+}
+
+.pipeline-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: nowrap;
+}
+
+/* --- Pipeline Stages --- */
+.pipeline-stage {
+  flex: 0 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.solution-pipeline.initialized .pipeline-stage {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pipeline-stage[data-stage="1"] { transition-delay: 0.1s; }
+.pipeline-stage[data-stage="2"] { transition-delay: 0.3s; }
+.pipeline-stage[data-stage="3"] { transition-delay: 0.5s; }
+
+/* Stage Card Base */
+.stage-card {
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-xl);
+  padding: 1.5rem;
+  text-align: center;
+  min-width: 180px;
+  max-width: 220px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+}
+
+.stage-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(var(--krot-accent-rgb), 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--krot-accent-rgb), 0.15);
+}
+
+.stage-content h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--bs-emphasis-color);
+}
+
+.stage-content p {
+  font-size: 0.8125rem;
+  margin-bottom: 0;
+}
+
+/* --- Stage Icons --- */
+.stage-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--bs-border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.stage-icon i {
+  font-size: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.stage-icon-input {
+  background: rgba(var(--krot-danger-rgb), 0.15);
+  border: 1px solid rgba(var(--krot-danger-rgb), 0.3);
+}
+
+.stage-icon-input i {
+  color: var(--bs-danger);
+}
+
+.stage-icon-output {
+  background: rgba(var(--bs-success-rgb), 0.15);
+  border: 1px solid rgba(var(--bs-success-rgb), 0.3);
+}
+
+.stage-icon-output i {
+  color: var(--bs-success);
+}
+
+/* Stage Pulse Animation */
+.stage-pulse {
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 2px solid rgba(var(--krot-danger-rgb), 0.4);
+  animation: stage-pulse-ring 3s ease-in-out infinite;
+  opacity: 0;
+}
+
+.stage-pulse-success {
+  border-color: rgba(var(--bs-success-rgb), 0.4);
+}
+
+@keyframes stage-pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+/* Staggered pulse delays */
+.pipeline-stage[data-stage="1"] .stage-pulse { animation-delay: 0s; }
+.pipeline-stage[data-stage="3"] .stage-pulse { animation-delay: 1.5s; }
+
+/* --- KROT AI Central Hero Stage --- */
+.pipeline-stage-center {
+  z-index: 10;
+}
+
+.stage-card-hero {
+  min-width: 260px;
+  max-width: 280px;
+  padding: 1.75rem;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+/* Gradient border effect */
+.stage-card-hero::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--krot-gradient-accent);
+  z-index: -1;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+.stage-card-hero:hover::before {
+  opacity: 0.9;
+}
+
+.stage-card-hero:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 50px rgba(var(--krot-accent-rgb), 0.25);
+}
+
+/* KROT AI Core Element */
+.krot-ai-core {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 1.25rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.krot-icon {
+  width: 72px;
+  height: 72px;
+  background: var(--krot-gradient-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 10px 40px rgba(var(--krot-accent-rgb), 0.5), 0 0 60px rgba(var(--krot-purple-rgb), 0.3);
+  transition: all 0.4s ease;
+}
+
+.stage-card-hero:hover .krot-icon {
+  box-shadow: 0 15px 50px rgba(var(--krot-accent-rgb), 0.6), 0 0 80px rgba(var(--krot-purple-rgb), 0.4);
+  transform: scale(1.08);
+}
+
+.krot-icon i {
+  font-size: 32px;
+  color: var(--bs-body-bg);
+}
+
+/* KROT Rotating Rings */
+.krot-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed transparent;
+}
+
+.krot-ring-outer {
+  inset: -12px;
+  border-color: rgba(var(--krot-accent-rgb), 0.35);
+  animation: krot-ring-rotate 20s linear infinite;
+}
+
+.krot-ring-inner {
+  inset: -5px;
+  border-color: rgba(var(--krot-purple-rgb), 0.35);
+  animation: krot-ring-rotate 15s linear infinite reverse;
+}
+
+@keyframes krot-ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* KROT Pulse Rings */
+.krot-pulse-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.krot-pulse {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--krot-accent-rgb), 0.5);
+  animation: krot-pulse-expand 3s ease-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes krot-pulse-expand {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* KROT AI Gradient Text */
+.text-gradient-krot {
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+/* KROT Processing Steps */
+.krot-processes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.krot-process {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem;
+  background: rgba(var(--krot-accent-rgb), 0.05);
+  border-radius: var(--bs-border-radius);
+  font-size: 0.8125rem;
+  color: var(--bs-secondary-color);
+  transition: all 0.3s ease;
+  opacity: 0.7;
+  border: 1px solid transparent;
+}
+
+.krot-process i {
+  color: var(--krot-accent);
+  font-size: 0.9375rem;
+  transition: all 0.3s ease;
+}
+
+.krot-process.active {
+  background: rgba(var(--krot-accent-rgb), 0.12);
+  border-color: rgba(var(--krot-accent-rgb), 0.25);
+  color: var(--bs-body-color);
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.krot-process.active i {
+  color: var(--krot-accent-light);
+}
+
+/* --- Pipeline Connectors --- */
+.pipeline-connector {
+  width: 80px;
+  height: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.connector-line {
+  width: 100%;
+  height: 3px;
+  background: rgba(var(--krot-accent-rgb), 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.connector-flow {
+  width: 30%;
+  height: 100%;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+  animation: connector-flow 2s ease-in-out infinite;
+}
+
+@keyframes connector-flow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+/* Connector Particles */
+.connector-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--krot-accent);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: particle-flow 3s ease-in-out infinite;
+  animation-delay: var(--delay);
+  box-shadow: 0 0 10px var(--krot-accent-glow);
+}
+
+@keyframes particle-flow {
+  0% { left: -10px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 90px; opacity: 0; }
+}
+
+/* --- Stage Items (Input/Output Data) --- */
+.stage-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 1rem;
+}
+
+.stage-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  background: rgba(var(--krot-accent-rgb), 0.05);
+  border-radius: var(--bs-border-radius-sm);
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.solution-pipeline.initialized .stage-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.pipeline-stage[data-stage="1"] .stage-item:nth-child(1) { transition-delay: 0.6s; }
+.pipeline-stage[data-stage="1"] .stage-item:nth-child(2) { transition-delay: 0.7s; }
+.pipeline-stage[data-stage="1"] .stage-item:nth-child(3) { transition-delay: 0.8s; }
+
+.pipeline-stage[data-stage="3"] .stage-item:nth-child(1) { transition-delay: 0.9s; }
+.pipeline-stage[data-stage="3"] .stage-item:nth-child(2) { transition-delay: 1.0s; }
+.pipeline-stage[data-stage="3"] .stage-item:nth-child(3) { transition-delay: 1.1s; }
+
+.stage-item i {
+  font-size: 0.8125rem;
+}
+
+.pipeline-stage[data-stage="1"] .stage-item i {
+  color: var(--bs-danger);
+}
+
+.stage-items-output .stage-item i {
+  color: var(--bs-success);
+}
+
+.stage-card:hover .stage-item {
+  background: rgba(var(--krot-accent-rgb), 0.1);
+}
+
+/* Active stage highlight */
+.pipeline-stage.active .stage-card {
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25), 0 0 25px rgba(var(--krot-accent-rgb), 0.2);
+}
+
+.pipeline-stage.completed .stage-icon {
+  box-shadow: 0 0 20px rgba(var(--bs-success-rgb), 0.3);
+}
+
+/* --- Pipeline Progress Bar --- */
+.pipeline-progress {
+  margin-top: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pipeline-progress-bar {
+  height: 4px;
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.pipeline-progress-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.solution-pipeline[data-progress="1"] .pipeline-progress-bar::after { width: 33.33%; }
+.solution-pipeline[data-progress="2"] .pipeline-progress-bar::after { width: 66.66%; }
+.solution-pipeline[data-progress="3"] .pipeline-progress-bar::after { width: 100%; }
+
+.pipeline-progress-steps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+}
+
+.progress-step {
+  transition: all 0.3s ease;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--bs-border-radius-sm);
+}
+
+.progress-step.active {
+  color: var(--krot-accent);
+  font-weight: 600;
+  background: rgba(var(--krot-accent-rgb), 0.1);
+}
+
+.progress-step.completed {
+  color: var(--bs-success);
+}
+
+/* --- Solution Metrics (compact/subtle) --- */
+.solution-metrics {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.solution-metric {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: var(--bs-border-radius);
+  padding: 0.375rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: all 0.3s ease;
+}
+
+.solution-metric:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.solution-metric i {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.solution-metric-speed i { color: var(--krot-accent); }
+.solution-metric-depth i { color: var(--krot-purple); }
+.solution-metric-accuracy i { color: var(--bs-success); }
+
+.solution-metric .metric-value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--bs-body-color);
+}
+
+.solution-metric .metric-label {
+  font-size: 0.6875rem;
+  color: var(--bs-tertiary-color);
+}
+
+/* --- Solution Features Grid --- */
+.solution-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-lg);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(var(--krot-accent-rgb), 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(var(--krot-accent-rgb), 0.1);
+  border-radius: var(--bs-border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.feature-icon i {
+  font-size: 1.25rem;
+  color: var(--krot-accent);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  background: var(--krot-gradient-accent);
+}
+
+.feature-card:hover .feature-icon i {
+  color: var(--bs-body-bg);
+}
+
+.feature-content h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+  color: var(--bs-emphasis-color);
+}
+
+.feature-content p {
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+/* Section Header Underline */
+#solution .section-header h2 {
+  position: relative;
+}
+
+#solution .section-header h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+  margin: 1rem auto 0;
+  animation: solution-line-glow 3s ease-in-out infinite;
+}
+
+@keyframes solution-line-glow {
+  0%, 100% { opacity: 0.8; box-shadow: 0 0 10px rgba(var(--krot-accent-rgb), 0.3); }
+  50% { opacity: 1; box-shadow: 0 0 20px rgba(var(--krot-accent-rgb), 0.5); }
+}
+
+/* ==========================================================================
+   Advantages Section - Enhanced with Hero-style animations
+   ========================================================================== */
+
+/* Background Glow Effects - Similar to Hero */
+#advantages {
+  position: relative;
+  overflow: visible;
+}
+
+#advantages::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 55%;
+  height: 90%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--krot-accent-rgb), 0.18) 0%,
+    transparent 55%
+  );
+  animation: advantages-glow-pulse 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#advantages .advantages-glow-secondary {
+  position: absolute;
+  bottom: -20%;
+  left: -12%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--krot-purple-rgb), 0.15) 0%,
+    transparent 55%
+  );
+  animation: advantages-glow-pulse 12s ease-in-out infinite reverse;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#advantages .advantages-glow-tertiary {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 40%;
+  background: radial-gradient(
+    circle at center,
+    rgba(var(--krot-accent-rgb), 0.08) 0%,
+    transparent 50%
+  );
+  animation: advantages-center-pulse 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes advantages-glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes advantages-center-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.5; }
+  50% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+}
+
+/* ==========================================================================
+   Advantages Cards - Enhanced Hover & Animation Effects
+   ========================================================================== */
+
+#advantages .card.card-glass {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+}
+
+/* Card hover lift effect */
+#advantages .card.card-glass:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.35),
+    0 0 40px rgba(var(--krot-accent-rgb), 0.15);
+}
+
+/* Alternate border glow colors on hover */
+#advantages .col:nth-child(odd) .card.card-glass:hover {
+  --bs-card-border-color: rgba(var(--krot-accent-rgb), 0.5);
+}
+
+#advantages .col:nth-child(even) .card.card-glass:hover {
+  --bs-card-border-color: rgba(var(--krot-purple-rgb), 0.5);
+}
+
+/* ==========================================================================
+   Advantages Card Icons - Pulsing Animation
+   ========================================================================== */
+
+#advantages .card-icon {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pulse ring effect on icons */
+#advantages .card-icon::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  background: transparent;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: advantages-icon-pulse 3.5s ease-in-out infinite;
+}
+
+/* Primary icons pulse with accent color */
+#advantages .card-icon-primary::before {
+  border-color: rgba(var(--krot-accent-rgb), 0.4);
+}
+
+/* Secondary icons pulse with purple color */
+#advantages .card-icon-secondary::before {
+  border-color: rgba(var(--krot-purple-rgb), 0.4);
+}
+
+@keyframes advantages-icon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* Staggered animation delays for each card */
+#advantages .col:nth-child(1) .card-icon::before { animation-delay: 0s; }
+#advantages .col:nth-child(2) .card-icon::before { animation-delay: 0.5s; }
+#advantages .col:nth-child(3) .card-icon::before { animation-delay: 1s; }
+#advantages .col:nth-child(4) .card-icon::before { animation-delay: 1.5s; }
+#advantages .col:nth-child(5) .card-icon::before { animation-delay: 2s; }
+#advantages .col:nth-child(6) .card-icon::before { animation-delay: 2.5s; }
+
+/* Icon transformation on hover */
+#advantages .card.card-glass:hover .card-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+#advantages .card.card-glass:hover .card-icon-primary {
+  box-shadow: 0 0 25px rgba(var(--krot-accent-rgb), 0.5);
+}
+
+#advantages .card.card-glass:hover .card-icon-secondary {
+  box-shadow: 0 0 25px rgba(var(--krot-purple-rgb), 0.5);
+}
+
+/* Stop pulse on hover */
+#advantages .card.card-glass:hover .card-icon::before {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Advantages Title Hover Effect
+   ========================================================================== */
+
+#advantages .card .h5 {
+  transition: all 0.3s ease;
+}
+
+#advantages .col:nth-child(odd) .card.card-glass:hover .h5 {
+  color: var(--bs-primary);
+}
+
+#advantages .col:nth-child(even) .card.card-glass:hover .h5 {
+  color: var(--bs-secondary);
+}
+
+/* ==========================================================================
+   Advantages Floating Stats - Hero-style Metrics
+   ========================================================================== */
+
+/* Container needs position relative for metrics positioning */
+#advantages .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Metrics row - horizontal layout above cards */
+#advantages .advantages-metrics {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+#advantages .advantage-metric {
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 1rem 1.5rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 130px;
+  transition: all var(--krot-transition-base);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: advantages-float 6s ease-in-out infinite;
+}
+
+#advantages .advantage-metric:nth-child(2) {
+  animation-delay: 1s;
+}
+
+#advantages .advantage-metric:nth-child(3) {
+  animation-delay: 2s;
+}
+
+#advantages .advantage-metric:hover {
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--krot-accent-rgb), 0.2);
+  transform: translateY(-8px) scale(1.05);
+}
+
+#advantages .advantage-metric i {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#advantages .advantage-metric-value {
+  font-family: var(--krot-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--krot-gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+#advantages .advantage-metric small {
+  font-size: 0.8125rem;
+  color: var(--bs-secondary-color);
+}
+
+/* Individual metric colors */
+#advantages .advantage-metric-speed i {
+  color: var(--krot-accent);
+}
+
+#advantages .advantage-metric-speed:hover {
+  border-color: rgba(var(--krot-accent-rgb), 0.6);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--krot-accent-rgb), 0.3);
+}
+
+#advantages .advantage-metric-depth i {
+  color: var(--krot-purple);
+}
+
+#advantages .advantage-metric-depth .advantage-metric-value {
+  background: linear-gradient(135deg, var(--krot-purple) 0%, var(--krot-purple-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+#advantages .advantage-metric-depth:hover {
+  border-color: rgba(var(--krot-purple-rgb), 0.6);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--krot-purple-rgb), 0.3);
+}
+
+#advantages .advantage-metric-accuracy i {
+  color: var(--bs-warning);
+}
+
+#advantages .advantage-metric-accuracy .advantage-metric-value {
+  background: linear-gradient(135deg, var(--bs-warning) 0%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+#advantages .advantage-metric-accuracy:hover {
+  border-color: rgba(var(--bs-warning-rgb), 0.6);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--bs-warning-rgb), 0.3);
+}
+
+/* Floating animation */
+@keyframes advantages-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   Advantages Decorative Connection Lines
+   ========================================================================== */
+
+#advantages .advantages-grid {
+  position: relative;
+}
+
+/* Subtle gradient line under section header */
+#advantages .section-header h2::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+  margin: 1rem auto 0;
+  animation: header-line-glow 3s ease-in-out infinite;
+}
+
+@keyframes header-line-glow {
+  0%, 100% { opacity: 0.8; box-shadow: 0 0 10px rgba(var(--krot-accent-rgb), 0.3); }
+  50% { opacity: 1; box-shadow: 0 0 20px rgba(var(--krot-accent-rgb), 0.5); }
+}
+
+/* ==========================================================================
+   Advantages Interactive Grid Highlight
+   ========================================================================== */
+
+/* Grid cells have subtle border glow on mouse approach */
+#advantages .card.card-glass::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--krot-accent-rgb), 0) 0%,
+    rgba(var(--krot-accent-rgb), 0.1) 50%,
+    rgba(var(--krot-purple-rgb), 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#advantages .card.card-glass:hover::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Advantages Section - Accessibility & Responsive
+   ========================================================================== */
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  #advantages::after,
+  #advantages .advantages-glow-secondary,
+  #advantages .advantages-glow-tertiary,
+  #advantages .card-icon::before,
+  #advantages .advantage-metric,
+  #advantages .section-header h2::after {
+    animation: none;
+  }
+
+  #advantages .card.card-glass:hover {
+    transform: translateY(-4px);
+  }
+
+  #advantages .card.card-glass:hover .card-icon {
+    transform: scale(1.05);
+  }
+}
+
+/* Tablet: smaller metrics */
+@media (max-width: 991.98px) {
+  #advantages .advantages-metrics {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  #advantages .advantage-metric {
+    padding: 0.875rem 1.25rem;
+    min-width: 110px;
+  }
+
+  #advantages .advantage-metric-value {
+    font-size: 1.25rem;
+  }
+
+  #advantages::after,
+  #advantages .advantages-glow-secondary,
+  #advantages .advantages-glow-tertiary {
+    opacity: 0.5;
+  }
+
+  #advantages .card.card-glass:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Mobile: compact metrics row */
+@media (max-width: 767.98px) {
+  #advantages .advantages-metrics {
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  #advantages .advantage-metric {
+    padding: 0.75rem 1rem;
+    min-width: 100px;
+  }
+
+  #advantages .advantage-metric i {
+    font-size: 1.25rem;
+  }
+
+  #advantages .advantage-metric-value {
+    font-size: 1.125rem;
+  }
+
+  #advantages .advantage-metric small {
+    font-size: 0.75rem;
+  }
+
+  #advantages::after,
+  #advantages .advantages-glow-secondary {
+    opacity: 0.4;
+  }
+
+  #advantages .advantages-glow-tertiary {
+    display: none;
+  }
+
+  #advantages .card-icon::before {
+    animation: none;
+  }
+}
+
+/* Small mobile: stack metrics */
+@media (max-width: 480px) {
+  #advantages .advantages-metrics {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  #advantages .advantage-metric {
+    flex: 1;
+    min-width: 80px;
+    padding: 0.625rem 0.5rem;
+  }
 }
 
 /* ==========================================================================
@@ -59,4 +1303,1433 @@
 #comparison .table-wrapper {
   border-radius: var(--bs-border-radius-lg);
   overflow: hidden;
+}
+
+/* ==========================================================================
+   Solution Section - Responsive & Accessibility
+   ========================================================================== */
+
+/* Tablet: adjust pipeline layout */
+@media (max-width: 991.98px) {
+  .pipeline-flow {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pipeline-connector {
+    width: 4px;
+    height: 50px;
+    flex-direction: column;
+  }
+
+  .connector-line {
+    width: 3px;
+    height: 100%;
+  }
+
+  .connector-flow {
+    width: 100%;
+    height: 30%;
+    animation: connector-flow-vertical 2s ease-in-out infinite;
+  }
+
+  .particle {
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    animation: particle-flow-vertical 3s ease-in-out infinite;
+  }
+
+  .stage-card {
+    min-width: 220px;
+    max-width: 280px;
+  }
+
+  .stage-card-hero {
+    min-width: 280px;
+    max-width: 320px;
+  }
+
+  .solution-features-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .solution-metrics {
+    gap: 0.375rem;
+  }
+
+  #solution .solution-glow-primary,
+  #solution .solution-glow-secondary,
+  #solution .solution-glow-center {
+    opacity: 0.6;
+  }
+}
+
+@keyframes connector-flow-vertical {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+@keyframes particle-flow-vertical {
+  0% { top: -10px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 60px; opacity: 0; }
+}
+
+/* Mobile: compact layout */
+@media (max-width: 767.98px) {
+  .stage-card {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+
+  .stage-card-hero {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .krot-ai-core {
+    width: 80px;
+    height: 80px;
+  }
+
+  .krot-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .krot-icon i {
+    font-size: 26px;
+  }
+
+  .krot-ring-outer {
+    inset: -10px;
+  }
+
+  .krot-ring-inner {
+    inset: -4px;
+  }
+
+  .krot-pulse {
+    width: 60px;
+    height: 60px;
+  }
+
+  .text-gradient-krot {
+    font-size: 1.25rem;
+  }
+
+  .krot-process {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .stage-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .stage-icon i {
+    font-size: 24px;
+  }
+
+  .pipeline-connector {
+    height: 40px;
+  }
+
+  .solution-metrics {
+    gap: 0.375rem;
+    margin-top: 1.25rem;
+  }
+
+  .feature-card {
+    padding: 1rem;
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .feature-icon i {
+    font-size: 1rem;
+  }
+
+  .feature-content h5 {
+    font-size: 0.9375rem;
+  }
+
+  .feature-content p {
+    font-size: 0.8125rem;
+  }
+
+  #solution .solution-glow-primary,
+  #solution .solution-glow-secondary {
+    opacity: 0.4;
+  }
+
+  #solution .solution-glow-center {
+    display: none;
+  }
+
+  .pipeline-progress {
+    margin-top: 2rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .solution-metrics {
+    justify-content: center;
+  }
+
+  .solution-metric {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .solution-metric .metric-value {
+    font-size: 0.75rem;
+  }
+
+  .solution-metric .metric-label {
+    font-size: 0.625rem;
+  }
+
+  .krot-processes {
+    gap: 0.375rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  #solution .solution-glow-primary,
+  #solution .solution-glow-secondary,
+  #solution .solution-glow-center,
+  .krot-ring,
+  .krot-pulse,
+  .connector-flow,
+  .particle,
+  .solution-metric,
+  .stage-pulse,
+  #solution .section-header h2::after {
+    animation: none;
+  }
+
+  .pipeline-stage {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stage-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .solution-pipeline.initialized .pipeline-stage,
+  .solution-pipeline.initialized .stage-item {
+    transition: none;
+  }
+
+  .krot-icon {
+    box-shadow: 0 10px 30px rgba(var(--krot-accent-rgb), 0.4);
+  }
+
+  .stage-card:hover,
+  .stage-card-hero:hover {
+    transform: translateY(-4px);
+  }
+
+  .solution-metric:hover {
+    transform: translateY(-4px);
+  }
+}
+
+
+/* ==========================================================================
+   HOW IT WORKS SECTION - Complete Redesign
+   Premium process flow with interactive animations
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Section Base & Background Glow Effects
+   ========================================================================== */
+
+#how-it-works {
+  position: relative;
+  overflow: visible;
+}
+
+/* Primary glow - top right (cyan) */
+#how-it-works .hiw-glow-primary {
+  position: absolute;
+  top: -20%;
+  right: -15%;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--krot-accent-rgb), 0.2) 0%,
+    transparent 55%
+  );
+  animation: hiw-glow-float 12s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Secondary glow - bottom left (purple) */
+#how-it-works .hiw-glow-secondary {
+  position: absolute;
+  bottom: -25%;
+  left: -15%;
+  width: 55%;
+  height: 90%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--krot-purple-rgb), 0.15) 0%,
+    transparent 55%
+  );
+  animation: hiw-glow-float 15s ease-in-out infinite reverse;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Center glow (accent) */
+#how-it-works .hiw-glow-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(
+    circle at center,
+    rgba(var(--krot-accent-rgb), 0.12) 0%,
+    rgba(var(--krot-purple-rgb), 0.08) 30%,
+    transparent 60%
+  );
+  animation: hiw-center-pulse 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes hiw-glow-float {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+  50% { transform: scale(1.15) translateY(-20px); opacity: 0.85; }
+}
+
+@keyframes hiw-center-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* Ensure container is above glow */
+#how-it-works .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section Header with gradient underline */
+#how-it-works .section-header h2::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+  margin: 1rem auto 0;
+  animation: hiw-line-glow 3s ease-in-out infinite;
+}
+
+@keyframes hiw-line-glow {
+  0%, 100% { opacity: 0.8; box-shadow: 0 0 15px rgba(var(--krot-accent-rgb), 0.4); }
+  50% { opacity: 1; box-shadow: 0 0 30px rgba(var(--krot-accent-rgb), 0.6); }
+}
+
+/* ==========================================================================
+   2. Process Flow Container
+   ========================================================================== */
+
+.hiw-process-flow {
+  position: relative;
+  padding: 3rem 1.5rem;
+  overflow: visible;
+}
+
+.hiw-flow-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: nowrap;
+  padding: 1.5rem 0;
+}
+
+/* ==========================================================================
+   3. Step Cards - Base Styles
+   ========================================================================== */
+
+.hiw-step {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Staggered entrance animation delays */
+.hiw-process-flow.initialized .hiw-step {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hiw-step[data-step="1"] { transition-delay: 0.1s; }
+.hiw-step[data-step="2"] { transition-delay: 0.25s; }
+.hiw-step[data-step="3"] { transition-delay: 0.4s; }
+.hiw-step[data-step="4"] { transition-delay: 0.55s; }
+.hiw-step[data-step="5"] { transition-delay: 0.7s; }
+
+.hiw-step-card {
+  position: relative;
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-xl);
+  padding: 1.5rem;
+  min-width: 200px;
+  max-width: 220px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+}
+
+.hiw-step-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.35),
+    0 0 40px rgba(var(--krot-accent-rgb), 0.2);
+}
+
+/* Step Number Badge */
+.hiw-step-number {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 36px;
+  height: 36px;
+  background: var(--krot-gradient-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--krot-font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--bs-body-bg);
+  z-index: 5;
+  box-shadow: 0 5px 20px rgba(var(--krot-accent-rgb), 0.4);
+  transition: all 0.4s ease;
+}
+
+.hiw-step-card:hover .hiw-step-number {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow: 0 8px 30px rgba(var(--krot-accent-rgb), 0.5);
+}
+
+.step-number-glow {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--krot-gradient-accent);
+  opacity: 0;
+  filter: blur(8px);
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+
+.hiw-step-card:hover .step-number-glow {
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   4. Step Icons
+   ========================================================================== */
+
+.hiw-step-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  border: 1px solid rgba(var(--krot-accent-rgb), 0.3);
+  border-radius: var(--bs-border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.hiw-step-icon i {
+  font-size: 1.75rem;
+  color: var(--krot-accent);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.hiw-step-card:hover .hiw-step-icon {
+  background: var(--krot-gradient-accent);
+  border-color: transparent;
+  transform: scale(1.1);
+  box-shadow: 0 10px 30px rgba(var(--krot-accent-rgb), 0.4);
+}
+
+.hiw-step-card:hover .hiw-step-icon i {
+  color: var(--bs-body-bg);
+}
+
+/* Icon Ring Animation */
+.step-icon-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 2px dashed rgba(var(--krot-accent-rgb), 0.3);
+  opacity: 0;
+  animation: icon-ring-rotate 12s linear infinite;
+  transition: opacity 0.4s ease;
+}
+
+.hiw-step-card:hover .step-icon-ring {
+  opacity: 1;
+}
+
+@keyframes icon-ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Icon Variants */
+.hiw-step-icon-secondary {
+  background: rgba(var(--krot-purple-rgb), 0.15);
+  border-color: rgba(var(--krot-purple-rgb), 0.3);
+}
+
+.hiw-step-icon-secondary i {
+  color: var(--krot-purple);
+}
+
+.hiw-step-card:hover .hiw-step-icon-secondary {
+  background: linear-gradient(135deg, var(--krot-purple) 0%, var(--krot-purple-light) 100%);
+  box-shadow: 0 10px 30px rgba(var(--krot-purple-rgb), 0.4);
+}
+
+.hiw-step-icon-secondary .step-icon-ring {
+  border-color: rgba(var(--krot-purple-rgb), 0.3);
+}
+
+.hiw-step-icon-success {
+  background: rgba(var(--bs-success-rgb), 0.15);
+  border-color: rgba(var(--bs-success-rgb), 0.3);
+}
+
+.hiw-step-icon-success i {
+  color: var(--bs-success);
+}
+
+.hiw-step-card:hover .hiw-step-icon-success {
+  background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+  box-shadow: 0 10px 30px rgba(var(--bs-success-rgb), 0.4);
+}
+
+.hiw-step-icon-success .step-icon-ring {
+  border-color: rgba(var(--bs-success-rgb), 0.3);
+}
+
+.hiw-step-icon-purple {
+  background: rgba(var(--krot-purple-rgb), 0.15);
+  border-color: rgba(var(--krot-purple-rgb), 0.3);
+}
+
+.hiw-step-icon-purple i {
+  color: var(--krot-purple);
+}
+
+.hiw-step-card:hover .hiw-step-icon-purple {
+  background: linear-gradient(135deg, var(--krot-purple) 0%, var(--krot-purple-light) 100%);
+  box-shadow: 0 10px 30px rgba(var(--krot-purple-rgb), 0.4);
+}
+
+.hiw-step-icon-purple .step-icon-ring {
+  border-color: rgba(var(--krot-purple-rgb), 0.3);
+}
+
+/* ==========================================================================
+   5. Step Content
+   ========================================================================== */
+
+.hiw-step-content h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--bs-emphasis-color);
+  transition: color 0.3s ease;
+}
+
+.hiw-step-card:hover .hiw-step-content h4 {
+  color: var(--krot-accent);
+}
+
+.hiw-step-content p {
+  font-size: 0.8125rem;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+/* Step Tags */
+.hiw-step-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  justify-content: center;
+  margin-top: 0.875rem;
+}
+
+.step-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  background: rgba(var(--krot-accent-rgb), 0.08);
+  border-radius: var(--bs-border-radius-pill);
+  font-size: 0.6875rem;
+  color: var(--bs-secondary-color);
+  transition: all 0.3s ease;
+}
+
+.step-tag i {
+  font-size: 0.625rem;
+  color: var(--krot-accent);
+}
+
+.hiw-step-card:hover .step-tag {
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  color: var(--bs-body-color);
+}
+
+/* ==========================================================================
+   6. Connectors Between Steps
+   ========================================================================== */
+
+.hiw-connector {
+  width: 60px;
+  height: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 0.25rem;
+}
+
+.connector-line {
+  width: 100%;
+  height: 3px;
+  background: rgba(var(--krot-accent-rgb), 0.2);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.connector-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 30%;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+  animation: connector-flow 2.5s ease-in-out infinite;
+}
+
+@keyframes connector-flow {
+  0% { left: -30%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.connector-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.connector-particles .particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--krot-accent);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px var(--krot-accent-glow);
+  animation: particle-flow-horizontal 3s ease-in-out infinite;
+}
+
+.connector-particles .particle:nth-child(1) { animation-delay: 0s; }
+.connector-particles .particle:nth-child(2) { animation-delay: 1s; }
+.connector-particles .particle:nth-child(3) { animation-delay: 2s; }
+
+@keyframes particle-flow-horizontal {
+  0% { left: -10px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: calc(100% + 10px); opacity: 0; }
+}
+
+.connector-arrow {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--krot-accent);
+  font-size: 0.75rem;
+  opacity: 0.6;
+  animation: arrow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes arrow-pulse {
+  0%, 100% { opacity: 0.4; transform: translateY(-50%) translateX(0); }
+  50% { opacity: 1; transform: translateY(-50%) translateX(3px); }
+}
+
+/* ==========================================================================
+   7. KROT AI Central Card - Hero Element
+   ========================================================================== */
+
+.hiw-step-hero {
+  z-index: 10;
+}
+
+.hiw-krot-card {
+  min-width: 260px;
+  max-width: 280px;
+  padding: 1.75rem;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 2px solid transparent;
+  position: relative;
+}
+
+/* Gradient border effect */
+.hiw-krot-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--krot-gradient-accent);
+  z-index: -1;
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.hiw-krot-card:hover::before {
+  opacity: 1;
+}
+
+.hiw-krot-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(var(--krot-accent-rgb), 0.3);
+}
+
+/* KROT AI Core Animation Element */
+.hiw-krot-core {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1.25rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.krot-center {
+  position: relative;
+  z-index: 3;
+}
+
+.krot-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  background: var(--krot-gradient-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 10px 40px rgba(var(--krot-accent-rgb), 0.5),
+    0 0 60px rgba(var(--krot-purple-rgb), 0.3);
+  transition: all 0.4s ease;
+}
+
+.krot-icon-wrapper i {
+  font-size: 2rem;
+  color: var(--bs-body-bg);
+}
+
+.hiw-krot-card:hover .krot-icon-wrapper {
+  transform: scale(1.1);
+  box-shadow:
+    0 15px 50px rgba(var(--krot-accent-rgb), 0.6),
+    0 0 80px rgba(var(--krot-purple-rgb), 0.4);
+}
+
+/* KROT Pulse Rings */
+.krot-pulse-ring {
+  position: absolute;
+  inset: 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--krot-accent-rgb), 0.5);
+  animation: krot-pulse-expand 3s ease-out infinite;
+}
+
+.krot-pulse-ring-2 {
+  animation-delay: 1s;
+}
+
+.krot-pulse-ring-3 {
+  animation-delay: 2s;
+}
+
+@keyframes krot-pulse-expand {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* KROT Orbiting Rings */
+.krot-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed transparent;
+}
+
+.krot-orbit-1 {
+  inset: -8px;
+  border-color: rgba(var(--krot-accent-rgb), 0.4);
+  animation: krot-orbit-rotate 20s linear infinite;
+}
+
+.krot-orbit-2 {
+  inset: -18px;
+  border-color: rgba(var(--krot-purple-rgb), 0.3);
+  animation: krot-orbit-rotate 15s linear infinite reverse;
+}
+
+.krot-orbit-3 {
+  inset: -28px;
+  border-color: rgba(var(--krot-accent-rgb), 0.2);
+  animation: krot-orbit-rotate 25s linear infinite;
+}
+
+@keyframes krot-orbit-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* KROT AI Title with Gradient */
+.hiw-krot-title {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem !important;
+}
+
+/* KROT Processes */
+.hiw-krot-processes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.krot-process-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(var(--krot-accent-rgb), 0.08);
+  border-radius: var(--bs-border-radius);
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+  opacity: 0.7;
+}
+
+.krot-process-item i {
+  font-size: 0.875rem;
+  color: var(--krot-accent);
+  transition: all 0.3s ease;
+}
+
+.krot-process-item.active {
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  border-color: rgba(var(--krot-accent-rgb), 0.3);
+  color: var(--bs-body-color);
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+.krot-process-item.active i {
+  color: var(--krot-accent-light);
+}
+
+.hiw-krot-card:hover .krot-process-item {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   8. Progress Indicator
+   ========================================================================== */
+
+.hiw-progress {
+  max-width: 600px;
+  margin: 3rem auto 0;
+}
+
+.hiw-progress-track {
+  height: 4px;
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.hiw-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--krot-gradient-accent);
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(var(--krot-accent-rgb), 0.5);
+}
+
+/* Progress states */
+.hiw-process-flow[data-progress="1"] .hiw-progress-fill { width: 10%; }
+.hiw-process-flow[data-progress="2"] .hiw-progress-fill { width: 30%; }
+.hiw-process-flow[data-progress="3"] .hiw-progress-fill { width: 50%; }
+.hiw-process-flow[data-progress="4"] .hiw-progress-fill { width: 75%; }
+.hiw-process-flow[data-progress="5"] .hiw-progress-fill { width: 100%; }
+
+.hiw-progress-steps {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+}
+
+.hiw-progress-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bs-secondary-bg);
+  border: 2px solid var(--krot-glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.hiw-progress-dot span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+  transition: all 0.3s ease;
+}
+
+.hiw-progress-dot:hover {
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  transform: scale(1.15);
+}
+
+.hiw-progress-dot.active {
+  background: var(--krot-gradient-accent);
+  border-color: transparent;
+  box-shadow: 0 0 20px rgba(var(--krot-accent-rgb), 0.5);
+}
+
+.hiw-progress-dot.active span {
+  color: var(--bs-body-bg);
+}
+
+.hiw-progress-dot.completed {
+  background: var(--bs-success);
+  border-color: transparent;
+}
+
+.hiw-progress-dot.completed span {
+  color: var(--bs-body-bg);
+}
+
+/* KROT dot special styling */
+.hiw-progress-dot-krot {
+  width: 40px;
+  height: 40px;
+}
+
+.hiw-progress-dot-krot span i {
+  font-size: 1rem;
+}
+
+.hiw-progress-dot-krot.active {
+  box-shadow:
+    0 0 30px rgba(var(--krot-accent-rgb), 0.5),
+    0 0 60px rgba(var(--krot-purple-rgb), 0.3);
+}
+
+/* ==========================================================================
+   9. Floating Metrics
+   ========================================================================== */
+
+.hiw-floating-metrics {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hiw-metric {
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 130px;
+  transition: all 0.4s ease;
+  animation: metric-float 6s ease-in-out infinite;
+}
+
+.hiw-metric:nth-child(2) { animation-delay: 1s; }
+.hiw-metric:nth-child(3) { animation-delay: 2s; }
+
+@keyframes metric-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hiw-metric:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(var(--krot-accent-rgb), 0.2);
+}
+
+.hiw-metric i {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hiw-metric-time i { color: var(--krot-accent); }
+.hiw-metric-depth i { color: var(--krot-purple); }
+.hiw-metric-accuracy i { color: var(--bs-success); }
+
+.hiw-metric-value {
+  font-family: var(--krot-font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  background: var(--krot-gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.hiw-metric-depth .hiw-metric-value {
+  background: linear-gradient(135deg, var(--krot-purple) 0%, var(--krot-purple-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hiw-metric-accuracy .hiw-metric-value {
+  background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hiw-metric small {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+}
+
+/* Metric hover color accents */
+.hiw-metric-time:hover {
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--krot-accent-rgb), 0.3);
+}
+
+.hiw-metric-depth:hover {
+  border-color: rgba(var(--krot-purple-rgb), 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--krot-purple-rgb), 0.3);
+}
+
+.hiw-metric-accuracy:hover {
+  border-color: rgba(var(--bs-success-rgb), 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--bs-success-rgb), 0.3);
+}
+
+/* ==========================================================================
+   10. Active/Completed Step States
+   ========================================================================== */
+
+.hiw-step.active .hiw-step-card {
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.3),
+    0 0 35px rgba(var(--krot-accent-rgb), 0.2);
+  transform: translateY(-8px) scale(1.02);
+}
+
+.hiw-step.active .hiw-step-icon {
+  background: var(--krot-gradient-accent);
+  border-color: transparent;
+  box-shadow: 0 8px 25px rgba(var(--krot-accent-rgb), 0.4);
+}
+
+.hiw-step.active .hiw-step-icon i {
+  color: var(--bs-body-bg);
+}
+
+.hiw-step.active .step-icon-ring {
+  opacity: 1;
+}
+
+.hiw-step.active .hiw-step-content h4 {
+  color: var(--krot-accent);
+}
+
+.hiw-step.completed .hiw-step-number {
+  background: var(--bs-success);
+}
+
+.hiw-step.completed .hiw-step-icon {
+  background: rgba(var(--bs-success-rgb), 0.2);
+  border-color: rgba(var(--bs-success-rgb), 0.4);
+}
+
+.hiw-step.completed .hiw-step-icon i {
+  color: var(--bs-success);
+}
+
+/* ==========================================================================
+   11. Responsive Design
+   ========================================================================== */
+
+/* Large Desktop */
+@media (max-width: 1399.98px) {
+  .hiw-step-card {
+    min-width: 180px;
+    max-width: 200px;
+    padding: 1.25rem;
+  }
+
+  .hiw-krot-card {
+    min-width: 240px;
+    max-width: 260px;
+  }
+
+  .hiw-connector {
+    width: 50px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .hiw-flow-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .hiw-step {
+    flex-direction: column;
+  }
+
+  .hiw-step-card {
+    min-width: 280px;
+    max-width: 320px;
+  }
+
+  .hiw-krot-card {
+    min-width: 300px;
+    max-width: 340px;
+  }
+
+  /* Vertical connectors */
+  .hiw-connector {
+    width: 4px;
+    height: 50px;
+    margin: 0.5rem 0;
+  }
+
+  .connector-line {
+    width: 3px;
+    height: 100%;
+  }
+
+  .connector-line::after {
+    width: 100%;
+    height: 30%;
+    animation: connector-flow-vertical 2.5s ease-in-out infinite;
+  }
+
+  @keyframes connector-flow-vertical {
+    0% { top: -30%; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .connector-particles .particle {
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    animation: particle-flow-vertical 3s ease-in-out infinite;
+  }
+
+  @keyframes particle-flow-vertical {
+    0% { top: -10px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: calc(100% + 10px); opacity: 0; }
+  }
+
+  .connector-arrow {
+    right: auto;
+    bottom: -8px;
+    top: auto;
+    transform: translateX(-50%) rotate(90deg);
+    left: 50%;
+  }
+
+  /* Glow reduced */
+  #how-it-works .hiw-glow-primary,
+  #how-it-works .hiw-glow-secondary,
+  #how-it-works .hiw-glow-center {
+    opacity: 0.6;
+  }
+
+  .hiw-floating-metrics {
+    gap: 1rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  .hiw-step-card {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+
+  .hiw-krot-card {
+    min-width: 100%;
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .hiw-step-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .hiw-step-icon i {
+    font-size: 1.5rem;
+  }
+
+  .hiw-krot-core {
+    width: 90px;
+    height: 90px;
+  }
+
+  .krot-icon-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+
+  .krot-icon-wrapper i {
+    font-size: 1.75rem;
+  }
+
+  .krot-pulse-ring {
+    width: 60px;
+    height: 60px;
+  }
+
+  .krot-orbit-1 { inset: -6px; }
+  .krot-orbit-2 { inset: -14px; }
+  .krot-orbit-3 { inset: -22px; }
+
+  .hiw-krot-title {
+    font-size: 1.25rem !important;
+  }
+
+  .krot-process-item {
+    padding: 0.375rem 0.625rem;
+    font-size: 0.6875rem;
+  }
+
+  .hiw-connector {
+    height: 40px;
+  }
+
+  .hiw-progress {
+    margin-top: 2rem;
+  }
+
+  .hiw-progress-dot {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hiw-progress-dot-krot {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hiw-floating-metrics {
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hiw-metric {
+    padding: 0.875rem 1rem;
+    min-width: 110px;
+  }
+
+  .hiw-metric i {
+    font-size: 1.25rem;
+  }
+
+  .hiw-metric-value {
+    font-size: 1.125rem;
+  }
+
+  #how-it-works .hiw-glow-primary,
+  #how-it-works .hiw-glow-secondary {
+    opacity: 0.4;
+  }
+
+  #how-it-works .hiw-glow-center {
+    display: none;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .hiw-step-tags {
+    gap: 0.25rem;
+  }
+
+  .step-tag {
+    padding: 0.1875rem 0.5rem;
+    font-size: 0.625rem;
+  }
+
+  .hiw-floating-metrics {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .hiw-metric {
+    flex: 1;
+    min-width: 90px;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .hiw-metric small {
+    font-size: 0.6875rem;
+  }
+
+  .hiw-progress-steps {
+    padding: 0;
+  }
+
+  .hiw-progress-dot {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hiw-progress-dot-krot {
+    width: 32px;
+    height: 32px;
+  }
+
+  #how-it-works .hiw-glow-secondary {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   12. Accessibility (Reduced Motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  #how-it-works .hiw-glow-primary,
+  #how-it-works .hiw-glow-secondary,
+  #how-it-works .hiw-glow-center,
+  #how-it-works .section-header h2::after,
+  .step-icon-ring,
+  .krot-orbit,
+  .krot-pulse-ring,
+  .connector-line::after,
+  .connector-particles .particle,
+  .connector-arrow,
+  .hiw-metric {
+    animation: none;
+  }
+
+  .hiw-step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hiw-step-card:hover,
+  .hiw-krot-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .hiw-step-card:hover .hiw-step-number {
+    transform: scale(1.05);
+  }
+
+  .hiw-step-card:hover .hiw-step-icon,
+  .hiw-krot-card:hover .krot-icon-wrapper {
+    transform: scale(1.05);
+  }
+
+  .hiw-metric:hover {
+    transform: translateY(-5px) scale(1.02);
+  }
+
+  .hiw-progress-fill {
+    transition: width 0.3s ease;
+  }
 }

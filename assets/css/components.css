@@ -139,7 +139,7 @@
   padding-left: 80px;
   padding-bottom: 30px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .timeline-item:last-child {
@@ -149,7 +149,9 @@
 .timeline-marker {
   position: absolute;
   left: 0;
-  top: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: -15px;
   width: 56px;
   height: 56px;
   background: var(--bs-primary);
@@ -192,7 +194,7 @@
 }
 
 .timeline-item:hover .timeline-marker {
-  transform: scale(1.1);
+  transform: translateY(-50%) scale(1.1);
   box-shadow: 0 0 40px var(--krot-accent-glow);
 }
 

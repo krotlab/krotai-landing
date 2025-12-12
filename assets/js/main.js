@@ -264,6 +264,121 @@
   }
 
   /**
+   * Advantages Section - Enhanced Animations
+   * Counter animation for metrics + card hover effects
+   */
+  const advantagesSection = select('#advantages');
+  if (advantagesSection) {
+    const metrics = select('.advantage-metric', true);
+    const cards = select('#advantages .card.card-glass', true);
+
+    /**
+     * Animate counter from 0 to target value
+     */
+    function animateCounter(element, duration = 2000) {
+      const valueEl = element.querySelector('.advantage-metric-value');
+      if (!valueEl) return;
+
+      const text = valueEl.textContent;
+      const match = text.match(/(\d+)/);
+      if (!match) return;
+
+      const targetValue = parseInt(match[1], 10);
+      const suffix = text.replace(/\d+/, '');
+      const startTime = performance.now();
+
+      function updateCounter(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Easing function for smooth animation
+        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+        const currentValue = Math.round(targetValue * easeOutQuart);
+
+        valueEl.textContent = currentValue + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        }
+      }
+
+      requestAnimationFrame(updateCounter);
+    }
+
+    /**
+     * Add staggered entrance animation to cards
+     */
+    function animateCards() {
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 100 + index * 80);
+      });
+    }
+
+    /**
+     * Mouse parallax effect for floating metrics
+     */
+    function initParallaxMetrics() {
+      const container = advantagesSection.querySelector('.container');
+      if (!container || !metrics.length) return;
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+        const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+
+        metrics.forEach((metric, index) => {
+          const intensity = 15 + index * 5;
+          const offsetX = x * intensity;
+          const offsetY = y * intensity;
+
+          metric.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        });
+      });
+
+      container.addEventListener('mouseleave', () => {
+        metrics.forEach((metric) => {
+          metric.style.transform = 'translate(0, 0)';
+          metric.style.transition = 'transform 0.5s ease';
+        });
+      });
+    }
+
+    /**
+     * Initialize with Intersection Observer
+     */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!prefersReducedMotion.matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Animate counters
+            metrics.forEach((metric, index) => {
+              setTimeout(() => {
+                animateCounter(metric, 1500);
+              }, index * 200);
+            });
+
+            // Initialize parallax
+            initParallaxMetrics();
+
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(advantagesSection);
+    }
+  }
+
+  /**
    * Hero Demo Animation - Tab Carousel with auto-switching steps
    */
   const heroDemo = select('#heroDemo');
@@ -481,6 +596,502 @@
       }, { threshold: 0.3 });
 
       observer.observe(heroDemo);
+    }
+  }
+
+  /**
+   * Solution Section - Pipeline Animation
+   * Auto-switching stages with KROT AI process highlight
+   */
+  const solutionPipeline = select('#solutionPipeline');
+  if (solutionPipeline) {
+    const stages = select('.pipeline-stage', true);
+    const progressSteps = select('.progress-step', true);
+    const krotProcesses = select('.krot-process', true);
+    const metrics = select('.solution-metric', true);
+    const totalStages = stages.length;
+    let currentStage = 0;
+    let animationInterval = null;
+    const stageDuration = 4000; // 4 seconds per stage
+    const processDuration = 1000; // 1s per KROT process
+
+    /**
+     * Initialize the pipeline
+     */
+    function initPipeline() {
+      setTimeout(() => {
+        solutionPipeline.classList.add('initialized');
+      }, 300);
+
+      // Start animation after entrance
+      setTimeout(() => {
+        startPipelineAnimation();
+      }, 1200);
+    }
+
+    /**
+     * Set active stage
+     */
+    function setActiveStage(index) {
+      // Update stages
+      stages.forEach((stage, i) => {
+        stage.classList.remove('active', 'completed');
+        if (i < index) {
+          stage.classList.add('completed');
+        } else if (i === index) {
+          stage.classList.add('active');
+        }
+      });
+
+      // Update progress steps
+      progressSteps.forEach((step, i) => {
+        step.classList.remove('active', 'completed');
+        if (i < index) {
+          step.classList.add('completed');
+        } else if (i === index) {
+          step.classList.add('active');
+        }
+      });
+
+      // Update progress bar
+      solutionPipeline.setAttribute('data-progress', index + 1);
+
+      // If KROT AI stage (center), animate processes
+      if (index === 1) {
+        animateKrotProcesses();
+      } else {
+        resetKrotProcesses();
+      }
+
+      currentStage = index;
+    }
+
+    /**
+     * Animate KROT AI internal processes
+     */
+    function animateKrotProcesses() {
+      krotProcesses.forEach((process, i) => {
+        setTimeout(() => {
+          krotProcesses.forEach(p => p.classList.remove('active'));
+          process.classList.add('active');
+        }, i * processDuration);
+      });
+    }
+
+    /**
+     * Reset KROT processes
+     */
+    function resetKrotProcesses() {
+      krotProcesses.forEach(p => p.classList.remove('active'));
+    }
+
+    /**
+     * Start the animation loop
+     */
+    function startPipelineAnimation() {
+      if (animationInterval) return;
+
+      setActiveStage(0);
+
+      animationInterval = setInterval(() => {
+        currentStage++;
+        if (currentStage >= totalStages) {
+          // Complete cycle, restart after delay
+          setTimeout(() => {
+            resetPipeline();
+            setActiveStage(0);
+            // Restart the interval
+            animationInterval = setInterval(() => {
+              currentStage++;
+              if (currentStage >= totalStages) {
+                stopPipelineAnimation();
+                setTimeout(() => {
+                  resetPipeline();
+                  startPipelineAnimation();
+                }, 2000);
+              } else {
+                setActiveStage(currentStage);
+              }
+            }, stageDuration);
+          }, 2000);
+          stopPipelineAnimation();
+        } else {
+          setActiveStage(currentStage);
+        }
+      }, stageDuration);
+    }
+
+    /**
+     * Stop animation
+     */
+    function stopPipelineAnimation() {
+      if (animationInterval) {
+        clearInterval(animationInterval);
+        animationInterval = null;
+      }
+    }
+
+    /**
+     * Reset pipeline to initial state
+     */
+    function resetPipeline() {
+      stages.forEach(stage => {
+        stage.classList.remove('active', 'completed');
+      });
+      progressSteps.forEach(step => {
+        step.classList.remove('active', 'completed');
+      });
+      resetKrotProcesses();
+      solutionPipeline.setAttribute('data-progress', '0');
+      currentStage = 0;
+    }
+
+    /**
+     * Handle stage clicks
+     */
+    stages.forEach((stage, index) => {
+      stage.addEventListener('click', () => {
+        stopPipelineAnimation();
+        setActiveStage(index);
+
+        // Resume after delay
+        setTimeout(() => {
+          currentStage = index + 1;
+          if (currentStage < totalStages) {
+            animationInterval = setInterval(() => {
+              currentStage++;
+              if (currentStage >= totalStages) {
+                setTimeout(() => {
+                  resetPipeline();
+                  startPipelineAnimation();
+                }, 2000);
+                stopPipelineAnimation();
+              } else {
+                setActiveStage(currentStage);
+              }
+            }, stageDuration);
+          } else {
+            setTimeout(() => {
+              resetPipeline();
+              startPipelineAnimation();
+            }, 2000);
+          }
+        }, stageDuration);
+      });
+    });
+
+    /**
+     * Initialize with Intersection Observer
+     */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!prefersReducedMotion.matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            initPipeline();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(solutionPipeline);
+    } else {
+      // Show all stages completed without animation
+      solutionPipeline.classList.add('initialized');
+      stages.forEach(stage => stage.classList.add('completed'));
+      progressSteps.forEach(step => step.classList.add('completed'));
+      solutionPipeline.setAttribute('data-progress', '3');
+    }
+  }
+
+  /**
+   * =========================================================================
+   * How It Works Section - Process Flow Animation (Complete Redesign)
+   * Premium auto-switching with KROT AI highlight and progress indicator
+   * =========================================================================
+   */
+  const hiwProcessFlow = select('#hiwProcessFlow');
+  if (hiwProcessFlow) {
+    const steps = select('.hiw-step', true);
+    const progressDots = select('.hiw-progress-dot', true);
+    const krotProcesses = select('.krot-process-item', true);
+    const totalSteps = steps.length;
+    let currentStep = 0;
+    let animationInterval = null;
+    let krotProcessInterval = null;
+    const stepDuration = 4000; // 4 seconds per step
+    const krotProcessDuration = 1200; // 1.2s per KROT process animation
+
+    /**
+     * Initialize the process flow
+     */
+    function initProcessFlow() {
+      // Trigger entrance animations
+      setTimeout(() => {
+        hiwProcessFlow.classList.add('initialized');
+      }, 300);
+
+      // Start auto-switching after entrance
+      setTimeout(() => {
+        startProcessAnimation();
+      }, 1500);
+    }
+
+    /**
+     * Set active step and update all UI elements
+     */
+    function setActiveStep(index) {
+      // Update steps
+      steps.forEach((step, i) => {
+        step.classList.remove('active', 'completed');
+        if (i < index) {
+          step.classList.add('completed');
+        } else if (i === index) {
+          step.classList.add('active');
+        }
+      });
+
+      // Update progress dots
+      progressDots.forEach((dot, i) => {
+        dot.classList.remove('active', 'completed');
+        if (i < index) {
+          dot.classList.add('completed');
+        } else if (i === index) {
+          dot.classList.add('active');
+        }
+      });
+
+      // Update progress bar via data attribute
+      hiwProcessFlow.setAttribute('data-progress', index + 1);
+
+      // Handle KROT AI center step (index 2 = step 3)
+      if (index === 2) {
+        animateKrotProcesses();
+      } else {
+        stopKrotProcesses();
+      }
+
+      currentStep = index;
+    }
+
+    /**
+     * Animate KROT AI internal processes sequentially
+     */
+    function animateKrotProcesses() {
+      if (krotProcessInterval) return;
+
+      let currentProcess = 0;
+      const totalProcesses = krotProcesses.length;
+
+      // Activate first process immediately
+      if (krotProcesses[0]) {
+        krotProcesses[0].classList.add('active');
+      }
+
+      krotProcessInterval = setInterval(() => {
+        // Remove active from all
+        krotProcesses.forEach(p => p.classList.remove('active'));
+
+        currentProcess++;
+        if (currentProcess >= totalProcesses) {
+          currentProcess = 0;
+        }
+
+        // Activate current process
+        if (krotProcesses[currentProcess]) {
+          krotProcesses[currentProcess].classList.add('active');
+        }
+      }, krotProcessDuration);
+    }
+
+    /**
+     * Stop KROT processes animation
+     */
+    function stopKrotProcesses() {
+      if (krotProcessInterval) {
+        clearInterval(krotProcessInterval);
+        krotProcessInterval = null;
+      }
+      krotProcesses.forEach(p => p.classList.remove('active'));
+    }
+
+    /**
+     * Start the auto-switching animation
+     */
+    function startProcessAnimation() {
+      if (animationInterval) return;
+
+      setActiveStep(0);
+
+      animationInterval = setInterval(() => {
+        currentStep++;
+        if (currentStep >= totalSteps) {
+          // All steps completed
+          completeAllSteps();
+
+          // Reset and restart after delay
+          setTimeout(() => {
+            resetProcessFlow();
+            startProcessAnimation();
+          }, 3000);
+
+          stopProcessAnimation();
+        } else {
+          setActiveStep(currentStep);
+        }
+      }, stepDuration);
+    }
+
+    /**
+     * Stop animation
+     */
+    function stopProcessAnimation() {
+      if (animationInterval) {
+        clearInterval(animationInterval);
+        animationInterval = null;
+      }
+      stopKrotProcesses();
+    }
+
+    /**
+     * Mark all steps as completed
+     */
+    function completeAllSteps() {
+      steps.forEach(step => {
+        step.classList.remove('active');
+        step.classList.add('completed');
+      });
+      progressDots.forEach(dot => {
+        dot.classList.remove('active');
+        dot.classList.add('completed');
+      });
+      hiwProcessFlow.setAttribute('data-progress', '5');
+      stopKrotProcesses();
+    }
+
+    /**
+     * Reset to initial state
+     */
+    function resetProcessFlow() {
+      steps.forEach(step => {
+        step.classList.remove('active', 'completed');
+      });
+      progressDots.forEach(dot => {
+        dot.classList.remove('active', 'completed');
+      });
+      hiwProcessFlow.setAttribute('data-progress', '0');
+      currentStep = 0;
+      stopKrotProcesses();
+    }
+
+    /**
+     * Handle step card clicks
+     */
+    steps.forEach((step, index) => {
+      const card = step.querySelector('.hiw-step-card');
+      if (card) {
+        card.addEventListener('click', () => {
+          stopProcessAnimation();
+          setActiveStep(index);
+
+          // Resume after delay
+          setTimeout(() => {
+            currentStep = index + 1;
+            if (currentStep < totalSteps) {
+              animationInterval = setInterval(() => {
+                currentStep++;
+                if (currentStep >= totalSteps) {
+                  completeAllSteps();
+                  setTimeout(() => {
+                    resetProcessFlow();
+                    startProcessAnimation();
+                  }, 3000);
+                  stopProcessAnimation();
+                } else {
+                  setActiveStep(currentStep);
+                }
+              }, stepDuration);
+            } else {
+              completeAllSteps();
+              setTimeout(() => {
+                resetProcessFlow();
+                startProcessAnimation();
+              }, 3000);
+            }
+          }, stepDuration);
+        });
+
+        // Keyboard accessibility
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Шаг ${index + 1}`);
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.click();
+          }
+        });
+      }
+    });
+
+    /**
+     * Handle progress dot clicks
+     */
+    progressDots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        stopProcessAnimation();
+        setActiveStep(index);
+
+        // Resume after delay
+        setTimeout(() => {
+          currentStep = index + 1;
+          if (currentStep < totalSteps) {
+            animationInterval = setInterval(() => {
+              currentStep++;
+              if (currentStep >= totalSteps) {
+                completeAllSteps();
+                setTimeout(() => {
+                  resetProcessFlow();
+                  startProcessAnimation();
+                }, 3000);
+                stopProcessAnimation();
+              } else {
+                setActiveStep(currentStep);
+              }
+            }, stepDuration);
+          } else {
+            completeAllSteps();
+            setTimeout(() => {
+              resetProcessFlow();
+              startProcessAnimation();
+            }, 3000);
+          }
+        }, stepDuration);
+      });
+    });
+
+    /**
+     * Initialize with Intersection Observer
+     */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!prefersReducedMotion.matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            initProcessFlow();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+
+      observer.observe(hiwProcessFlow);
+    } else {
+      // Reduced motion: show all completed without animation
+      hiwProcessFlow.classList.add('initialized');
+      completeAllSteps();
     }
   }
 
