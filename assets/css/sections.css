@@ -2152,6 +2152,19 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 0.25rem !important;
+  transition: all 0.3s ease;
+}
+
+.hiw-krot-card:hover .hiw-krot-title {
+  background: #fff;
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* KROT Card subtitle - high contrast */
+.hiw-krot-card .hiw-step-content p {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* KROT Processes */
@@ -2167,13 +2180,12 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: rgba(var(--krot-accent-rgb), 0.08);
+  background: rgba(15, 23, 42, 0.75);
   border-radius: var(--bs-border-radius);
   font-size: 0.75rem;
-  color: var(--bs-secondary-color);
+  color: rgba(255, 255, 255, 0.9);
   transition: all 0.4s ease;
-  border: 1px solid transparent;
-  opacity: 0.7;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .krot-process-item i {
@@ -2183,11 +2195,11 @@
 }
 
 .krot-process-item.active {
-  background: rgba(var(--krot-accent-rgb), 0.15);
-  border-color: rgba(var(--krot-accent-rgb), 0.3);
-  color: var(--bs-body-color);
-  opacity: 1;
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(var(--krot-accent-rgb), 0.5);
+  color: #fff;
   transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .krot-process-item.active i {
@@ -2195,7 +2207,8 @@
 }
 
 .hiw-krot-card:hover .krot-process-item {
-  opacity: 0.9;
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 /* ==========================================================================
@@ -2732,4 +2745,168 @@
   .hiw-progress-fill {
     transition: width 0.3s ease;
   }
+}
+
+/* ==========================================================================
+   Solution Section - Bento Grid Redesign
+   ========================================================================== */
+
+.solution-bento {
+  position: relative;
+  z-index: 2;
+  padding: 1rem 0;
+}
+
+.bento-card {
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--krot-glass-border);
+  border-radius: var(--bs-border-radius-xl);
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(var(--krot-accent-rgb), 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--krot-accent-rgb), 0.15);
+}
+
+/* Main Feature Card */
+.bento-main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(165deg, var(--krot-glass-bg) 0%, rgba(var(--krot-accent-rgb), 0.05) 100%);
+}
+
+.bento-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  background: var(--krot-gradient-accent);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(var(--krot-accent-rgb), 0.3);
+}
+
+.bento-icon-wrapper i {
+  font-size: 32px;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+.bento-icon-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(var(--krot-accent-rgb), 0.5);
+  animation: bento-pulse 3s infinite;
+}
+
+@keyframes bento-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.bento-content h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #fff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bento-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bento-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--bs-gray-300);
+}
+
+.bento-list li i {
+  font-size: 1.1rem;
+}
+
+/* Secondary Cards */
+.bento-secondary {
+  padding: 2rem;
+}
+
+.bento-icon-small {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.bg-purple-subtle {
+  background: rgba(var(--krot-purple-rgb), 0.15);
+  color: var(--krot-purple);
+}
+
+.bg-blue-subtle {
+  background: rgba(var(--krot-accent-rgb), 0.15);
+  color: var(--krot-accent);
+}
+
+.bento-secondary h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--bs-white);
+}
+
+/* Stat Cards */
+.bento-stat {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--bs-gray-400);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Visual Element in Main Card */
+.ai-wave-visual {
+  height: 60px;
+  width: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2306b6d4' fill-opacity='0.2' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: bottom;
+  opacity: 0.5;
+  margin-top: auto;
+  border-radius: 0 0 var(--bs-border-radius-xl) var(--bs-border-radius-xl);
 }

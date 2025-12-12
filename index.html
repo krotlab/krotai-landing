@@ -348,192 +348,92 @@
       <div class="solution-glow-center" aria-hidden="true"></div>
 
       <div class="container" data-aos="fade-up">
-
-        <!-- Section Header -->
         <div class="section-header">
           <h2>Решение <span class="text-gradient">KROT AI</span></h2>
-          <p class="text-body-secondary">Как искусственный интеллект трансформирует расследование инцидентов</p>
+          <p class="text-body-secondary">Единая платформа для расследования инцидентов</p>
         </div>
 
-        <!-- Main Pipeline Visualization -->
-        <div class="solution-pipeline" id="solutionPipeline" data-progress="0">
-
-          <!-- Pipeline Flow Container -->
-          <div class="pipeline-flow">
-
-            <!-- Stage 1: Input (Incident) -->
-            <div class="pipeline-stage" data-stage="1">
-              <div class="stage-card glass">
-                <div class="stage-icon stage-icon-input">
-                  <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
-                  <div class="stage-pulse"></div>
-                </div>
-                <div class="stage-content">
-                  <h4>Инцидент</h4>
-                  <p class="text-body-secondary">Входные данные</p>
-                </div>
-                <div class="stage-items">
-                  <span class="stage-item"><i class="bi bi-file-earmark-text"></i> Акты</span>
-                  <span class="stage-item"><i class="bi bi-chat-quote"></i> Показания</span>
-                  <span class="stage-item"><i class="bi bi-image"></i> Фото</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Animated Connection Line 1 -->
-            <div class="pipeline-connector">
-              <div class="connector-line">
-                <div class="connector-flow"></div>
-              </div>
-              <div class="connector-particles">
-                <span class="particle" style="--delay: 0s"></span>
-                <span class="particle" style="--delay: 0.5s"></span>
-                <span class="particle" style="--delay: 1s"></span>
-              </div>
-            </div>
-
-            <!-- Stage 2: KROT AI Processing (Central Hero) -->
-            <div class="pipeline-stage pipeline-stage-center" data-stage="2">
-              <div class="stage-card stage-card-hero glass">
-                <!-- KROT AI Logo with Gradient Border -->
-                <div class="krot-ai-core">
-                  <div class="krot-ring krot-ring-outer"></div>
-                  <div class="krot-ring krot-ring-inner"></div>
-                  <div class="krot-icon">
-                    <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+        <!-- New Bento Grid Layout -->
+        <div class="solution-bento">
+          <div class="row g-4">
+            <!-- Main Feature: AI Investigator -->
+            <div class="col-lg-6">
+              <div class="bento-card bento-main glass h-100">
+                <div class="bento-content">
+                  <div class="bento-icon-wrapper mb-4">
+                    <div class="bento-icon-pulse"></div>
+                    <i class="bi bi-robot"></i>
                   </div>
-                  <div class="krot-pulse-rings">
-                    <span class="krot-pulse" style="--delay: 0s"></span>
-                    <span class="krot-pulse" style="--delay: 1s"></span>
-                    <span class="krot-pulse" style="--delay: 2s"></span>
+                  <h3>ИИ-Расследователь</h3>
+                  <p>Автономный агент, который проводит интервью с очевидцами, адаптируя вопросы в реальном времени для выявления скрытых деталей.</p>
+                  <ul class="bento-list mt-4">
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Адаптивные сценарии опроса</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Анализ невербальных сигналов</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Исключение давления на свидетеля</li>
+                  </ul>
+                </div>
+                <div class="bento-visual">
+                  <div class="ai-wave-visual"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-6">
+              <div class="row g-4">
+                <!-- Secondary Feature: Deep Analysis -->
+                <div class="col-12">
+                  <div class="bento-card bento-secondary glass">
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="bento-icon-small bg-purple-subtle text-purple">
+                        <i class="bi bi-diagram-3-fill"></i>
+                      </div>
+                      <div>
+                        <h4>Глубокий RCA Анализ</h4>
+                        <p class="mb-0 small text-body-secondary">Автоматическое построение дерева причин и диаграммы Ишикавы до 3-го уровня глубины.</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="stage-content">
-                  <h4 class="text-gradient-krot">KROT AI</h4>
-                  <p class="text-body-secondary">Интеллектуальный анализ</p>
-                </div>
-                <!-- Processing Steps Inside KROT -->
-                <div class="krot-processes">
-                  <div class="krot-process" data-process="1">
-                    <i class="bi bi-chat-dots"></i>
-                    <span>ИИ-интервью</span>
-                  </div>
-                  <div class="krot-process" data-process="2">
-                    <i class="bi bi-diagram-3"></i>
-                    <span>RCA-анализ</span>
-                  </div>
-                  <div class="krot-process" data-process="3">
-                    <i class="bi bi-tree"></i>
-                    <span>Дерево причин</span>
+
+                <!-- Secondary Feature: Documentation -->
+                <div class="col-12">
+                  <div class="bento-card bento-secondary glass">
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="bento-icon-small bg-blue-subtle text-primary">
+                        <i class="bi bi-file-earmark-text-fill"></i>
+                      </div>
+                      <div>
+                        <h4>Мгновенная отчётность</h4>
+                        <p class="mb-0 small text-body-secondary">Генерация полного пакета документов по стандартам компании за 1 клик.</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
 
-            <!-- Animated Connection Line 2 -->
-            <div class="pipeline-connector">
-              <div class="connector-line">
-                <div class="connector-flow"></div>
-              </div>
-              <div class="connector-particles">
-                <span class="particle" style="--delay: 0.2s"></span>
-                <span class="particle" style="--delay: 0.7s"></span>
-                <span class="particle" style="--delay: 1.2s"></span>
-              </div>
-            </div>
-
-            <!-- Stage 3: Output (Results) -->
-            <div class="pipeline-stage" data-stage="3">
-              <div class="stage-card glass">
-                <div class="stage-icon stage-icon-output">
-                  <i class="bi bi-file-earmark-check-fill" aria-hidden="true"></i>
-                  <div class="stage-pulse stage-pulse-success"></div>
+                <!-- Stats Row -->
+                <div class="col-6">
+                  <div class="bento-card bento-stat glass text-center">
+                    <div class="stat-value text-gradient">10x</div>
+                    <div class="stat-label">Быстрее</div>
+                  </div>
                 </div>
-                <div class="stage-content">
-                  <h4>Результат</h4>
-                  <p class="text-body-secondary">Готовые документы</p>
-                </div>
-                <div class="stage-items stage-items-output">
-                  <span class="stage-item"><i class="bi bi-file-text"></i> Отчёт</span>
-                  <span class="stage-item"><i class="bi bi-diagram-2"></i> Причины</span>
-                  <span class="stage-item"><i class="bi bi-check2-all"></i> Меры</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Progress Indicator -->
-          <div class="pipeline-progress">
-            <div class="pipeline-progress-bar"></div>
-            <div class="pipeline-progress-steps">
-              <span class="progress-step" data-step="1">Вход</span>
-              <span class="progress-step" data-step="2">Обработка</span>
-              <span class="progress-step" data-step="3">Результат</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Floating Metrics (Around Pipeline) -->
-        <div class="solution-metrics">
-          <div class="solution-metric solution-metric-speed glass" data-aos="fade-up" data-aos-delay="300">
-            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
-            <div class="metric-value" data-count="10">10x</div>
-            <div class="metric-label">Быстрее</div>
-          </div>
-          <div class="solution-metric solution-metric-depth glass" data-aos="fade-up" data-aos-delay="400">
-            <i class="bi bi-layers-fill" aria-hidden="true"></i>
-            <div class="metric-value" data-count="3">3</div>
-            <div class="metric-label">Уровня глубины</div>
-          </div>
-          <div class="solution-metric solution-metric-accuracy glass" data-aos="fade-up" data-aos-delay="500">
-            <i class="bi bi-bullseye" aria-hidden="true"></i>
-            <div class="metric-value" data-count="100">100%</div>
-            <div class="metric-label">Объективность</div>
-          </div>
-        </div>
-
-        <!-- Features List (Below Pipeline) -->
-        <div class="row justify-content-center mt-5">
-          <div class="col-lg-11">
-            <div class="solution-features-grid" data-aos="fade-up" data-aos-delay="600">
-              <div class="feature-card glass">
-                <div class="feature-icon">
-                  <i class="bi bi-chat-square-dots"></i>
-                </div>
-                <div class="feature-content">
-                  <h5>Адаптивные интервью</h5>
-                  <p>ИИ задаёт вопросы, которые подстраиваются под контекст инцидента</p>
-                </div>
-              </div>
-              <div class="feature-card glass">
-                <div class="feature-icon">
-                  <i class="bi bi-tree"></i>
-                </div>
-                <div class="feature-content">
-                  <h5>Глубокий анализ</h5>
-                  <p>Автоматическое построение дерева причин до 3-го уровня</p>
-                </div>
-              </div>
-              <div class="feature-card glass">
-                <div class="feature-icon">
-                  <i class="bi bi-file-earmark-richtext"></i>
-                </div>
-                <div class="feature-content">
-                  <h5>Готовый отчёт</h5>
-                  <p>По стандартам вашей компании за часы вместо недель</p>
+                <div class="col-6">
+                  <div class="bento-card bento-stat glass text-center">
+                    <div class="stat-value text-gradient">100%</div>
+                    <div class="stat-label">Объективность</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
+        
         <!-- CTA Button -->
-        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
-          <a href="#how-it-works" class="btn btn-primary btn-lg rounded-pill scrollto">
-            Подробнее о процессе <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-          </a>
+        <div class="text-center mt-5">
+           <a href="#how-it-works" class="btn btn-primary btn-lg rounded-pill scrollto">
+             Как это работает <i class="bi bi-arrow-down ms-2"></i>
+           </a>
         </div>
 
       </div>
