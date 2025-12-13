@@ -994,101 +994,273 @@
 
     <!-- ======= Contact Section ======= -->
     <section id="contact" class="section-dark section-padding">
-      <div class="container" data-aos="fade-up">
+      <!-- Background Effects -->
+      <div class="contact-bg-pattern" aria-hidden="true"></div>
+      <div class="contact-glow-orb contact-glow-orb-1" aria-hidden="true"></div>
+      <div class="contact-glow-orb contact-glow-orb-2" aria-hidden="true"></div>
+      <div class="contact-glow-orb contact-glow-orb-3" aria-hidden="true"></div>
 
-        <div class="section-header">
-          <h2>Контакты</h2>
-          <p class="text-body-secondary">Оставьте заявку, и мы свяжемся с вами в течение рабочего дня</p>
+      <div class="container position-relative" style="z-index: 1;">
+
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-badge">
+            <i class="bi bi-chat-square-dots me-2"></i>Связаться с нами
+          </span>
+          <h2 class="mt-3">Начните работу с KROT AI</h2>
+          <p class="text-body-secondary mx-auto" style="max-width: 600px;">
+            Оставьте заявку, и наша команда свяжется с вами в течение рабочего дня для обсуждения деталей
+          </p>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 g-lg-5 mt-2">
 
-          <div class="col-lg-5">
-            <div class="glass rounded-4 p-4 p-lg-5 h-100">
-              <div class="d-flex align-items-start gap-3 mb-4">
-                <div class="card-icon card-icon-primary flex-shrink-0" style="width: 48px; height: 48px;">
-                  <i class="bi bi-geo-alt" aria-hidden="true" style="font-size: 22px;"></i>
+          <!-- Contact Info Column -->
+          <div class="col-lg-5" data-aos="fade-right" data-aos-delay="100">
+            <div class="contact-info-card-unified">
+              <!-- Decorative Elements -->
+              <div class="contact-card-glow"></div>
+              <div class="contact-card-grid"></div>
+
+              <!-- Header with Live Status -->
+              <div class="contact-card-header">
+                <div class="contact-live-indicator">
+                  <span class="contact-live-dot"></span>
+                  <span class="contact-live-text">Online</span>
                 </div>
-                <div>
-                  <h4 class="h6 mb-1">Адрес</h4>
-                  <p class="text-body-secondary mb-0">Москва, Инновационный центр Сколково</p>
+                <div class="contact-header-content">
+                  <div class="contact-avatar-wrapper">
+                    <div class="contact-avatar-ring"></div>
+                    <div class="contact-avatar-main">
+                      <i class="bi bi-headset"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="contact-card-title">Команда KROT AI</h4>
+                    <p class="contact-card-subtitle">Готовы помочь с внедрением</p>
+                  </div>
                 </div>
               </div>
 
-              <div class="d-flex align-items-start gap-3 mb-4">
-                <div class="card-icon card-icon-primary flex-shrink-0" style="width: 48px; height: 48px;">
-                  <i class="bi bi-envelope" aria-hidden="true" style="font-size: 22px;"></i>
+              <!-- Stats Grid -->
+              <div class="contact-stats-grid">
+                <div class="contact-stat-item">
+                  <div class="contact-stat-icon">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                  </div>
+                  <div class="contact-stat-data">
+                    <span class="contact-stat-number">&lt;2ч</span>
+                    <span class="contact-stat-text">Время ответа</span>
+                  </div>
                 </div>
-                <div>
-                  <h4 class="h6 mb-1">Email</h4>
-                  <p class="text-body-secondary mb-0"><a href="mailto:info@1safety.ru">info@1safety.ru</a></p>
+                <div class="contact-stat-item">
+                  <div class="contact-stat-icon">
+                    <i class="bi bi-emoji-smile-fill"></i>
+                  </div>
+                  <div class="contact-stat-data">
+                    <span class="contact-stat-number">98%</span>
+                    <span class="contact-stat-text">Довольны</span>
+                  </div>
+                </div>
+                <div class="contact-stat-item">
+                  <div class="contact-stat-icon">
+                    <i class="bi bi-building"></i>
+                  </div>
+                  <div class="contact-stat-data">
+                    <span class="contact-stat-number">50+</span>
+                    <span class="contact-stat-text">Клиентов</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="d-flex align-items-start gap-3">
-                <div class="card-icon card-icon-primary flex-shrink-0" style="width: 48px; height: 48px;">
-                  <i class="bi bi-award" aria-hidden="true" style="font-size: 22px;"></i>
+              <!-- Contact Methods -->
+              <div class="contact-methods">
+                <a href="mailto:info@1safety.ru" class="contact-method contact-method-email">
+                  <div class="contact-method-icon">
+                    <i class="bi bi-envelope-fill"></i>
+                  </div>
+                  <div class="contact-method-info">
+                    <span class="contact-method-label">Написать нам</span>
+                    <span class="contact-method-value">info@1safety.ru</span>
+                  </div>
+                  <div class="contact-method-action">
+                    <i class="bi bi-arrow-right"></i>
+                  </div>
+                </a>
+
+                <div class="contact-method">
+                  <div class="contact-method-icon">
+                    <i class="bi bi-geo-alt-fill"></i>
+                  </div>
+                  <div class="contact-method-info">
+                    <span class="contact-method-label">Локация</span>
+                    <span class="contact-method-value">Сколково, Москва</span>
+                  </div>
                 </div>
-                <div>
-                  <h4 class="h6 mb-1">Статус</h4>
-                  <p class="text-body-secondary mb-0">Резидент Сколково</p>
+              </div>
+
+              <!-- Skolkovo Badge -->
+              <div class="contact-badge-skolkovo">
+                <div class="skolkovo-badge-icon">
+                  <i class="bi bi-patch-check-fill"></i>
+                </div>
+                <div class="skolkovo-badge-content">
+                  <span class="skolkovo-badge-title">Резидент Сколково</span>
+                  <span class="skolkovo-badge-text">Официальный статус</span>
+                </div>
+                <div class="skolkovo-badge-verified">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+              </div>
+
+              <!-- Social Footer -->
+              <div class="contact-social-footer">
+                <span class="contact-social-text">Мы в соцсетях</span>
+                <div class="contact-social-buttons">
+                  <a href="#" class="contact-social-btn" aria-label="Telegram">
+                    <i class="bi bi-telegram"></i>
+                  </a>
+                  <a href="#" class="contact-social-btn" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-lg-7">
-            <div class="glass rounded-4 p-4 p-lg-5">
-              <form class="needs-validation" novalidate>
-                <div class="mb-4">
-                  <label class="form-label mb-2 fw-medium">Что вас интересует?</label>
-                  <div class="d-flex flex-wrap gap-3">
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="interest" id="interest-test" value="test" checked>
-                      <label class="form-check-label" for="interest-test">Тест-расследование</label>
+          <!-- Form Column -->
+          <div class="col-lg-7" data-aos="fade-left" data-aos-delay="200">
+            <div class="contact-form-card">
+              <div class="contact-form-glow"></div>
+
+              <form id="contact-form" class="contact-form" novalidate>
+
+                <!-- Honeypot field for spam protection -->
+                <div class="d-none" aria-hidden="true">
+                  <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- Interest Selector - Horizontal -->
+                <div class="form-section">
+                  <label class="form-section-label">
+                    <span class="form-section-label-icon"><i class="bi bi-cursor-fill"></i></span>
+                    Выберите тип обращения
+                  </label>
+                  <div class="interest-grid">
+                    <div class="interest-item">
+                      <input type="radio" name="interest" id="interest-demo" value="demo" class="interest-input" checked>
+                      <label for="interest-demo" class="interest-btn">
+                        <span class="interest-btn-icon"><i class="bi bi-play-circle-fill"></i></span>
+                        <span class="interest-btn-text">Демо</span>
+                      </label>
                     </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="interest" id="interest-pilot" value="pilot">
-                      <label class="form-check-label" for="interest-pilot">Пилот</label>
+                    <div class="interest-item">
+                      <input type="radio" name="interest" id="interest-pilot" value="pilot" class="interest-input">
+                      <label for="interest-pilot" class="interest-btn">
+                        <span class="interest-btn-icon"><i class="bi bi-lightning-fill"></i></span>
+                        <span class="interest-btn-text">Пилот</span>
+                      </label>
                     </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="interest" id="interest-demo" value="demo">
-                      <label class="form-check-label" for="interest-demo">Демо/Презентация</label>
+                    <div class="interest-item">
+                      <input type="radio" name="interest" id="interest-consult" value="consult" class="interest-input">
+                      <label for="interest-consult" class="interest-btn">
+                        <span class="interest-btn-icon"><i class="bi bi-chat-dots-fill"></i></span>
+                        <span class="interest-btn-text">Консультация</span>
+                      </label>
                     </div>
                   </div>
                 </div>
 
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label for="contact-name" class="form-label">Имя <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="contact-name" required>
-                    <div class="invalid-feedback">Пожалуйста, введите имя</div>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="contact-company" class="form-label">Компания <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="contact-company" required>
-                    <div class="invalid-feedback">Пожалуйста, введите название компании</div>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="contact-email" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input type="email" class="form-control" id="contact-email" required>
-                    <div class="invalid-feedback">Пожалуйста, введите корректный email</div>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="contact-phone" class="form-label">Телефон</label>
-                    <input type="tel" class="form-control" id="contact-phone">
-                  </div>
-                  <div class="col-12">
-                    <label for="contact-message" class="form-label">Комментарий</label>
-                    <textarea class="form-control" id="contact-message" rows="4" placeholder="Расскажите о вашей задаче или задайте вопрос"></textarea>
-                  </div>
-                  <div class="col-12">
-                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">
-                      Отправить заявку <i class="bi bi-send ms-2" aria-hidden="true"></i>
-                    </button>
+                <!-- Form Fields - Enhanced -->
+                <div class="form-section">
+                  <div class="form-fields-grid">
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-person-fill"></i></div>
+                        <input type="text" class="form-input" id="contact-name" name="name" placeholder="Ваше имя" required>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                      <span class="form-error-text">Введите ваше имя</span>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-building-fill"></i></div>
+                        <input type="text" class="form-input" id="contact-company" name="company" placeholder="Компания" required>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                      <span class="form-error-text">Укажите компанию</span>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <input type="email" class="form-input" id="contact-email" name="email" placeholder="Email" required>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                      <span class="form-error-text">Введите корректный email</span>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <input type="tel" class="form-input" id="contact-phone" name="phone" placeholder="Телефон">
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                    </div>
+
+                    <div class="form-field-wrapper form-field-full">
+                      <div class="form-field-enhanced form-field-textarea">
+                        <div class="form-field-icon"><i class="bi bi-chat-text-fill"></i></div>
+                        <textarea class="form-input form-textarea" id="contact-message" name="message" placeholder="Расскажите о вашей задаче (необязательно)" rows="3"></textarea>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
+
+                <!-- Submit Section - Enhanced -->
+                <div class="form-submit-section">
+                  <button type="submit" class="submit-btn-premium" id="contact-submit-btn">
+                    <span class="submit-btn-bg"></span>
+                    <span class="submit-btn-content">
+                      <span class="submit-btn-text">
+                        Отправить заявку
+                        <i class="bi bi-arrow-right"></i>
+                      </span>
+                      <span class="submit-btn-loading">
+                        <span class="submit-spinner"></span>
+                        Отправка...
+                      </span>
+                      <span class="submit-btn-success">
+                        <i class="bi bi-check2"></i>
+                        Отправлено!
+                      </span>
+                    </span>
+                  </button>
+
+                  <p class="form-consent">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    Нажимая кнопку, вы соглашаетесь с
+                    <a href="#">политикой конфиденциальности</a>
+                  </p>
+                </div>
+
               </form>
+
+              <!-- Success State -->
+              <div class="contact-success-state" id="contact-success">
+                <div class="contact-success-icon">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <h3 class="contact-success-title">Заявка отправлена!</h3>
+                <p class="contact-success-text">
+                  Спасибо за обращение. Наша команда свяжется с вами в ближайшее время.
+                </p>
+                <button type="button" class="btn btn-outline-light mt-4" id="contact-reset-btn">
+                  <i class="bi bi-arrow-left me-2"></i>Отправить ещё
+                </button>
+              </div>
+
             </div>
           </div>
 
