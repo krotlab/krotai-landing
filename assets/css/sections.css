@@ -2899,6 +2899,38 @@
   letter-spacing: 1px;
 }
 
+/* Tertiary Cards (Bottom Row) */
+.bento-tertiary {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.bento-tertiary h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bs-white);
+}
+
+.bento-tertiary .bento-icon-small {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+
+/* Subtle Background Colors */
+.bg-success-subtle {
+  background: rgba(25, 135, 84, 0.15);
+}
+
+.bg-warning-subtle {
+  background: rgba(255, 193, 7, 0.15);
+}
+
+.bg-info-subtle {
+  background: rgba(13, 202, 240, 0.15);
+}
+
 /* Visual Element in Main Card */
 .ai-wave-visual {
   height: 60px;
