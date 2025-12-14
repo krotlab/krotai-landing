@@ -106,7 +106,7 @@
   if (offcanvasNav) {
     on('click', '#navbarOffcanvas .nav-link, #navbarOffcanvas .btn', function(e) {
       if (this.hash || this.getAttribute('href')?.startsWith('#')) {
-        // Get Bootstrap Offcanvas instance and hide it (only on mobile when offcanvas is active)
+        // Get Bootstrap Offcanvas instance and hide it
         const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasNav);
         if (bsOffcanvas) {
           bsOffcanvas.hide();

@@ -72,7 +72,7 @@
 #hero h1 {
   font-size: clamp(2.25rem, 5vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
@@ -616,6 +616,8 @@
 
   #hero .hero-content {
     text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   #hero .hero-subtitle {
@@ -706,9 +708,35 @@
 }
 
 @media (max-width: 575.98px) {
+  /* Отступы от краёв экрана */
+  #hero .hero-content {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  /* Увеличенный line-height для читаемости */
+  #hero h1 {
+    line-height: 1.35;
+  }
+
+  #hero .hero-subtitle {
+    line-height: 1.8;
+  }
+
+  /* CTA кнопки вертикально и на всю ширину */
+  #hero .hero-cta > div:first-child {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  #hero .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
   #hero .btn-lg {
-    padding: 0.75rem 1.25rem;
-    font-size: 0.9375rem;
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
   }
 
   #hero .demo-card {
