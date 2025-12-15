@@ -194,6 +194,11 @@
   color: var(--krot-accent) !important;
 }
 
+/* Purple text color */
+.text-purple {
+  color: var(--krot-purple) !important;
+}
+
 /* Glass effect */
 .glass {
   background: var(--krot-glass-bg);

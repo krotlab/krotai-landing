@@ -45,6 +45,10 @@
   background: var(--bs-secondary);
 }
 
+.card-icon-secondary i {
+  color: #ffffff !important;
+}
+
 .card-icon-danger-subtle {
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.3);
