@@ -128,8 +128,14 @@ a {
   }
 
   .section-header p {
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
+}
+
+/* Minimum font size for small elements */
+small,
+.small {
+  font-size: 1rem;
 }
 
 /* ==========================================================================

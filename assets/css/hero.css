@@ -132,7 +132,7 @@
   color: var(--bs-primary);
   padding: 0.5rem 1rem;
   border-radius: var(--bs-border-radius-pill);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -200,7 +200,7 @@
 }
 
 #hero .demo-title span {
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 /* Demo Status Badge */
@@ -210,7 +210,7 @@
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
   border-radius: var(--bs-border-radius-pill);
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 500;
   background: rgba(var(--krot-accent-rgb), 0.15);
   color: var(--krot-accent);
@@ -304,7 +304,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--bs-secondary-color);
   transition: all 0.4s ease;
   position: relative;
@@ -339,7 +339,7 @@
 
 #hero .demo-step-content small {
   color: var(--bs-secondary-color);
-  font-size: 0.8125rem;
+  font-size: 1rem;
   transition: color 0.4s ease;
 }
 
@@ -481,7 +481,7 @@
 }
 
 #hero .demo-metric small {
-  font-size: 0.75rem;
+  font-size: 1rem;
   color: var(--bs-secondary-color);
 }
 
@@ -496,7 +496,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--bs-success);
   transition: all var(--krot-transition-base);
@@ -600,7 +600,7 @@
 }
 
 #hero .hero-stat .small {
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.4;
 }
 
@@ -687,15 +687,15 @@
   #hero .demo-step-number {
     width: 28px;
     height: 28px;
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 
   #hero .demo-step-content strong {
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   #hero .demo-step-content small {
-    font-size: 0.75rem;
+    font-size: 1rem;
   }
 
   #hero .demo-metrics {
@@ -757,12 +757,12 @@
   }
 
   #hero .demo-title span {
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 
   #hero .demo-status {
     padding: 0.375rem 0.75rem;
-    font-size: 0.6875rem;
+    font-size: 1rem;
   }
 
   #hero .demo-step-line {
@@ -778,7 +778,7 @@
   }
 
   #hero .demo-badge {
-    font-size: 0.75rem;
+    font-size: 1rem;
   }
 }
 
