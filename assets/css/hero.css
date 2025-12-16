@@ -12,7 +12,7 @@
   min-height: 100vh;
   background: transparent;
   position: relative;
-  overflow: visible;
+  overflow-x: hidden; /* Prevent horizontal scroll from glow effects */
   padding: 100px 0 60px; /* Minimal padding for header clearance */
 }
 

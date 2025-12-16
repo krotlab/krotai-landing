@@ -10,7 +10,7 @@
 
 .section-dark {
   position: relative;
-  overflow: visible;
+  overflow-x: hidden; /* Prevent horizontal scroll from decorative elements */
 }
 
 /* Subtle grid pattern overlay */
@@ -195,7 +195,7 @@
 
 #solution {
   position: relative;
-  overflow: visible;
+  overflow-x: hidden;
 }
 
 /* Background Glow Effects (3 layers) */
@@ -850,7 +850,7 @@
 /* Background Glow Effects - Similar to Hero */
 #advantages {
   position: relative;
-  overflow: visible;
+  overflow-x: hidden;
 }
 
 #advantages::after {
@@ -1560,7 +1560,7 @@
 
 #how-it-works {
   position: relative;
-  overflow: visible;
+  overflow-x: hidden;
 }
 
 /* Primary glow - top right (cyan) */
@@ -4612,7 +4612,7 @@ a.contact-method:hover .contact-method-action {
 
 #integrations {
   position: relative;
-  overflow: visible;
+  overflow-x: hidden;
 }
 
 /* Background Glow Effects */
