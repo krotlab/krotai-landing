@@ -113,6 +113,23 @@
         }
       }
     }, true);
+
+    /**
+     * Toggle header z-index when offcanvas opens/closes
+     * Fallback for browsers without :has() support
+     */
+    const header = select('#header');
+    if (header) {
+      offcanvasNav.addEventListener('show.bs.offcanvas', () => {
+        header.classList.add('offcanvas-open');
+      });
+      offcanvasNav.addEventListener('hide.bs.offcanvas', () => {
+        header.classList.remove('offcanvas-open');
+      });
+      offcanvasNav.addEventListener('hidden.bs.offcanvas', () => {
+        header.classList.remove('offcanvas-open');
+      });
+    }
   }
 
   /**

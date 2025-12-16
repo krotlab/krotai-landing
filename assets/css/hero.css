@@ -612,6 +612,7 @@
   #hero {
     padding: 100px 0 60px;
     min-height: auto;
+    overflow: hidden; /* Prevent floating elements from causing horizontal scroll */
   }
 
   #hero .hero-content {

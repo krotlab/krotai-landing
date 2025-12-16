@@ -65,9 +65,34 @@
    Mobile Navigation (Offcanvas)
    ========================================================================== */
 
-/* Offcanvas background */
+/* Offcanvas z-index выше header (1050) чтобы меню было поверх */
 #navbarOffcanvas {
   --bs-offcanvas-bg: var(--bs-body-bg);
+  z-index: 1055 !important;
+}
+
+/* Backdrop тоже выше header чтобы затемнить всё включая header */
+.offcanvas-backdrop {
+  z-index: 1051 !important;
+}
+
+/* Понизить z-index header когда offcanvas открыт */
+#header.offcanvas-open {
+  z-index: 1040 !important;
+}
+
+/* CSS :has() fallback для современных браузеров */
+@supports selector(:has(*)) {
+  html:has(.offcanvas.show) #header,
+  html:has(.offcanvas.showing) #header {
+    z-index: 1040 !important;
+  }
+}
+
+/* Prevent closed offcanvas from causing horizontal scroll */
+.offcanvas#navbarOffcanvas:not(.show):not(.showing):not(.hiding) {
+  display: none !important;
+  visibility: hidden !important;
 }
 
 /* Fix: prevent horizontal scroll on mobile from offcanvas */

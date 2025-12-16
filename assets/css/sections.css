@@ -5176,3 +5176,20 @@ a.contact-method:hover .contact-method-action {
     transform: translateY(-3px);
   }
 }
+
+/* ==========================================================================
+   Mobile: Prevent Horizontal Scroll from Floating Glow Elements
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+  .section-dark,
+  #problems,
+  #solution,
+  #how-it-works,
+  #architecture,
+  #comparison,
+  #security,
+  #integrations {
+    overflow: hidden;
+  }
+}
