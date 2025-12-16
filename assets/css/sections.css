@@ -1303,6 +1303,14 @@
 #comparison .table-wrapper {
   border-radius: var(--bs-border-radius-lg);
   overflow: hidden;
+  max-width: 100%;
+}
+
+/* Fix table overflow on mobile */
+#comparison .table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
 }
 
 /* ==========================================================================
@@ -3053,6 +3061,13 @@
     transparent 360deg);
   animation: contact-card-rotate 30s linear infinite;
   pointer-events: none;
+}
+
+/* Hide decorative glow on mobile to prevent horizontal scroll */
+@media (max-width: 991.98px) {
+  .contact-card-glow {
+    display: none;
+  }
 }
 
 @keyframes contact-card-rotate {
