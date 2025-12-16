@@ -70,6 +70,12 @@
   --bs-offcanvas-bg: var(--bs-body-bg);
 }
 
+/* Fix: prevent horizontal scroll on mobile from offcanvas */
+#navbarOffcanvas:not(.show):not(.showing) {
+  visibility: hidden;
+  transform: translateX(100%);
+}
+
 /* Offcanvas body padding */
 #navbarOffcanvas .offcanvas-body {
   padding: 1.5rem;

@@ -7,10 +7,16 @@
    Typography Override
    ========================================================================== */
 
-html,
+html {
+  overflow-x: hidden;
+  overflow-x: clip; /* Better support for fixed elements */
+}
+
 body {
   overflow-x: hidden;
-  max-width: 100%;
+  overflow-x: clip;
+  max-width: 100vw;
+  position: relative;
 }
 
 body {
