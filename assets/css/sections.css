@@ -3829,6 +3829,16 @@ a.contact-method:hover .contact-method-action {
   border-bottom-color: var(--krot-accent);
 }
 
+/* hCaptcha Styling */
+.h-captcha {
+  display: flex;
+  justify-content: center;
+}
+
+.h-captcha iframe {
+  border-radius: var(--radius-md);
+}
+
 /* Success State */
 .contact-success-state {
   display: none;

@@ -1570,10 +1570,13 @@
 
               <form id="contact-form" class="contact-form" novalidate>
 
-                <!-- Honeypot field for spam protection -->
-                <div class="d-none" aria-hidden="true">
-                  <input type="text" name="website" tabindex="-1" autocomplete="off">
-                </div>
+                <!-- Web3Forms Configuration -->
+                <input type="hidden" name="access_key" value="ee51fa89-1b2b-4b65-9a9e-63916da3d731">
+                <input type="hidden" name="subject" value="Новая заявка с сайта KROT AI">
+                <input type="hidden" name="from_name" value="KROT AI Website">
+
+                <!-- Botcheck for spam protection (must be hidden) -->
+                <input type="checkbox" name="botcheck" class="d-none" style="display: none;" tabindex="-1" autocomplete="off">
 
                 <!-- Interest Selector - Horizontal -->
                 <div class="form-section">
@@ -1652,6 +1655,11 @@
                       </div>
                     </div>
                   </div>
+                </div>
+
+                <!-- hCaptcha Spam Protection -->
+                <div class="form-section">
+                  <div class="h-captcha" data-captcha="true"></div>
                 </div>
 
                 <!-- Submit Section - Enhanced -->
@@ -1774,6 +1782,8 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <!-- Web3Forms Client Script (hCaptcha integration) -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
 
 </body>
 

@@ -301,8 +301,8 @@
       message: select('#contact-message')
     };
 
-    // Honeypot field for spam protection
-    const honeypot = newContactForm.querySelector('input[name="website"]');
+    // Botcheck field for spam protection (Web3Forms)
+    const botcheck = newContactForm.querySelector('input[name="botcheck"]');
 
     /**
      * Validate email format
@@ -429,13 +429,13 @@
     });
 
     /**
-     * Form submission handler
+     * Form submission handler - Web3Forms Integration
      */
     newContactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
 
-      // Check honeypot (spam protection)
-      if (honeypot && honeypot.value) {
+      // Check botcheck (spam protection)
+      if (botcheck && botcheck.checked) {
         console.warn('Spam detected');
         return;
       }
@@ -456,15 +456,15 @@
       try {
         const formData = new FormData(this);
 
-        // Simulate API call (replace with actual endpoint)
-        const response = await fetch('forms/contact.php', {
+        // Send to Web3Forms API
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           body: formData
         });
 
         const result = await response.json();
 
-        if (response.ok && result.success) {
+        if (result.success) {
           // Success
           setButtonState('success');
 
@@ -480,13 +480,7 @@
       } catch (error) {
         console.error('Form submission error:', error);
         setButtonState('default');
-
-        // For demo purposes, show success anyway (since backend is disabled)
-        // In production, show error message instead
-        setButtonState('success');
-        setTimeout(() => {
-          showSuccessState();
-        }, 800);
+        showFormError('Не удалось отправить сообщение. Проверьте подключение к интернету.');
       }
     });
 
