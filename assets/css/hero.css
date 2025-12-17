@@ -12,7 +12,7 @@
   min-height: 100vh;
   background: transparent;
   position: relative;
-  overflow-x: hidden; /* Prevent horizontal scroll from glow effects */
+  overflow-x: clip; /* Prevent horizontal scroll from glow effects without creating scroll container */
   padding: 100px 0 60px; /* Minimal padding for header clearance */
 }
 
@@ -612,7 +612,7 @@
   #hero {
     padding: 100px 0 60px;
     min-height: auto;
-    overflow: hidden; /* Prevent floating elements from causing horizontal scroll */
+    overflow: clip; /* Prevent floating elements from causing horizontal scroll */
   }
 
   #hero .hero-content {

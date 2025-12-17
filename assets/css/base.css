@@ -9,7 +9,7 @@
 
 html,
 body {
-  overflow-x: clip;
+  overflow-x: clip; /* clip doesn't create scroll container, unlike hidden */
   max-width: 100vw;
 }
 
@@ -17,22 +17,11 @@ body {
    Typography Override
    ========================================================================== */
 
-html {
-  overflow-x: hidden;
-  overflow-x: clip; /* Better support for fixed elements */
-}
-
-body {
-  overflow-x: hidden;
-  overflow-x: clip;
-  max-width: 100vw;
-  position: relative;
-}
-
 body {
   font-family: var(--krot-font-primary);
   background-color: var(--bs-body-bg);
   color: var(--bs-body-color);
+  position: relative;
 }
 
 h1, h2, h3, h4, h5, h6,
