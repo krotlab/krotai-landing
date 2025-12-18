@@ -3499,18 +3499,20 @@ a.contact-method:hover .contact-method-action {
   justify-content: center;
   gap: 0.5rem;
   padding: 1.25rem 0.75rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(15, 23, 42, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   text-align: center;
+  color: var(--bs-secondary-color);
 }
 
 .interest-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(var(--krot-accent-rgb), 0.3);
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
   transform: translateY(-2px);
+  color: var(--bs-body-color);
 }
 
 .interest-btn-icon {
@@ -3523,6 +3525,13 @@ a.contact-method:hover .contact-method-action {
   justify-content: center;
   font-size: 1.375rem;
   color: var(--bs-secondary-color);
+  transition: all 0.3s ease;
+}
+
+.interest-btn:hover .interest-btn-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--bs-body-color);
+}
   transition: all 0.3s ease;
 }
 
@@ -3600,6 +3609,7 @@ a.contact-method:hover .contact-method-action {
   color: var(--bs-secondary-color);
   flex-shrink: 0;
   transition: color 0.3s ease;
+  z-index: 2; /* Ensure icon is above background */
 }
 
 .form-field-enhanced:focus-within .form-field-icon {
@@ -3801,20 +3811,20 @@ a.contact-method:hover .contact-method-action {
 
 /* Consent Text */
 .form-consent {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  display: block;
   margin-top: 1rem;
   margin-bottom: 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: var(--bs-secondary-color);
   text-align: center;
+  line-height: 1.5;
 }
 
 .form-consent i {
   color: var(--krot-accent);
   font-size: 1rem;
+  margin-right: 0.5rem;
+  vertical-align: text-bottom;
 }
 
 .form-consent a {
