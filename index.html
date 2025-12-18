@@ -976,45 +976,116 @@
 
         <div class="row justify-content-center">
           <div class="col-lg-10">
-            <div class="table-wrapper glass p-0 overflow-hidden rounded-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="table-wrapper glass p-0 overflow-hidden rounded-4 position-relative" data-aos="fade-up" data-aos-delay="100">
+              <!-- KROT AI Column Glow -->
+              <div class="krot-column-glow"></div>
+              
               <div class="table-responsive">
                 <table class="table table-comparison mb-0">
                   <thead>
                     <tr>
-                      <th class="py-3 px-4">Параметр</th>
-                      <th class="py-3 px-4">Классическое расследование</th>
-                      <th class="py-3 px-4">KROT AI</th>
+                      <th class="py-4 px-4 border-0 bg-transparent" style="width: 30%;">Критерий сравнения</th>
+                      <th class="py-4 px-4 text-center border-0 bg-transparent text-body-secondary" style="width: 35%;">
+                        <div class="d-flex flex-column align-items-center gap-2">
+                          <span class="fs-5 fw-bold">Традиционный RCA</span>
+                          <span class="badge bg-secondary-subtle text-secondary rounded-pill fw-normal px-3">Устарело</span>
+                        </div>
+                      </th>
+                      <th class="py-4 px-4 text-center border-0 position-relative" style="width: 35%;">
+                        <div class="d-flex flex-column align-items-center gap-2 position-relative z-2">
+                          <span class="fs-4 fw-bold text-accent d-flex align-items-center gap-2">
+                            <i class="bi bi-robot"></i> KROT AI
+                          </span>
+                          <span class="badge bg-accent-subtle text-accent rounded-pill fw-normal px-3">Рекомендуем</span>
+                        </div>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td class="py-3 px-4 fw-medium">Время</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Недели / месяцы</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Часы / дни</td>
+                      <td class="py-4 px-4 fw-semibold text-white">Скорость расследования</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-hourglass-split fs-5"></i>
+                          <span>Недели и месяцы</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-lightning-charge-fill text-accent fs-5"></i>
+                          <span class="text-accent-gradient">Часы и дни</span>
+                        </div>
+                      </td>
                     </tr>
                     <tr>
-                      <td class="py-3 px-4 fw-medium">Число участников</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Много специалистов</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Минимум</td>
+                      <td class="py-4 px-4 fw-semibold text-white">Глубина анализа</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-layers fs-5"></i>
+                          <span>Поверхностная (1-2 уровень)</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-layers-fill text-accent fs-5"></i>
+                          <span>Глубокая (до 5 уровней)</span>
+                        </div>
+                      </td>
                     </tr>
                     <tr>
-                      <td class="py-3 px-4 fw-medium">Глубина причин</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>До 1-2 уровня</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>До 3-го уровня</td>
+                      <td class="py-4 px-4 fw-semibold text-white">Человеческий фактор</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-person-x fs-5"></i>
+                          <span>Высокий риск ошибок</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-shield-check-fill text-accent fs-5"></i>
+                          <span>Исключен (AI-анализ)</span>
+                        </div>
+                      </td>
                     </tr>
                     <tr>
-                      <td class="py-3 px-4 fw-medium">Субъективность</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Высокая</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Минимальная</td>
+                      <td class="py-4 px-4 fw-semibold text-white">Стоимость процесса</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-cash fs-5"></i>
+                          <span>Высокая (ФОТ, простои)</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-graph-down-arrow text-accent fs-5"></i>
+                          <span>Снижена в разы</span>
+                        </div>
+                      </td>
                     </tr>
                     <tr>
-                      <td class="py-3 px-4 fw-medium">Стоимость</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-x-circle-fill text-danger me-2" aria-hidden="true"></i>Высокие затраты</td>
-                      <td class="py-3 px-4 text-body-secondary"><i class="bi bi-check-circle-fill text-accent me-2" aria-hidden="true"></i>Оптимизированы</td>
+                      <td class="py-4 px-4 fw-semibold text-white border-bottom-0">База знаний</td>
+                      <td class="py-4 px-4 text-center text-body-secondary border-bottom-0">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-archive fs-5"></i>
+                          <span>Разрозненные архивы</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative border-bottom-0">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-database-check text-accent fs-5"></i>
+                          <span>Единая цифровая база</span>
+                        </div>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+            </div>
+            
+            <!-- Mobile Scroll Hint -->
+            <div class="mobile-table-hint d-lg-none">
+              <i class="bi bi-arrow-left-right"></i>
+              <span>Листайте таблицу для сравнения</span>
             </div>
           </div>
         </div>
@@ -1339,7 +1410,11 @@
           <p class="text-body-secondary">Ответы на популярные вопросы о KROT AI</p>
         </div>
 
-        <div class="row justify-content-center">
+        <!-- Decorative Elements -->
+        <div class="faq-decoration faq-decoration-1">?</div>
+        <div class="faq-decoration faq-decoration-2">?</div>
+
+        <div class="row justify-content-center position-relative z-1">
           <div class="col-lg-10">
             <div class="accordion" id="faqAccordion">
 

@@ -203,8 +203,6 @@
 .glass {
   background: var(--krot-glass-bg);
   border: 1px solid var(--krot-glass-border);
-  backdrop-filter: blur(var(--krot-glass-blur));
-  -webkit-backdrop-filter: blur(var(--krot-glass-blur));
 }
 
 /* Glow shadows */

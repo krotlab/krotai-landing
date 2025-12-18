@@ -166,3 +166,27 @@ small,
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Performance Optimizations
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+  /* Slow down infinite animations on mobile to reduce paint frequency */
+  .hiw-glow-primary,
+  .hiw-glow-secondary,
+  .hiw-glow-center,
+  #hero::before,
+  #hero::after {
+    animation-duration: 20s !important;
+  }
+}
+
+/* Use will-change for heavy animations */
+#hero::before,
+#hero::after,
+.hiw-glow-primary,
+.hiw-glow-secondary,
+.hiw-glow-center {
+  will-change: transform, opacity;
+}

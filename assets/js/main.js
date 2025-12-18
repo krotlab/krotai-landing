@@ -641,7 +641,7 @@
     const totalSteps = steps.length;
     let currentStep = 0;
     let animationInterval = null;
-    let progressAnimation = null;
+    let resumeTimeout = null;
     let isPaused = false;
     const stepDuration = 5000; // 5 seconds per step
 
@@ -663,7 +663,7 @@
     /**
      * Set active step and update UI
      */
-    function setActiveStep(index, isClick = false) {
+    function setActiveStep(index) {
       // Mark previous steps as completed
       steps.forEach((step, i) => {
         step.classList.remove('active');
@@ -691,8 +691,6 @@
 
     /**
      * Animate the progress bar for current step
-     * Each step has its own 0% → 100% animation cycle
-     * Uses CSS animation restart technique
      */
     function animateProgressBar() {
       if (!progressBar) return;
@@ -700,32 +698,39 @@
       // Remove animation class to reset
       progressBar.classList.remove('animating');
 
-      // Force reflow to ensure the class removal is processed
+      // Force reflow
       void progressBar.offsetWidth;
 
-      // Re-add animation class to start fresh animation
+      // Re-add animation class
       progressBar.classList.add('animating');
     }
 
     /**
      * Start the auto-switching carousel
      */
-    function startCarousel() {
-      if (animationInterval) return;
+    function startCarousel(startIndex = 0) {
+      if (animationInterval) clearInterval(animationInterval);
 
       heroDemo.classList.add('running');
-      setActiveStep(0);
+      
+      if (startIndex !== null) {
+        currentStep = startIndex;
+        setActiveStep(currentStep);
+      }
 
       animationInterval = setInterval(() => {
         if (!isPaused) {
           currentStep++;
           if (currentStep >= totalSteps) {
-            // All steps completed, restart after delay
-            setTimeout(() => {
-              resetDemo();
-              startCarousel();
-            }, 2000);
+            // All steps completed
+            completeDemo();
+            
+            // Restart after delay
             stopCarousel();
+            resumeTimeout = setTimeout(() => {
+              resetDemo();
+              startCarousel(0);
+            }, 2000);
           } else {
             setActiveStep(currentStep);
           }
@@ -740,6 +745,10 @@
       if (animationInterval) {
         clearInterval(animationInterval);
         animationInterval = null;
+      }
+      if (resumeTimeout) {
+        clearTimeout(resumeTimeout);
+        resumeTimeout = null;
       }
       heroDemo.classList.remove('running');
     }
@@ -759,7 +768,6 @@
       if (statusText) {
         statusText.textContent = 'Завершено';
       }
-      // Progress bar stays at 100% (animation finished state)
     }
 
     /**
@@ -778,9 +786,21 @@
         statusText.textContent = 'В процессе';
       }
       if (progressBar) {
-        // Remove animation class to reset to 0%
         progressBar.classList.remove('animating');
       }
+    }
+
+    /**
+     * Handle manual interaction
+     */
+    function handleManualInteraction(index) {
+      stopCarousel();
+      setActiveStep(index);
+      
+      // Resume auto-play after delay
+      resumeTimeout = setTimeout(() => {
+        startCarousel(null); // Resume from current step
+      }, stepDuration * 1.5);
     }
 
     /**
@@ -788,38 +808,7 @@
      */
     steps.forEach((step, index) => {
       step.addEventListener('click', () => {
-        stopCarousel();
-        setActiveStep(index, true);
-
-        // Resume carousel after a delay
-        setTimeout(() => {
-          if (!isPaused) {
-            currentStep++;
-            if (currentStep < totalSteps) {
-              animationInterval = setInterval(() => {
-                if (!isPaused) {
-                  currentStep++;
-                  if (currentStep >= totalSteps) {
-                    setTimeout(() => {
-                      resetDemo();
-                      startCarousel();
-                    }, 2000);
-                    stopCarousel();
-                  } else {
-                    setActiveStep(currentStep);
-                  }
-                }
-              }, stepDuration);
-            } else {
-              // Clicked last step, complete and restart
-              completeDemo();
-              setTimeout(() => {
-                resetDemo();
-                startCarousel();
-              }, 2000);
-            }
-          }
-        }, stepDuration);
+        handleManualInteraction(index);
       });
     });
 
@@ -1071,6 +1060,7 @@
     let currentStep = 0;
     let animationInterval = null;
     let krotProcessInterval = null;
+    let resumeTimeout = null; // Track resume timeout
     const stepDuration = 4000; // 4 seconds per step
     const krotProcessDuration = 1200; // 1.2s per KROT process animation
 
@@ -1170,10 +1160,14 @@
     /**
      * Start the auto-switching animation
      */
-    function startProcessAnimation() {
-      if (animationInterval) return;
-
-      setActiveStep(0);
+    function startProcessAnimation(startIndex = 0) {
+      if (animationInterval) clearInterval(animationInterval);
+      
+      // If starting from specific index, set it first
+      if (startIndex !== null) {
+        currentStep = startIndex;
+        setActiveStep(currentStep);
+      }
 
       animationInterval = setInterval(() => {
         currentStep++;
@@ -1182,12 +1176,11 @@
           completeAllSteps();
 
           // Reset and restart after delay
-          setTimeout(() => {
-            resetProcessFlow();
-            startProcessAnimation();
-          }, 3000);
-
           stopProcessAnimation();
+          resumeTimeout = setTimeout(() => {
+            resetProcessFlow();
+            startProcessAnimation(0);
+          }, 3000);
         } else {
           setActiveStep(currentStep);
         }
@@ -1201,6 +1194,10 @@
       if (animationInterval) {
         clearInterval(animationInterval);
         animationInterval = null;
+      }
+      if (resumeTimeout) {
+        clearTimeout(resumeTimeout);
+        resumeTimeout = null;
       }
       stopKrotProcesses();
     }
@@ -1237,40 +1234,26 @@
     }
 
     /**
+     * Handle manual interaction (click)
+     */
+    function handleManualInteraction(index) {
+      stopProcessAnimation();
+      setActiveStep(index);
+      
+      // Resume auto-play after delay
+      resumeTimeout = setTimeout(() => {
+        startProcessAnimation(null); // Resume from current step
+      }, stepDuration * 1.5); // Wait a bit longer than normal step
+    }
+
+    /**
      * Handle step card clicks
      */
     steps.forEach((step, index) => {
       const card = step.querySelector('.hiw-step-card');
       if (card) {
         card.addEventListener('click', () => {
-          stopProcessAnimation();
-          setActiveStep(index);
-
-          // Resume after delay
-          setTimeout(() => {
-            currentStep = index + 1;
-            if (currentStep < totalSteps) {
-              animationInterval = setInterval(() => {
-                currentStep++;
-                if (currentStep >= totalSteps) {
-                  completeAllSteps();
-                  setTimeout(() => {
-                    resetProcessFlow();
-                    startProcessAnimation();
-                  }, 3000);
-                  stopProcessAnimation();
-                } else {
-                  setActiveStep(currentStep);
-                }
-              }, stepDuration);
-            } else {
-              completeAllSteps();
-              setTimeout(() => {
-                resetProcessFlow();
-                startProcessAnimation();
-              }, 3000);
-            }
-          }, stepDuration);
+          handleManualInteraction(index);
         });
 
         // Keyboard accessibility
@@ -1292,34 +1275,7 @@
      */
     progressDots.forEach((dot, index) => {
       dot.addEventListener('click', () => {
-        stopProcessAnimation();
-        setActiveStep(index);
-
-        // Resume after delay
-        setTimeout(() => {
-          currentStep = index + 1;
-          if (currentStep < totalSteps) {
-            animationInterval = setInterval(() => {
-              currentStep++;
-              if (currentStep >= totalSteps) {
-                completeAllSteps();
-                setTimeout(() => {
-                  resetProcessFlow();
-                  startProcessAnimation();
-                }, 3000);
-                stopProcessAnimation();
-              } else {
-                setActiveStep(currentStep);
-              }
-            }, stepDuration);
-          } else {
-            completeAllSteps();
-            setTimeout(() => {
-              resetProcessFlow();
-              startProcessAnimation();
-            }, 3000);
-          }
-        }, stepDuration);
+        handleManualInteraction(index);
       });
     });
 
