@@ -28,6 +28,34 @@
   };
 
   /**
+   * Theme Switcher
+   */
+  const themeCheckbox = select('#theme-checkbox');
+  const html = document.documentElement;
+
+  if (themeCheckbox) {
+    // Check local storage or default to dark
+    const savedTheme = localStorage.getItem('theme');
+    const currentTheme = savedTheme || 'dark';
+
+    // Set initial state
+    setTheme(currentTheme);
+    
+    // Checkbox state: checked = dark, unchecked = light
+    themeCheckbox.checked = currentTheme === 'dark';
+
+    themeCheckbox.addEventListener('change', function() {
+      const newTheme = this.checked ? 'dark' : 'light';
+      setTheme(newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    function setTheme(theme) {
+      html.setAttribute('data-bs-theme', theme);
+    }
+  }
+
+  /**
    * Navbar links active state on scroll
    */
   const navbarlinks = select('#navbarNav .nav-link', true);

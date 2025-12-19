@@ -11,7 +11,7 @@
 .card.card-glass {
   --bs-card-bg: var(--krot-glass-bg);
   --bs-card-border-color: var(--krot-glass-border);
-  transition: all var(--krot-transition-base);
+  transition: all 0.5s ease;
 }
 
 .card.card-glass:hover {
@@ -44,7 +44,7 @@
 }
 
 .card-icon-secondary i {
-  color: #ffffff !important;
+  color: #ffffff !important; /* Always white on purple */
 }
 
 .card-icon-danger-subtle {
@@ -248,12 +248,12 @@
 }
 
 .table-comparison thead th {
-  background: rgba(15, 23, 42, 0.8);
-  color: #fff;
+  background: var(--krot-glass-bg-stronger);
+  color: var(--bs-emphasis-color);
   font-weight: 700;
   font-size: 1rem;
   padding: 1.5rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--bs-border-color);
   vertical-align: middle;
 }
 
@@ -261,8 +261,8 @@
   vertical-align: middle;
   font-size: 1rem;
   padding: 1.5rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid var(--bs-border-color);
+  color: var(--bs-secondary-color);
   transition: all 0.3s ease;
 }
 
@@ -271,11 +271,11 @@
 }
 
 .table-comparison tbody tr:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bs-tertiary-bg);
 }
 
 .table-comparison tbody tr:hover td {
-  color: #fff;
+  color: var(--bs-emphasis-color);
 }
 
 /* Highlight column (KROT AI) */
@@ -350,23 +350,23 @@
 }
 
 .accordion-item {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 1rem !important;
   overflow: hidden;
   transition: all 0.3s ease;
 }
 
 .accordion-item:hover {
-  background: rgba(15, 23, 42, 0.8);
-  border-color: rgba(6, 182, 212, 0.3);
+  background: var(--krot-glass-bg-stronger);
+  border-color: var(--krot-accent-glow);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--bs-box-shadow-lg);
 }
 
 .accordion-button {
   background: transparent;
-  color: #f8fafc;
+  color: var(--bs-emphasis-color);
   font-family: var(--krot-font-heading);
   font-weight: 600;
   font-size: 1.125rem;
@@ -375,9 +375,9 @@
 }
 
 .accordion-button:not(.collapsed) {
-  background: rgba(6, 182, 212, 0.05);
+  background: var(--krot-accent-bg-subtle);
   color: var(--krot-accent);
-  border-bottom: 1px solid rgba(6, 182, 212, 0.1);
+  border-bottom: 1px solid var(--krot-accent-glow);
 }
 
 .accordion-button::after {
@@ -392,7 +392,7 @@
 }
 
 .accordion-body {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--bs-secondary-color);
   padding: 1.5rem;
   line-height: 1.6;
   font-size: 1rem;
@@ -403,32 +403,32 @@
    ========================================================================== */
 
 .pricing-card {
-  background: rgba(26, 29, 35, 0.6);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 1.5rem;
   padding: 2.5rem 2rem;
   height: 100%;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   display: flex;
   flex-direction: column;
 }
 
 .pricing-card:hover {
-  background: rgba(26, 29, 35, 0.9);
-  border-color: rgba(6, 182, 212, 0.4);
+  background: var(--krot-glass-bg-stronger);
+  border-color: var(--krot-accent-glow);
   transform: translateY(-10px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--bs-box-shadow-lg);
 }
 
 .pricing-card.featured {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(6, 182, 212, 0.5);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  background: var(--krot-glass-bg-stronger);
+  border: 1px solid var(--krot-accent);
+  box-shadow: var(--krot-shadow-glow-accent);
 }
 
 .pricing-card.featured:hover {
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.1);
+  box-shadow: var(--krot-shadow-glow-accent);
 }
 
 .pricing-card.featured::before {
@@ -454,7 +454,7 @@
   font-size: 2.5rem;
   font-weight: 800;
   margin: 1rem 0;
-  background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+  background: var(--krot-gradient-divider);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -479,9 +479,9 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--bs-secondary-color);
   font-size: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--bs-border-color);
 }
 
 .pricing-card ul li:last-child {
@@ -511,6 +511,7 @@
               url("../img/cta-bg.jpg") center center;
   background-size: cover;
   background-attachment: scroll; /* Fixed causes issues on mobile */
+  color: #fff; /* Always dark theme for CTA */
 }
 
 @media (min-width: 992px) {

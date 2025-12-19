@@ -22,6 +22,7 @@ body {
   background-color: var(--bs-body-bg);
   color: var(--bs-body-color);
   position: relative;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 h1, h2, h3, h4, h5, h6,

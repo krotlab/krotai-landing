@@ -136,13 +136,14 @@
 
 #hero .btn-outline-light {
   border-width: 1px;
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--bs-border-color);
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
 }
 
 #hero .btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--bs-secondary-bg);
+  border-color: var(--bs-border-color);
   transform: translateY(-2px);
 }
 
@@ -183,19 +184,19 @@
    ========================================================================== */
 
 #hero .demo-card {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--krot-glass-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 1.5rem;
   padding: 2rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--bs-box-shadow-lg);
 }
 
 /* Active step highlight */
 #hero .demo-step.active {
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: var(--krot-accent-bg-subtle);
+  border: 1px solid var(--krot-accent-glow);
 }
 
 #hero .demo-step.active .demo-step-number {
@@ -323,7 +324,7 @@
 }
 
 #hero .demo-step:hover {
-  background: rgba(var(--krot-accent-rgb), 0.05);
+  background: var(--bs-tertiary-bg);
 }
 
 /* Step Indicator (number + line) */
@@ -353,7 +354,7 @@
 #hero .demo-step-line {
   width: 2px;
   height: 24px;
-  background: var(--bs-tertiary-bg);
+  background: var(--bs-border-color);
   margin-top: 4px;
   transition: all 0.4s ease;
 }
@@ -443,7 +444,7 @@
   width: 2px;
   height: 100%;
   min-height: 20px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bs-border-color);
   margin-top: 4px;
   transition: all 0.4s ease;
 }
@@ -475,8 +476,8 @@
 }
 
 #hero .demo-metric {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--krot-glass-bg-stronger);
+  border: 1px solid var(--bs-border-color);
   border-radius: 1rem;
   padding: 1rem 1.5rem;
   display: flex;
@@ -485,13 +486,13 @@
   text-align: center;
   min-width: 140px;
   transition: all var(--krot-transition-base);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--bs-box-shadow-lg);
 }
 
 #hero .demo-metric:hover {
-  border-color: rgba(6, 182, 212, 0.5);
+  border-color: var(--krot-accent-glow);
   transform: translateY(-5px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.1);
+  box-shadow: var(--krot-shadow-glow-accent);
 }
 
 /* Time metric - Top Right */
@@ -507,8 +508,8 @@
 }
 
 #hero .demo-metric:hover {
-  border-color: rgba(var(--krot-accent-rgb), 0.4);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-color: var(--krot-accent-glow);
+  box-shadow: var(--krot-shadow-glow-accent);
 }
 
 #hero .demo-metric i {
