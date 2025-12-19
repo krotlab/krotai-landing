@@ -209,9 +209,10 @@ input:not(:checked) + .slider .moon-icon {
 
 /* Offcanvas z-index выше header (1050) чтобы меню было поверх */
 #navbarOffcanvas {
-  --bs-offcanvas-bg: rgba(15, 23, 42, 0.95);
+  --bs-offcanvas-bg: var(--krot-glass-bg-stronger);
   z-index: 1055 !important;
-  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 1px solid var(--bs-border-color);
+  backdrop-filter: blur(10px);
 }
 
 /* Backdrop тоже выше header чтобы затемнить всё включая header */
@@ -265,7 +266,7 @@ input:not(:checked) + .slider .moon-icon {
   padding: 1rem 1.25rem;
   font-size: 1.125rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--bs-body-color);
   border-radius: var(--bs-border-radius);
   transition: background-color var(--krot-transition-base), color var(--krot-transition-base);
 }

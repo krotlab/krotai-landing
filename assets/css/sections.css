@@ -471,7 +471,7 @@
   min-width: 260px;
   max-width: 280px;
   padding: 1.75rem;
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+  background: var(--bs-secondary-bg);
   border: 2px solid transparent;
   background-clip: padding-box;
   position: relative;
@@ -1588,10 +1588,10 @@
     gap: 0.75rem;
     margin-top: 1rem;
     padding: 0.75rem;
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
     border-radius: 1rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--bs-secondary-color);
     font-size: 0.875rem;
     font-weight: 500;
     animation: hint-fade-in 1s ease-out;
