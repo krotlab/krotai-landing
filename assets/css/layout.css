@@ -288,6 +288,11 @@ input:not(:checked) + .slider .moon-icon {
   font-size: 1.125rem;
 }
 
+/* Theme switch в offcanvas */
+#navbarOffcanvas .theme-switch-wrapper {
+  margin-left: 0;
+}
+
 /* Desktop navigation: скрыть на мобильных */
 @media (max-width: 991.98px) {
   #navbarNav {

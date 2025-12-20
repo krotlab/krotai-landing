@@ -5775,6 +5775,94 @@ a.contact-method:hover .contact-method-action {
   color: #fff;
 }
 
+/* --- Advantages Section Icons --- */
+
+/* Secondary icons (purple) - ensure visibility on light bg */
+/* Override !important from components.css */
+[data-bs-theme="light"] #advantages .card-icon-secondary i {
+  color: #8b5cf6 !important;
+}
+
+/* On hover, keep white icon since gradient bg is visible */
+[data-bs-theme="light"] #advantages .card.card-glass:hover .card-icon-secondary i {
+  color: #fff !important;
+}
+
+/* --- Solution Section (Bento Grid) --- */
+
+/* Bento Card Background */
+[data-bs-theme="light"] .bento-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-bs-theme="light"] .bento-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(8, 145, 178, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 30px rgba(8, 145, 178, 0.08);
+}
+
+/* Main Card Gradient */
+[data-bs-theme="light"] .bento-main {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.9) 100%);
+}
+
+/* Main Card Heading - "Единая ИИ-платформа" */
+[data-bs-theme="light"] .bento-content h3 {
+  background: linear-gradient(to right, var(--bs-emphasis-color), var(--bs-secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Main Card List Items */
+[data-bs-theme="light"] .bento-list li {
+  color: var(--bs-body-color);
+}
+
+/* Secondary Card Headings - "Умные интервью", "Глубокий RCA-анализ" */
+[data-bs-theme="light"] .bento-secondary h4 {
+  color: var(--bs-emphasis-color);
+}
+
+/* Tertiary Card Headings - "Готовые отчёты", "Конфиденциальность", "Интеграции" */
+[data-bs-theme="light"] .bento-tertiary h5 {
+  color: var(--bs-emphasis-color);
+}
+
+/* Stat Labels - "Быстрее", "Доступность" */
+[data-bs-theme="light"] .stat-label {
+  color: var(--bs-secondary-color);
+}
+
+/* Subtle Background Colors - enhanced for light theme */
+[data-bs-theme="light"] .bg-purple-subtle {
+  background: rgba(139, 92, 246, 0.12);
+}
+
+[data-bs-theme="light"] .bg-blue-subtle {
+  background: rgba(8, 145, 178, 0.12);
+}
+
+[data-bs-theme="light"] .bg-success-subtle {
+  background: rgba(25, 135, 84, 0.12);
+}
+
+[data-bs-theme="light"] .bg-warning-subtle {
+  background: rgba(255, 193, 7, 0.12);
+}
+
+[data-bs-theme="light"] .bg-info-subtle {
+  background: rgba(13, 202, 240, 0.12);
+}
+
+/* Hide glow effects on light theme */
+[data-bs-theme="light"] #solution .solution-glow-primary,
+[data-bs-theme="light"] #solution .solution-glow-secondary,
+[data-bs-theme="light"] #solution .solution-glow-center {
+  opacity: 0.3;
+}
+
 /* --- Contact Section --- */
 
 [data-bs-theme="light"] .contact-info-card-unified {

@@ -28,38 +28,45 @@
   };
 
   /**
-   * Theme Switcher
+   * Theme Switcher (Desktop + Mobile)
+   * Uses event delegation for reliability
    */
-  const themeCheckbox = select('#theme-checkbox');
   const html = document.documentElement;
 
-  if (themeCheckbox) {
-    // Check local storage or default to dark
-    const savedTheme = localStorage.getItem('theme');
-    const currentTheme = savedTheme || 'dark';
+  function setTheme(theme) {
+    html.setAttribute('data-bs-theme', theme);
 
-    // Set initial state
-    setTheme(currentTheme);
-    
-    // Checkbox state: checked = dark, unchecked = light
-    themeCheckbox.checked = currentTheme === 'dark';
-
-    themeCheckbox.addEventListener('change', function() {
-      const newTheme = this.checked ? 'dark' : 'light';
-      setTheme(newTheme);
-      localStorage.setItem('theme', newTheme);
-    });
-
-    function setTheme(theme) {
-      html.setAttribute('data-bs-theme', theme);
-
-      // Update hCaptcha theme attribute (applies on next render/page load)
-      const hcaptchaEl = select('.h-captcha');
-      if (hcaptchaEl) {
-        hcaptchaEl.setAttribute('data-theme', theme);
-      }
+    // Update hCaptcha theme attribute (applies on next render/page load)
+    const hcaptchaEl = select('.h-captcha');
+    if (hcaptchaEl) {
+      hcaptchaEl.setAttribute('data-theme', theme);
     }
   }
+
+  function syncThemeCheckboxes(isChecked) {
+    const checkboxes = document.querySelectorAll('.theme-checkbox');
+    checkboxes.forEach(cb => cb.checked = isChecked);
+  }
+
+  function handleThemeChange(checkbox) {
+    const newTheme = checkbox.checked ? 'dark' : 'light';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    syncThemeCheckboxes(checkbox.checked);
+  }
+
+  // Initialize theme
+  const savedTheme = localStorage.getItem('theme');
+  const currentTheme = savedTheme || 'dark';
+  setTheme(currentTheme);
+  syncThemeCheckboxes(currentTheme === 'dark');
+
+  // Event delegation for theme checkboxes
+  document.addEventListener('change', function(e) {
+    if (e.target.classList.contains('theme-checkbox')) {
+      handleThemeChange(e.target);
+    }
+  });
 
   /**
    * Navbar links active state on scroll

@@ -51,7 +51,7 @@
 
         <!-- Mobile Toggle Button -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Открыть меню">
-          <i class="bi bi-list text-white fs-2"></i>
+          <i class="bi bi-list text-body-emphasis fs-2"></i>
         </button>
 
         <!-- Desktop Navigation (visible on lg+) -->
@@ -102,7 +102,7 @@
   <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarOffcanvas" aria-labelledby="navbarOffcanvasLabel">
     <div class="offcanvas-header border-bottom border-secondary">
       <h5 class="offcanvas-title text-gradient" id="navbarOffcanvasLabel">KROT AI</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
     </div>
     <div class="offcanvas-body">
       <ul class="navbar-nav">
@@ -126,6 +126,18 @@
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#contact">Контакты</a>
+        </li>
+        <li class="nav-item mt-3 d-flex align-items-center justify-content-between">
+          <span class="text-body-secondary">Тема</span>
+          <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-checkbox-mobile" aria-label="Переключить тему">
+              <input type="checkbox" id="theme-checkbox-mobile" class="theme-checkbox">
+              <div class="slider round">
+                <i class="bi bi-sun-fill sun-icon"></i>
+                <i class="bi bi-moon-stars-fill moon-icon"></i>
+              </div>
+            </label>
+          </div>
         </li>
         <li class="nav-item mt-3">
           <a class="btn btn-primary rounded-pill w-100" href="#contact">Запросить пилот</a>
