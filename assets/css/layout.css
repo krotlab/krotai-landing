@@ -380,3 +380,31 @@ input:not(:checked) + .slider .moon-icon {
   padding: 1.5rem 0;
   font-size: 1rem;
 }
+
+/* ==========================================================================
+   Light Theme Footer Override
+   ========================================================================== */
+
+[data-bs-theme="light"] #footer {
+  background: var(--bs-tertiary-bg);
+  border-top-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="light"] #footer::before {
+  opacity: 0.3;
+}
+
+[data-bs-theme="light"] #footer .footer-links a {
+  color: var(--bs-secondary-color);
+}
+
+[data-bs-theme="light"] #footer .footer-links a:hover {
+  color: var(--krot-accent);
+  text-shadow: none;
+}
+
+[data-bs-theme="light"] #footer h5,
+[data-bs-theme="light"] #footer h6 {
+  color: var(--bs-emphasis-color);
+}

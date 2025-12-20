@@ -5749,6 +5749,27 @@ a.contact-method:hover .contact-method-action {
   color: var(--bs-emphasis-color);
 }
 
+/* Completed state - green background */
+[data-bs-theme="light"] .hiw-progress-dot.completed {
+  background: var(--bs-success);
+  border-color: transparent;
+}
+
+[data-bs-theme="light"] .hiw-progress-dot.completed span {
+  color: #fff;
+}
+
+/* Active state - accent gradient */
+[data-bs-theme="light"] .hiw-progress-dot.active {
+  background: var(--krot-gradient-accent);
+  border-color: transparent;
+  box-shadow: 0 0 20px rgba(8, 145, 178, 0.3);
+}
+
+[data-bs-theme="light"] .hiw-progress-dot.active span {
+  color: #fff;
+}
+
 /* KROT Icon in card - ensure visibility on light bg */
 [data-bs-theme="light"] .krot-icon-wrapper i {
   color: #fff;
@@ -5824,6 +5845,12 @@ a.contact-method:hover .contact-method-action {
 
 /* Checked Interest Button Icon */
 [data-bs-theme="light"] .interest-input:checked + .interest-btn .interest-btn-icon {
+  color: #fff;
+}
+
+/* Checked + Hover: keep gradient background and white icon */
+[data-bs-theme="light"] .interest-input:checked + .interest-btn:hover .interest-btn-icon {
+  background: var(--krot-gradient-accent);
   color: #fff;
 }
 

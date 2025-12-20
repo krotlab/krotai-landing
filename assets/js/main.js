@@ -52,6 +52,12 @@
 
     function setTheme(theme) {
       html.setAttribute('data-bs-theme', theme);
+
+      // Update hCaptcha theme attribute (applies on next render/page load)
+      const hcaptchaEl = select('.h-captcha');
+      if (hcaptchaEl) {
+        hcaptchaEl.setAttribute('data-theme', theme);
+      }
     }
   }
 

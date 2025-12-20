@@ -339,6 +339,64 @@
 }
 
 /* ==========================================================================
+   Light Theme - Comparison Table Overrides
+   ========================================================================== */
+
+/* Badge "Устарело" - base style (dark theme) */
+.badge-outdated {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Table wrapper glass background */
+[data-bs-theme="light"] .table-comparison thead th {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+/* First column - criterion names - override text-white */
+[data-bs-theme="light"] .table-comparison tbody td:first-child {
+  color: var(--bs-emphasis-color) !important;
+}
+
+[data-bs-theme="light"] .table-comparison tbody td:first-child.text-white {
+  color: var(--bs-emphasis-color) !important;
+}
+
+/* KROT AI column - highlight cells */
+[data-bs-theme="light"] .table-comparison td:nth-child(3) {
+  background: rgba(8, 145, 178, 0.06);
+}
+
+[data-bs-theme="light"] .table-comparison th:nth-child(3) {
+  background: rgba(8, 145, 178, 0.12);
+}
+
+/* KROT AI column text - use dark color instead of white */
+[data-bs-theme="light"] .table-comparison td:nth-child(3).text-white {
+  color: var(--bs-emphasis-color) !important;
+}
+
+/* KROT AI column - all inner spans get proper color (specific color classes will override) */
+[data-bs-theme="light"] .table-comparison td:nth-child(3) span {
+  color: var(--bs-emphasis-color);
+}
+
+/* Preserve accent gradient text */
+[data-bs-theme="light"] .table-comparison td:nth-child(3) .text-accent-gradient {
+  color: transparent; /* Required for gradient text */
+}
+
+/* Badge "Устарело" - light theme */
+[data-bs-theme="light"] .badge-outdated {
+  background-color: rgba(100, 116, 139, 0.15) !important;
+  color: var(--bs-secondary-color) !important;
+}
+
+/* KROT column glow - reduce intensity in light mode */
+[data-bs-theme="light"] .krot-column-glow {
+  background: radial-gradient(ellipse at center, rgba(8, 145, 178, 0.08) 0%, transparent 70%);
+}
+
+/* ==========================================================================
    Accordion Enhancements
    Using Bootstrap .accordion
    ========================================================================== */
@@ -518,6 +576,20 @@
   .cta-section {
     background-attachment: fixed;
   }
+}
+
+/* Light theme CTA */
+[data-bs-theme="light"] .cta-section {
+  background: linear-gradient(rgba(248, 250, 252, 0.92), rgba(241, 245, 249, 0.92)),
+              url("../img/cta-bg.jpg") center center;
+  background-size: cover;
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="light"] .cta-section h2,
+[data-bs-theme="light"] .cta-section h3,
+[data-bs-theme="light"] .cta-section .h2 {
+  color: var(--bs-emphasis-color);
 }
 
 /* ==========================================================================
