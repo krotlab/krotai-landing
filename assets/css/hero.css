@@ -374,13 +374,13 @@
   font-size: 0.9375rem;
   font-weight: 600;
   margin-bottom: 0.125rem;
-  transition: color 0.4s ease;
+  transition: color var(--krot-transition-base);
 }
 
 #hero .demo-step-content small {
   color: var(--bs-secondary-color);
   font-size: 1rem;
-  transition: color 0.4s ease;
+  transition: color var(--krot-transition-base);
 }
 
 /* Step Status (checkmark) */

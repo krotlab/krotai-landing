@@ -2183,7 +2183,7 @@
   font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--bs-emphasis-color);
-  transition: color 0.3s ease;
+  transition: color var(--krot-transition-base);
 }
 
 .hiw-step-card:hover .hiw-step-content h4 {
@@ -3960,7 +3960,7 @@ a.contact-method:hover .contact-method-action {
   font-size: 1rem;
   font-weight: 600;
   color: var(--bs-body-color);
-  transition: color 0.3s ease;
+  transition: color var(--krot-transition-base);
 }
 
 /* Interest Checked State */
@@ -4029,7 +4029,7 @@ a.contact-method:hover .contact-method-action {
   font-size: 1rem;
   color: var(--bs-secondary-color);
   flex-shrink: 0;
-  transition: color 0.3s ease;
+  transition: color var(--krot-transition-base);
   z-index: 2; /* Ensure icon is above background */
 }
 
@@ -5327,7 +5327,7 @@ a.contact-method:hover .contact-method-action {
   font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--bs-emphasis-color);
-  transition: color 0.3s ease;
+  transition: color var(--krot-transition-base);
 }
 
 .integration-card p {
