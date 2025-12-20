@@ -346,6 +346,134 @@
     const botcheck = newContactForm.querySelector('input[name="botcheck"]');
 
     /**
+     * Phone mask: +7 (XXX) XXX-XX-XX
+     * Smart backspace handling - deletes digits even when cursor is on formatting chars
+     */
+    function initPhoneMask(input) {
+      if (!input) return;
+
+      // Extract digits and normalize (8 -> 7, prepend 7 if needed)
+      function getDigits(value) {
+        let digits = value.replace(/\D/g, '');
+        if (digits.startsWith('8')) {
+          digits = '7' + digits.slice(1);
+        }
+        if (!digits.startsWith('7') && digits.length > 0) {
+          digits = '7' + digits;
+        }
+        return digits.slice(0, 11);
+      }
+
+      // Format digits as +7 (XXX) XXX-XX-XX
+      function formatPhone(digits) {
+        let f = '';
+        if (digits.length > 0) f = '+' + digits[0];
+        if (digits.length > 1) f += ' (' + digits.slice(1, 4);
+        if (digits.length >= 4) f += ')';
+        if (digits.length > 4) f += ' ' + digits.slice(4, 7);
+        if (digits.length > 7) f += '-' + digits.slice(7, 9);
+        if (digits.length > 9) f += '-' + digits.slice(9, 11);
+        return f;
+      }
+
+      // Count digits before a given position in a string
+      function countDigitsBefore(str, pos) {
+        let count = 0;
+        for (let i = 0; i < pos && i < str.length; i++) {
+          if (/\d/.test(str[i])) count++;
+        }
+        return count;
+      }
+
+      // Find cursor position after N digits in formatted string
+      function findPosAfterDigits(str, digitCount) {
+        let counted = 0;
+        for (let i = 0; i < str.length; i++) {
+          if (counted >= digitCount) return i;
+          if (/\d/.test(str[i])) counted++;
+        }
+        return str.length;
+      }
+
+      // Store state before input changes
+      input.addEventListener('keydown', function(e) {
+        this._prevValue = this.value;
+        this._prevCursor = this.selectionStart;
+
+        // Allow: backspace, delete, tab, escape, enter, arrows
+        if ([8, 9, 27, 13, 46, 37, 38, 39, 40].includes(e.keyCode) ||
+            (e.ctrlKey && [65, 67, 86, 88].includes(e.keyCode)) ||
+            (e.metaKey && [65, 67, 86, 88].includes(e.keyCode))) {
+          return;
+        }
+        // Block non-numeric input
+        if (!/[0-9+]/.test(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      input.addEventListener('input', function(e) {
+        const prevValue = this._prevValue || '';
+        const prevCursor = this._prevCursor || 0;
+
+        let digits = getDigits(this.value);
+        const prevDigits = getDigits(prevValue);
+
+        const isBackspace = e.inputType === 'deleteContentBackward';
+        const isDelete = e.inputType === 'deleteContentForward';
+
+        // If deleting but digit count unchanged, user deleted only formatting char
+        // So we need to also delete the adjacent digit
+        if ((isBackspace || isDelete) && digits === prevDigits && digits.length > 0) {
+          const digitsBeforeCursor = countDigitsBefore(prevValue, prevCursor);
+
+          if (isBackspace && digitsBeforeCursor > 0) {
+            // Remove digit before cursor
+            digits = digits.slice(0, digitsBeforeCursor - 1) + digits.slice(digitsBeforeCursor);
+          } else if (isDelete && digitsBeforeCursor < digits.length) {
+            // Remove digit after cursor
+            digits = digits.slice(0, digitsBeforeCursor) + digits.slice(digitsBeforeCursor + 1);
+          }
+        }
+
+        const formatted = formatPhone(digits);
+        this.value = formatted;
+
+        // Smart cursor positioning
+        if (isBackspace || isDelete) {
+          const targetDigits = isBackspace
+            ? Math.max(0, countDigitsBefore(prevValue, prevCursor) - 1)
+            : countDigitsBefore(prevValue, prevCursor);
+          const newCursor = findPosAfterDigits(formatted, targetDigits);
+          this.setSelectionRange(newCursor, newCursor);
+        }
+      });
+
+      input.addEventListener('focus', function() {
+        if (!this.value) {
+          this.value = '+7 (';
+        }
+      });
+
+      input.addEventListener('blur', function() {
+        // Clear if only prefix or incomplete
+        const digits = getDigits(this.value);
+        if (digits.length <= 1) {
+          this.value = '';
+        }
+      });
+
+      input.addEventListener('paste', function(e) {
+        e.preventDefault();
+        const paste = (e.clipboardData || window.clipboardData).getData('text');
+        this.value = formatPhone(getDigits(paste));
+      });
+    }
+
+    // Initialize phone mask
+    initPhoneMask(fields.phone);
+
+    /**
      * Validate email format
      */
     function isValidEmail(email) {
