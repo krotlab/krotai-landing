@@ -102,6 +102,13 @@
   --bs-accordion-btn-bg: rgba(30, 41, 59, 0.5);
   --bs-accordion-active-bg: rgba(6, 182, 212, 0.1);
   --bs-accordion-active-color: #06b6d4;
+
+  /* Glass effect */
+  --krot-glass-bg: rgba(30, 41, 59, 0.8);
+  --krot-glass-border: rgba(148, 163, 184, 0.2);
+  --krot-glass-blur: 10px;
+  --krot-glass-blur-strong: 20px;
+  --krot-glass-bg-stronger: rgba(30, 41, 59, 0.9);
 }
 
 /* ==========================================================================
@@ -228,6 +235,8 @@
   /* Glass effect - Frosted white */
   --krot-glass-bg: rgba(255, 255, 255, 0.7);
   --krot-glass-border: rgba(148, 163, 184, 0.2);
+  --krot-glass-blur: 10px;
+  --krot-glass-blur-strong: 20px;
   --krot-glass-bg-stronger: rgba(255, 255, 255, 0.9);
 
   /* Grid pattern - Dark lines on light bg */
@@ -291,11 +300,6 @@
   --krot-z-modal: 400;
   --krot-z-tooltip: 500;
 
-  /* Glass effect */
-  --krot-glass-bg: rgba(30, 41, 59, 0.8);
-  --krot-glass-border: rgba(148, 163, 184, 0.2);
-  --krot-glass-blur: 10px;
-
   /* Grid pattern */
   --krot-grid-pattern:
     linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
@@ -304,10 +308,6 @@
   /* Bento Grid specific */
   --krot-bento-gap: 1rem;
   --krot-bento-radius: var(--bs-border-radius-lg);
-
-  /* Enhanced glass effect */
-  --krot-glass-blur-strong: 20px;
-  --krot-glass-bg-stronger: rgba(30, 41, 59, 0.9);
 
   /* Subtle accent backgrounds */
   --krot-accent-bg-subtle: rgba(6, 182, 212, 0.08);

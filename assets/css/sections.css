@@ -5644,3 +5644,200 @@ a.contact-method:hover .contact-method-action {
     overflow: clip;
   }
 }
+
+/* ==========================================================================
+   Light Theme Overrides
+   ========================================================================== */
+
+/* --- How It Works Section --- */
+
+/* Step Cards */
+[data-bs-theme="light"] .hiw-step-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-bs-theme="light"] .hiw-step-card:hover,
+[data-bs-theme="light"] .hiw-step.active .hiw-step-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(8, 145, 178, 0.3);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.08),
+    0 0 40px rgba(8, 145, 178, 0.08);
+}
+
+[data-bs-theme="light"] .hiw-step.active .hiw-step-card {
+  border-color: rgba(8, 145, 178, 0.4);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.1),
+    0 0 50px rgba(8, 145, 178, 0.1);
+}
+
+/* Step Number Badge */
+[data-bs-theme="light"] .hiw-step-number {
+  background: rgba(241, 245, 249, 1);
+  border-color: rgba(148, 163, 184, 0.3);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Connectors */
+[data-bs-theme="light"] .connector-line {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+/* KROT Central Card */
+[data-bs-theme="light"] .hiw-krot-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 245, 249, 0.98));
+  border-color: rgba(8, 145, 178, 0.2);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.08),
+    inset 0 0 30px rgba(8, 145, 178, 0.03);
+}
+
+[data-bs-theme="light"] .hiw-krot-card:hover,
+[data-bs-theme="light"] .hiw-step.active .hiw-krot-card {
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.12),
+    0 0 60px rgba(8, 145, 178, 0.08);
+  border-color: rgba(8, 145, 178, 0.4);
+}
+
+/* KROT Card Text */
+[data-bs-theme="light"] .hiw-krot-card .hiw-step-content p {
+  color: var(--bs-secondary-color);
+}
+
+[data-bs-theme="light"] .hiw-krot-card:hover .hiw-krot-title {
+  background: var(--krot-gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+}
+
+/* KROT Process Items */
+[data-bs-theme="light"] .krot-process-item {
+  background: rgba(241, 245, 249, 0.9);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="light"] .krot-process-item.active {
+  background: rgba(8, 145, 178, 0.1);
+  border-color: rgba(8, 145, 178, 0.3);
+  color: var(--bs-emphasis-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-bs-theme="light"] .hiw-krot-card:hover .krot-process-item {
+  background: rgba(241, 245, 249, 0.95);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* Progress Dots */
+[data-bs-theme="light"] .hiw-progress-dot {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+[data-bs-theme="light"] .hiw-progress-dot:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: rgba(8, 145, 178, 0.4);
+  box-shadow: 0 0 15px rgba(8, 145, 178, 0.15);
+}
+
+[data-bs-theme="light"] .hiw-progress-dot:hover span {
+  color: var(--bs-emphasis-color);
+}
+
+/* KROT Icon in card - ensure visibility on light bg */
+[data-bs-theme="light"] .krot-icon-wrapper i {
+  color: #fff;
+}
+
+/* --- Contact Section --- */
+
+[data-bs-theme="light"] .contact-info-card-unified {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.98) 100%);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-bs-theme="light"] .contact-form-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.98) 100%);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-bs-theme="light"] .contact-card-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+/* Contact Stat Items */
+[data-bs-theme="light"] .contact-stat-item {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(148, 163, 184, 0.15);
+}
+
+[data-bs-theme="light"] .contact-stat-item:hover {
+  background: rgba(8, 145, 178, 0.06);
+  border-color: rgba(8, 145, 178, 0.2);
+}
+
+/* Contact Methods */
+[data-bs-theme="light"] .contact-method {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(148, 163, 184, 0.15);
+}
+
+[data-bs-theme="light"] .contact-method-icon {
+  background: rgba(8, 145, 178, 0.08);
+}
+
+/* Contact Avatar Icon color */
+[data-bs-theme="light"] .contact-avatar-main {
+  color: #fff;
+}
+
+/* Skolkovo Badge Icon color */
+[data-bs-theme="light"] .skolkovo-badge-icon {
+  color: #fff;
+}
+
+/* Interest Type Buttons */
+[data-bs-theme="light"] .interest-btn {
+  background: rgba(241, 245, 249, 0.8);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-bs-theme="light"] .interest-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+[data-bs-theme="light"] .interest-btn-icon {
+  background: rgba(8, 145, 178, 0.08);
+}
+
+[data-bs-theme="light"] .interest-btn:hover .interest-btn-icon {
+  background: rgba(8, 145, 178, 0.12);
+}
+
+/* Checked Interest Button Icon */
+[data-bs-theme="light"] .interest-input:checked + .interest-btn .interest-btn-icon {
+  color: #fff;
+}
+
+/* Form Fields */
+[data-bs-theme="light"] .form-field-enhanced {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-bs-theme="light"] .form-field-enhanced:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+[data-bs-theme="light"] .form-field-enhanced:focus-within {
+  background: rgba(255, 255, 255, 1);
+}
