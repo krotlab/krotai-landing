@@ -5,7 +5,6 @@ Allow: /
 
 # Disallow service directories
 Disallow: /assets/vendor/
-Disallow: /forms/
 
 # Sitemap location
 Sitemap: https://1safety.ru/sitemap.xml

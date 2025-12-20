@@ -204,15 +204,6 @@
   }
 
   /**
-   * Initialize GLightbox (if available)
-   */
-  if (typeof GLightbox !== 'undefined') {
-    GLightbox({
-      selector: '.glightbox'
-    });
-  }
-
-  /**
    * Animation on scroll (AOS)
    */
   window.addEventListener('load', () => {
