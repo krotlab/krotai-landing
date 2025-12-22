@@ -122,25 +122,174 @@ npx serve .
 
 ## Редактирование контента
 
-### Главная страница (index.html)
+### Структура лендинга и логика продаж
 
-Секции расположены последовательно:
+Лендинг построен по классической воронке AIDA (Attention → Interest → Desire → Action):
 
-| ID секции | Содержание |
-|-----------|------------|
-| `#hero` | Главный экран |
-| `#problems` | Проблемы (боли клиента) |
-| `#solution` | Решение KROT AI |
-| `#advantages` | Преимущества |
-| `#how-it-works` | Как это работает |
-| `#technology` | Технологии |
-| `#cases` | Кейсы |
-| `#comparison` | Сравнение с конкурентами |
-| `#security` | Безопасность |
-| `#pricing` | Тарифы |
-| `#integrations` | Интеграции |
-| `#faq` | Вопросы и ответы |
-| `#contact` | Форма заявки |
+| # | ID секции | Назначение | Что продаёт |
+|---|-----------|------------|-------------|
+| 1 | `#hero` | **Внимание** — первый экран | Главный оффер, демо-анимация расследования, статистика (10x быстрее) |
+| 2 | `#problems` | **Интерес** — боли клиента | 4 карточки проблем: время, глубина анализа, человеческий фактор, повторяемость |
+| 3 | `#solution` | **Интерес** — решение | Bento-grid с возможностями: интервью, анализ, отчёты, интеграции |
+| 4 | `#advantages` | **Желание** — преимущества | 6 карточек: скорость, глубина, стандартизация и т.д. |
+| 5 | `#how-it-works` | **Желание** — как работает | 5-шаговый процесс: документы → интервью → KROT AI → отчёт → ИИ отчёт |
+| 6 | `#technology` | **Желание** — технологии | RAG, LLM, схема архитектуры — для технических ЛПР |
+| 7 | `#cases` | **Желание** — доказательства | 3 кейса с конкретными цифрами (40 минут вместо 2 недель) |
+| 8 | `#comparison` | **Желание** — сравнение | Таблица: традиционный подход vs KROT AI |
+| 9 | `#security` | **Желание** — снятие возражений | Безопасность данных, сертификаты |
+| 10 | `#cta` | **Действие** — промежуточный CTA | Кнопка "Обсудить внедрение" |
+| 11 | `#pricing` | **Действие** — пакеты | 3 пакета: тестовый, пилот, внедрение |
+| 12 | `#integrations` | Доп. информация | Совместимость с SAP, 1C и т.д. |
+| 13 | `#faq` | Снятие возражений | 6 частых вопросов |
+| 14 | `#contact` | **Действие** — финальный CTA | Форма заявки |
+| 15 | `#footer` | Контакты | Логотипы Сколково/МТК, ссылки, соцсети |
+
+### CTA-кнопки (Call to Action)
+
+Основные точки конверсии:
+
+| Расположение | Текст кнопки | Действие |
+|--------------|--------------|----------|
+| Hero (стр. ~180) | "Запросить демо" | Скролл к `#contact` |
+| Hero (стр. ~181) | "Узнать больше" | Скролл к `#solution` |
+| CTA-секция (стр. ~1335) | "Обсудить внедрение" | Скролл к `#contact` |
+| Pricing карточки | "Оставить заявку" | Скролл к `#contact` |
+
+### Как менять тексты
+
+**Заголовки секций** — ищите `<div class="section-header">`:
+```html
+<div class="section-header">
+  <h2>Заголовок секции</h2>
+  <p class="text-body-secondary">Подзаголовок</p>
+</div>
+```
+
+**Hero-секция** (строки 148-316):
+- Главный заголовок: `<h1 class="mb-4">` (стр. ~164)
+- Подзаголовок: `<p class="lead">` (стр. ~168)
+- Статистика: `.hero-stat` блоки (стр. ~193-205)
+
+**Demo-анимация в Hero** (строки 235-287):
+```html
+<div class="demo-step" data-step="1">
+  <div class="demo-step-content">
+    <strong>Заголовок шага</strong>
+    <small>Описание шага</small>
+  </div>
+</div>
+```
+
+**Карточки проблем/преимуществ** — ищите по классам:
+- `.problem-card` — карточки проблем
+- `.advantage-card` — карточки преимуществ
+- `.bento-item` — элементы bento-grid в Solution
+
+**Кейсы** (секция `#cases`, стр. ~992-1096):
+```html
+<div class="case-card">
+  <div class="case-header">
+    <span class="case-tag">Тег</span>
+    <h3>Название кейса</h3>
+  </div>
+  <div class="case-block">
+    <small class="text-danger">Проблема</small>
+    <p>Описание проблемы</p>
+  </div>
+  <div class="case-block">
+    <small class="text-accent">Решение KROT AI</small>
+    <p>Описание решения</p>
+  </div>
+  <div class="case-result">
+    <span class="result-value">40 минут</span>
+    <span class="result-label">Вместо 2 недель</span>
+  </div>
+</div>
+```
+
+**FAQ** (секция `#faq`, стр. ~1535-1634):
+```html
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button">Вопрос</button>
+  </h2>
+  <div class="accordion-collapse">
+    <div class="accordion-body">Ответ</div>
+  </div>
+</div>
+```
+
+### Как менять изображения
+
+Изображения хранятся в `assets/img/`:
+
+| Файл | Назначение | Размер |
+|------|------------|--------|
+| `favicon.png` | Иконка вкладки | 32x32 px |
+| `apple-touch-icon.png` | Иконка iOS | 180x180 px |
+| `skolkovo.png` | Логотип Сколково (footer) | height: 50px |
+| `mtk.png` | Логотип МТК (footer) | height: 50px |
+
+**Добавление нового изображения:**
+1. Положите файл в `assets/img/`
+2. Используйте в HTML:
+```html
+<img src="assets/img/your-image.png" alt="Описание" height="50">
+```
+
+**Логотипы партнёров в footer** (стр. ~1966-1969):
+```html
+<div class="d-flex flex-column gap-3">
+  <img src="assets/img/skolkovo.png" alt="Резидент Сколково" height="50">
+  <img src="assets/img/mtk.png" alt="МТК" height="50">
+</div>
+```
+
+### Как менять кнопки и ссылки
+
+**Навигация** (стр. ~57-78):
+```html
+<ul class="navbar-nav">
+  <li class="nav-item">
+    <a class="nav-link scrollto" href="#solution">Решение</a>
+  </li>
+  <!-- Добавить новый пункт: -->
+  <li class="nav-item">
+    <a class="nav-link scrollto" href="#new-section">Новый раздел</a>
+  </li>
+</ul>
+```
+
+**CTA-кнопки:**
+```html
+<!-- Кнопка со скроллом к секции -->
+<a href="#contact" class="btn btn-primary scrollto">Текст кнопки</a>
+
+<!-- Внешняя ссылка -->
+<a href="https://example.com" class="btn btn-outline-light" target="_blank" rel="noopener">
+  Текст кнопки
+</a>
+```
+
+**Социальные ссылки в footer** (стр. ~1933-1936):
+```html
+<div class="social-links d-flex gap-2">
+  <a href="https://t.me/upsafety" aria-label="Telegram" target="_blank" rel="noopener">
+    <i class="bi bi-telegram"></i>
+  </a>
+  <a href="https://linkedin.com/company/..." aria-label="LinkedIn" target="_blank" rel="noopener">
+    <i class="bi bi-linkedin"></i>
+  </a>
+</div>
+```
+
+**Контактные данные** (стр. ~1959-1964):
+```html
+<ul class="footer-links list-unstyled">
+  <li class="text-body-secondary">Москва, Инновационный центр Сколково</li>
+  <li><a href="mailto:info@1safety.ru">info@1safety.ru</a></li>
+</ul>
+```
 
 ### Добавление иконок
 
