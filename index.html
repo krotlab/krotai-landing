@@ -16,6 +16,11 @@
   <meta property="og:title" content="KROT AI — Расследование инцидентов за минуты">
   <meta property="og:description" content="ИИ-платформа, которая проводит интервью, находит причины и формирует отчёт.">
 
+  <!-- Hreflang for multilingual SEO -->
+  <link rel="alternate" hreflang="ru" href="https://1safety.ru/">
+  <link rel="alternate" hreflang="en" href="https://1safety.ru/en/">
+  <link rel="alternate" hreflang="x-default" href="https://1safety.ru/">
+
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
@@ -47,10 +52,15 @@
       <div class="container">
         <a class="navbar-brand" href="index.html">KROT AI</a>
 
-        <!-- Mobile Toggle Button -->
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Открыть меню">
-          <i class="bi bi-list text-body-emphasis fs-2"></i>
-        </button>
+        <!-- Mobile Controls (visible on < lg) -->
+        <div class="mobile-header-controls d-lg-none">
+          <a href="/en/" class="mobile-lang-btn" aria-label="Switch to English">
+            <i class="bi bi-globe2"></i>
+          </a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Открыть меню">
+            <i class="bi bi-list text-body-emphasis fs-2"></i>
+          </button>
+        </div>
 
         <!-- Desktop Navigation (visible on lg+) -->
         <div class="collapse navbar-collapse" id="navbarNav">
@@ -76,7 +86,7 @@
             <li class="nav-item">
               <a class="nav-link" href="#contact">Контакты</a>
             </li>
-            <li class="nav-item ms-lg-2">
+            <li class="nav-item ms-lg-3">
               <div class="theme-switch-wrapper">
                 <label class="theme-switch" for="theme-checkbox" aria-label="Переключить тему">
                   <input type="checkbox" id="theme-checkbox" class="theme-checkbox">
@@ -85,6 +95,13 @@
                     <i class="bi bi-moon-stars-fill moon-icon"></i>
                   </div>
                 </label>
+              </div>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <div class="lang-toggle" role="group" aria-label="Выбор языка">
+                <span class="lang-toggle-option active" aria-current="page">RU</span>
+                <a href="/en/" class="lang-toggle-option" hreflang="en">EN</a>
+                <span class="lang-toggle-indicator"></span>
               </div>
             </li>
             <li class="nav-item ms-lg-3">
@@ -1993,6 +2010,8 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <!-- Internationalization -->
+  <script src="assets/js/i18n.js"></script>
   <!-- Web3Forms Client Script (hCaptcha integration) -->
   <script src="https://web3forms.com/client/script.js" async defer></script>
 

@@ -9,6 +9,11 @@
   <meta name="description" content="Условия использования сайта и услуг KROT AI. Пользовательское соглашение.">
   <meta name="robots" content="noindex, follow">
 
+  <!-- Hreflang for multilingual SEO -->
+  <link rel="alternate" hreflang="ru" href="https://1safety.ru/terms.html">
+  <link rel="alternate" hreflang="en" href="https://1safety.ru/en/terms.html">
+  <link rel="alternate" hreflang="x-default" href="https://1safety.ru/terms.html">
+
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
@@ -37,45 +42,24 @@
     <nav class="navbar navbar-expand-lg py-3">
       <div class="container">
         <a class="navbar-brand" href="index.html">KROT AI</a>
-
-        <!-- Mobile Toggle Button -->
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Открыть меню">
-          <i class="bi bi-list text-body-emphasis fs-2"></i>
-        </button>
-
-        <!-- Desktop Navigation -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Главная</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="index.html#solution">Решение</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="index.html#advantages">Преимущества</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="index.html#pricing">Пакеты</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="index.html#faq">FAQ</a>
-            </li>
-            <li class="nav-item ms-lg-2">
-              <div class="theme-switch-wrapper">
-                <label class="theme-switch" for="theme-checkbox" aria-label="Переключить тему">
-                  <input type="checkbox" id="theme-checkbox" class="theme-checkbox">
-                  <div class="slider round">
-                    <i class="bi bi-sun-fill sun-icon"></i>
-                    <i class="bi bi-moon-stars-fill moon-icon"></i>
-                  </div>
-                </label>
+        <div class="d-flex align-items-center gap-3 ms-auto">
+          <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-checkbox" aria-label="Переключить тему">
+              <input type="checkbox" id="theme-checkbox" class="theme-checkbox">
+              <div class="slider round">
+                <i class="bi bi-sun-fill sun-icon"></i>
+                <i class="bi bi-moon-stars-fill moon-icon"></i>
               </div>
-            </li>
-            <li class="nav-item ms-lg-3">
-              <a class="btn btn-primary rounded-pill" href="index.html#contact">Запросить пилот</a>
-            </li>
-          </ul>
+            </label>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Выбор языка">
+            <span class="lang-toggle-option active" aria-current="page">RU</span>
+            <a href="en/terms.html" class="lang-toggle-option" hreflang="en">EN</a>
+            <span class="lang-toggle-indicator"></span>
+          </div>
+          <a href="index.html" class="btn btn-outline-primary rounded-pill">
+            <i class="bi bi-arrow-left me-2"></i>На главную
+          </a>
         </div>
       </div>
     </nav>
@@ -280,6 +264,8 @@
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <!-- Main JS (Theme Switcher) -->
   <script src="assets/js/main.js"></script>
+  <!-- Internationalization -->
+  <script src="assets/js/i18n.js"></script>
 
 </body>
 

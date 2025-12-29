@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>KROT AI — Incident Investigation in Minutes | 1Safety.ru</title>
+  <meta name="description" content="KROT AI — AI platform for digital incident investigation. Conducts interviews, identifies root causes, and generates reports, saving time and resources.">
+  <meta name="keywords" content="KROT AI, incident investigation, AI, HSE, industrial safety, occupational health, automation, root cause analysis">
+  <meta name="author" content="KROT AI">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://1safety.ru/en/">
+  <meta property="og:title" content="KROT AI — Incident Investigation in Minutes">
+  <meta property="og:description" content="AI platform that conducts interviews, identifies causes, and generates reports.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+
+  <!-- Hreflang for multilingual SEO -->
+  <link rel="alternate" hreflang="ru" href="https://1safety.ru/">
+  <link rel="alternate" hreflang="en" href="https://1safety.ru/en/">
+  <link rel="alternate" hreflang="x-default" href="https://1safety.ru/">
+
+  <!-- Favicons -->
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- KROT AI Styles -->
+  <link href="../assets/css/variables.css" rel="stylesheet">
+  <link href="../assets/css/base.css" rel="stylesheet">
+  <link href="../assets/css/layout.css" rel="stylesheet">
+  <link href="../assets/css/components.css" rel="stylesheet">
+  <link href="../assets/css/hero.css" rel="stylesheet">
+  <link href="../assets/css/sections.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ======= Header with Bootstrap Navbar ======= -->
+  <header id="header" class="fixed-top">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <a class="navbar-brand" href="/en/">KROT AI</a>
+
+        <!-- Mobile Controls (visible on < lg) -->
+        <div class="mobile-header-controls d-lg-none">
+          <a href="/" class="mobile-lang-btn" aria-label="Switch to Russian">
+            <i class="bi bi-globe2"></i>
+          </a>
+          <label class="mobile-theme-btn" for="theme-checkbox-mobile" aria-label="Toggle theme">
+            <input type="checkbox" id="theme-checkbox-mobile" class="theme-checkbox visually-hidden">
+            <i class="bi bi-sun-fill icon-light"></i>
+            <i class="bi bi-moon-stars-fill icon-dark"></i>
+          </label>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Open menu">
+            <i class="bi bi-list text-white fs-2"></i>
+          </button>
+        </div>
+
+        <!-- Desktop Navigation (visible on lg+) -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#solution">Solution</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#advantages">Benefits</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#how-it-works">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pricing">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#faq">FAQ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="theme-checkbox" aria-label="Toggle theme">
+                  <input type="checkbox" id="theme-checkbox" class="theme-checkbox">
+                  <div class="slider round">
+                    <i class="bi bi-sun-fill sun-icon"></i>
+                    <i class="bi bi-moon-stars-fill moon-icon"></i>
+                  </div>
+                </label>
+              </div>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <div class="lang-toggle" role="group" aria-label="Language selection">
+                <a href="/" class="lang-toggle-option" hreflang="ru">RU</a>
+                <span class="lang-toggle-option active" aria-current="page">EN</span>
+                <span class="lang-toggle-indicator"></span>
+              </div>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-primary rounded-pill" href="#contact">Request Demo</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header><!-- End Header -->
+
+  <!-- Mobile Offcanvas Navigation (outside header to avoid stacking context issues) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarOffcanvas" aria-labelledby="navbarOffcanvasLabel">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title text-gradient" id="navbarOffcanvasLabel">KROT AI</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="#hero">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#solution">Solution</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#advantages">Benefits</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#how-it-works">How It Works</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#pricing">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#faq">FAQ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact">Contact</a>
+        </li>
+        <li class="nav-item mt-3">
+          <a class="btn btn-primary rounded-pill w-100" href="#contact">Request Demo</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center">
+    <!-- Background Pattern -->
+    <div class="hero-bg-pattern"></div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center gy-5">
+        <!-- Hero Content -->
+        <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right" data-aos-duration="1000">
+          <div class="hero-content">
+            <!-- Badge -->
+            <div class="hero-badge d-inline-flex align-items-center gap-2 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+              <span>Skolkovo Resident</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="mb-4" data-aos="fade-up" data-aos-delay="200">
+              <span class="text-gradient">KROT AI</span> — Digital Incident Investigation
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="hero-subtitle text-body-secondary mb-4" data-aos="fade-up" data-aos-delay="300">
+              Speed. Accuracy. Resource Efficiency.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-cta d-flex flex-column gap-3 mb-4" data-aos="fade-up" data-aos-delay="400">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="#contact" class="btn btn-primary btn-lg rounded-pill d-inline-flex align-items-center gap-2 scrollto">
+                  Request Pilot
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="#contact" class="btn btn-outline-light btn-lg rounded-pill d-inline-flex align-items-center gap-2 scrollto">
+                  <i class="bi bi-play-circle" aria-hidden="true"></i>
+                  Try Demo
+                </a>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-2">
+                <i class="bi bi-rocket-takeoff text-accent" aria-hidden="true"></i>
+                <span class="text-body-secondary"><strong class="text-body">Quick Start</strong> — Demo on your case</span>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero-stats d-flex flex-wrap flex-lg-nowrap gap-4 gap-lg-5" data-aos="fade-up" data-aos-delay="600">
+              <div class="hero-stat">
+                <div class="h2 mb-1 font-heading"><span class="text-gradient">10x</span></div>
+                <div class="text-body-secondary">Faster Investigation</div>
+              </div>
+              <div class="hero-stat">
+                <div class="h2 mb-1 font-heading"><span class="text-gradient">3</span></div>
+                <div class="text-body-secondary">Levels of Root Causes</div>
+              </div>
+              <div class="hero-stat">
+                <div class="h2 mb-1 font-heading"><span class="text-gradient">100%</span></div>
+                <div class="text-body-secondary">On-premise Solution</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual - Product Demo Animation -->
+        <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+          <div class="hero-demo" id="heroDemo">
+            <!-- Main Investigation Card -->
+            <div class="demo-card" data-aos="fade-up" data-aos-delay="200">
+              <!-- Card Header -->
+              <div class="demo-header">
+                <div class="demo-icon">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                </div>
+                <div class="demo-title">
+                  <h4>Investigation #247</h4>
+                  <span class="text-body-secondary">Production Incident</span>
+                </div>
+                <span class="demo-status" data-status="progress">
+                  <span class="status-indicator"></span>
+                  <span class="status-text">In Progress</span>
+                </span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="demo-progress">
+                <div class="demo-progress-bar"></div>
+              </div>
+
+              <!-- Animated Steps -->
+              <div class="demo-steps">
+                <div class="demo-step" data-step="1">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">1</div>
+                    <div class="demo-step-line"></div>
+                  </div>
+                  <div class="demo-step-content">
+                    <strong>Document Upload</strong>
+                    <small>Reports, regulations, statements</small>
+                  </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                </div>
+                <div class="demo-step" data-step="2">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">2</div>
+                    <div class="demo-step-line"></div>
+                  </div>
+                  <div class="demo-step-content">
+                    <strong>AI Interviews</strong>
+                    <small>Context-aware adaptive questions</small>
+                  </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                </div>
+                <div class="demo-step" data-step="3">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">3</div>
+                    <div class="demo-step-line"></div>
+                  </div>
+                  <div class="demo-step-content">
+                    <strong>Cause Tree (3 levels)</strong>
+                    <small>Ishikawa, 5 Why — automated</small>
+                  </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                </div>
+                <div class="demo-step" data-step="4">
+                  <div class="demo-step-indicator">
+                    <div class="demo-step-number">4</div>
+                  </div>
+                  <div class="demo-step-content">
+                    <strong>Ready Report</strong>
+                    <small>Company standard format</small>
+                  </div>
+                  <div class="demo-step-status">
+                    <i class="bi bi-check-lg"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Metrics -->
+            <div class="demo-metrics">
+              <!-- Time Metric -->
+              <div class="demo-metric demo-metric-time" data-aos="fade-up" data-aos-delay="400">
+                <i class="bi bi-clock-history" aria-hidden="true"></i>
+                <div class="demo-metric-value">10x</div>
+                <small>faster</small>
+              </div>
+
+              <!-- Depth Level -->
+              <div class="demo-metric demo-metric-depth" data-aos="fade-up" data-aos-delay="500">
+                <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                <div class="demo-metric-value">3 levels</div>
+                <small>analysis depth</small>
+              </div>
+
+              <!-- On-premise Badge -->
+              <div class="demo-badge" data-aos="fade-up" data-aos-delay="600">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span>On-premise</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section><!-- End Hero -->
+
+  <main id="main">
+
+    <!-- ======= Problems Section ======= -->
+    <section id="problems" class="section-dark section-padding">
+      <!-- Decorative glow element -->
+      <div class="problems-glow-secondary" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>The Problem</h2>
+          <p class="text-body-secondary">Traditional incident investigation takes significant time and resources while often failing to achieve proper depth of analysis</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+          <div class="col" data-aos="fade-up" data-aos-delay="100">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Time-Consuming</h4>
+                <p class="text-body-secondary mb-0">Investigations take weeks and months. Collecting statements, approvals, correspondence — all of this stretches the process</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-aos="fade-up" data-aos-delay="200">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Pro Forma</h4>
+                <p class="text-body-secondary mb-0">Investigations are often conducted just for compliance. Reports follow templates without real root cause analysis</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-aos="fade-up" data-aos-delay="300">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-layers-half" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Superficial</h4>
+                <p class="text-body-secondary mb-0">Analysis stops at level 1-2 of causes. Systemic and root factors remain undetected</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-aos="fade-up" data-aos-delay="400">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="card-icon card-icon-danger-subtle mb-3">
+                  <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Expensive</h4>
+                <p class="text-body-secondary mb-0">HSE specialists' time, external consultants, downtime — hidden costs exceed obvious ones</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="500">
+          <a href="#how-it-works" class="btn btn-outline-primary rounded-pill px-4 scrollto">
+            See how KROT AI does it <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section><!-- End Problems Section -->
+
+    <!-- ======= Solution Section (Redesigned Pipeline) ======= -->
+    <section id="solution" class="section-dark section-padding">
+      <!-- Background Glow Effects -->
+      <div class="solution-glow-primary" aria-hidden="true"></div>
+      <div class="solution-glow-secondary" aria-hidden="true"></div>
+      <div class="solution-glow-center" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+        <div class="section-header">
+          <h2><span class="text-gradient">KROT AI</span> Solution</h2>
+          <p class="text-body-secondary">Comprehensive platform for digital incident investigation</p>
+        </div>
+
+        <!-- New Bento Grid Layout -->
+        <div class="solution-bento">
+          <div class="row g-4">
+            <!-- Main Feature: Platform Overview -->
+            <div class="col-lg-6">
+              <div class="bento-card bento-main glass h-100">
+                <div class="bento-content">
+                  <div class="bento-icon-wrapper mb-4">
+                    <div class="bento-icon-pulse"></div>
+                    <i class="bi bi-cpu"></i>
+                  </div>
+                  <h3>Unified AI Platform</h3>
+                  <p>KROT AI combines information gathering, cause analysis, and report generation in one solution. The system adapts to your enterprise specifics and works with corporate regulations.</p>
+                  <ul class="bento-list mt-4">
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Integration with company knowledge base (RAG)</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Adaptation to your processes (LoRA)</li>
+                    <li><i class="bi bi-check-circle-fill text-success"></i> Autonomous on-premise operation</li>
+                  </ul>
+                </div>
+                <div class="bento-visual">
+                  <div class="ai-wave-visual"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-6">
+              <div class="row g-4">
+                <!-- Secondary Feature: Smart Interviews -->
+                <div class="col-12">
+                  <div class="bento-card bento-secondary glass">
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="bento-icon-small bg-purple-subtle text-purple">
+                        <i class="bi bi-chat-dots-fill"></i>
+                      </div>
+                      <div>
+                        <h4>Smart Interviews</h4>
+                        <p class="mb-0 small text-body-secondary">AI conducts structured witness interviews, forming questions based on incident context and identifying information gaps.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Secondary Feature: Deep Analysis -->
+                <div class="col-12">
+                  <div class="bento-card bento-secondary glass">
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="bento-icon-small bg-blue-subtle text-primary">
+                        <i class="bi bi-diagram-3-fill"></i>
+                      </div>
+                      <div>
+                        <h4>Deep RCA Analysis</h4>
+                        <p class="mb-0 small text-body-secondary">Automatic construction of Ishikawa diagram, cause tree, and "5 Why" analysis down to root factors.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="col-12 col-md-6">
+                  <div class="bento-card bento-stat glass text-center">
+                    <div class="stat-value text-gradient">10x</div>
+                    <div class="stat-label">Faster</div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="bento-card bento-stat glass text-center">
+                    <div class="stat-value text-gradient">24/7</div>
+                    <div class="stat-label">Availability</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Additional Capabilities -->
+          <div class="row g-4 mt-2">
+            <div class="col-md-4">
+              <div class="bento-card bento-tertiary glass h-100">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="bento-icon-small bg-success-subtle text-success">
+                    <i class="bi bi-file-earmark-check-fill"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Ready Reports</h5>
+                    <p class="mb-0 small text-body-secondary">HSE standard documentation in minutes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="bento-card bento-tertiary glass h-100">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="bento-icon-small bg-warning-subtle text-warning">
+                    <i class="bi bi-shield-lock-fill"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Confidentiality</h5>
+                    <p class="mb-0 small text-body-secondary">Data never leaves your perimeter</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="bento-card bento-tertiary glass h-100">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="bento-icon-small bg-info-subtle text-info">
+                    <i class="bi bi-plug-fill"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Integrations</h5>
+                    <p class="mb-0 small text-body-secondary">HR, Access Control, ERP and other systems</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="text-center mt-5">
+           <a href="#how-it-works" class="btn btn-primary btn-lg rounded-pill scrollto">
+             How It Works <i class="bi bi-arrow-down ms-2"></i>
+           </a>
+        </div>
+
+      </div>
+    </section><!-- End Solution Section -->
+
+    <!-- ======= Advantages Section ======= -->
+    <section id="advantages" class="section-dark section-padding">
+      <!-- Decorative glow elements -->
+      <div class="advantages-glow-secondary" aria-hidden="true"></div>
+      <div class="advantages-glow-tertiary" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Product Benefits</h2>
+          <p class="text-body-secondary">KROT AI automates incident investigation with generative AI, ensuring speed, analysis depth, and process standardization</p>
+        </div>
+
+        <!-- Key Metrics - Hero style stats row -->
+        <div class="advantages-metrics">
+          <div class="advantage-metric advantage-metric-speed" data-aos="fade-up" data-aos-delay="100">
+            <i class="bi bi-stopwatch" aria-hidden="true"></i>
+            <div class="advantage-metric-value">10x</div>
+            <small>faster</small>
+          </div>
+          <div class="advantage-metric advantage-metric-depth" data-aos="fade-up" data-aos-delay="200">
+            <i class="bi bi-layers" aria-hidden="true"></i>
+            <div class="advantage-metric-value">3 levels</div>
+            <small>cause depth</small>
+          </div>
+          <div class="advantage-metric advantage-metric-accuracy" data-aos="fade-up" data-aos-delay="300">
+            <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+            <div class="advantage-metric-value">RCA</div>
+            <small>standardization</small>
+          </div>
+        </div>
+
+        <div class="advantages-grid">
+          <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-primary mb-3">
+                    <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Analysis Speed</h4>
+                  <p class="text-body-secondary mb-0">We reduce investigation time significantly: AI collects statements, builds hypotheses, and generates reports in hours instead of weeks</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="150">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-secondary mb-3">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Uncovering Hidden Causes</h4>
+                  <p class="text-body-secondary mb-0">Algorithms automatically identify root and systemic factors up to level 3 that humans often miss</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-primary mb-3">
+                    <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">RCA Standardization</h4>
+                  <p class="text-body-secondary mb-0">Unified root cause analysis methodology: Ishikawa, 5 Why, cause tree — applied consistently to every case</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="250">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-secondary mb-3">
+                    <i class="bi bi-piggy-bank" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Resource Savings</h4>
+                  <p class="text-body-secondary mb-0">Reduced workload on HSE team and external consultants, fewer meetings and correspondence</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col col-lg-4" data-aos="fade-up" data-aos-delay="300">
+              <div class="card card-glass h-100">
+                <div class="card-body p-4">
+                  <div class="card-icon card-icon-primary mb-3">
+                    <i class="bi bi-person-check" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="h5 mb-3">Reducing Human Factor</h4>
+                  <p class="text-body-secondary mb-0">Clear questions, consistent approach to cases, no subjectivity or personal bias in investigations</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Advantages Section -->
+
+    <!-- ======= How It Works Section ======= -->
+    <section id="how-it-works" class="section-dark section-padding">
+      <!-- Background glow effects -->
+      <div class="hiw-glow-primary" aria-hidden="true"></div>
+      <div class="hiw-glow-secondary" aria-hidden="true"></div>
+      <div class="hiw-glow-center" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>How <span class="text-gradient">KROT AI</span> Works</h2>
+          <p class="text-body-secondary">From incident to ready report — 5 steps with full automation</p>
+        </div>
+
+        <!-- Process Flow Visualization -->
+        <div class="hiw-process-flow" id="hiwProcessFlow">
+
+          <!-- Main Flow Container -->
+          <div class="hiw-flow-wrapper">
+
+            <!-- Step 1: Input -->
+            <div class="hiw-step" data-step="1">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>01</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon">
+                  <i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>Data Upload</h4>
+                  <p>Instructions, regulations, reports, initial statements</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-file-earmark-text"></i> Documents</span>
+                  <span class="step-tag"><i class="bi bi-image"></i> Photos</span>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 2: Interview -->
+            <div class="hiw-step" data-step="2">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>02</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon hiw-step-icon-secondary">
+                  <i class="bi bi-chat-square-dots-fill" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>AI Interview</h4>
+                  <p>Adaptive questions to incident participants</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-person"></i> Witnesses</span>
+                  <span class="step-tag"><i class="bi bi-people"></i> Team</span>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 3: KROT AI Core (Central Element) -->
+            <div class="hiw-step hiw-step-hero" data-step="3">
+              <div class="hiw-step-card hiw-krot-card glass">
+                <!-- KROT AI Core Animation -->
+                <div class="hiw-krot-core">
+                  <div class="krot-orbit krot-orbit-1"></div>
+                  <div class="krot-orbit krot-orbit-2"></div>
+                  <div class="krot-orbit krot-orbit-3"></div>
+                  <div class="krot-center">
+                    <div class="krot-icon-wrapper">
+                      <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+                    </div>
+                    <div class="krot-pulse-ring"></div>
+                    <div class="krot-pulse-ring krot-pulse-ring-2"></div>
+                    <div class="krot-pulse-ring krot-pulse-ring-3"></div>
+                  </div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4 class="hiw-krot-title">KROT AI</h4>
+                  <p>Intelligent Analysis</p>
+                </div>
+                <!-- KROT Processes -->
+                <div class="hiw-krot-processes">
+                  <div class="krot-process-item" data-process="1">
+                    <i class="bi bi-tree"></i>
+                    <span>Cause Tree</span>
+                  </div>
+                  <div class="krot-process-item" data-process="2">
+                    <i class="bi bi-diagram-3"></i>
+                    <span>Ishikawa / 5 Why</span>
+                  </div>
+                  <div class="krot-process-item" data-process="3">
+                    <i class="bi bi-layers"></i>
+                    <span>3 levels of depth</span>
+                  </div>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 4: Report -->
+            <div class="hiw-step" data-step="4">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>04</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon hiw-step-icon-success">
+                  <i class="bi bi-file-earmark-check-fill" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>Ready Report</h4>
+                  <p>Company standard format with conclusions and measures</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-check2-circle"></i> Conclusions</span>
+                  <span class="step-tag"><i class="bi bi-list-check"></i> Measures</span>
+                </div>
+              </div>
+              <div class="hiw-connector">
+                <div class="connector-line"></div>
+                <div class="connector-particles">
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                  <span class="particle"></span>
+                </div>
+                <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+              </div>
+            </div>
+
+            <!-- Step 5: Knowledge Base -->
+            <div class="hiw-step" data-step="5">
+              <div class="hiw-step-card glass">
+                <div class="hiw-step-number">
+                  <span>05</span>
+                  <div class="step-number-glow"></div>
+                </div>
+                <div class="hiw-step-icon hiw-step-icon-purple">
+                  <i class="bi bi-hdd-stack-fill" aria-hidden="true"></i>
+                  <div class="step-icon-ring"></div>
+                </div>
+                <div class="hiw-step-content">
+                  <h4>Knowledge Base</h4>
+                  <p>Trend analysis and future incident prevention</p>
+                </div>
+                <div class="hiw-step-tags">
+                  <span class="step-tag"><i class="bi bi-graph-up"></i> Trends</span>
+                  <span class="step-tag"><i class="bi bi-shield-check"></i> Prevention</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Progress Indicator -->
+          <div class="hiw-progress">
+            <div class="hiw-progress-track">
+              <div class="hiw-progress-fill"></div>
+            </div>
+            <div class="hiw-progress-steps">
+              <button class="hiw-progress-dot" data-step="1" aria-label="Step 1"><span>1</span></button>
+              <button class="hiw-progress-dot" data-step="2" aria-label="Step 2"><span>2</span></button>
+              <button class="hiw-progress-dot hiw-progress-dot-krot" data-step="3" aria-label="KROT AI"><span><i class="bi bi-cpu"></i></span></button>
+              <button class="hiw-progress-dot" data-step="4" aria-label="Step 4"><span>4</span></button>
+              <button class="hiw-progress-dot" data-step="5" aria-label="Step 5"><span>5</span></button>
+            </div>
+          </div>
+
+          <!-- Floating Metrics -->
+          <div class="hiw-floating-metrics">
+            <div class="hiw-metric hiw-metric-time glass" data-aos="fade-up" data-aos-delay="300">
+              <i class="bi bi-stopwatch-fill"></i>
+              <div class="hiw-metric-value">Much</div>
+              <small>faster</small>
+            </div>
+            <div class="hiw-metric hiw-metric-depth glass" data-aos="fade-up" data-aos-delay="400">
+              <i class="bi bi-layers-fill"></i>
+              <div class="hiw-metric-value">3 levels</div>
+              <small>cause depth</small>
+            </div>
+            <div class="hiw-metric hiw-metric-accuracy glass" data-aos="fade-up" data-aos-delay="500">
+              <i class="bi bi-bullseye"></i>
+              <div class="hiw-metric-value">100%</div>
+              <small>objectivity</small>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="600">
+          <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 scrollto">
+            I want this scenario for my case <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section><!-- End How It Works Section -->
+
+    <!-- ======= Technology & Architecture Section ======= -->
+    <section id="technology" class="section-dark section-padding">
+      <!-- Background Glow Effects -->
+      <div class="tech-glow-primary" aria-hidden="true"></div>
+      <div class="tech-glow-secondary" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Technology and <span class="text-gradient">Architecture</span></h2>
+          <p class="text-body-secondary">Modern technology stack for deep incident analysis</p>
+        </div>
+
+        <!-- Architecture Visualization -->
+        <div class="tech-architecture" data-aos="fade-up" data-aos-delay="100">
+          <div class="tech-layers">
+            <!-- Input Layer -->
+            <div class="tech-layer tech-layer-input">
+              <div class="layer-icon">
+                <i class="bi bi-hdd-stack-fill" aria-hidden="true"></i>
+              </div>
+              <div class="layer-label">Knowledge Base</div>
+              <div class="layer-sublabel">RAG System</div>
+            </div>
+
+            <!-- Connector -->
+            <div class="tech-connector" aria-hidden="true">
+              <div class="connector-line"></div>
+              <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+            </div>
+
+            <!-- Core Layer -->
+            <div class="tech-layer tech-layer-core">
+              <div class="layer-icon">
+                <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+              </div>
+              <div class="layer-label">KROT AI Core</div>
+              <div class="layer-badge">LoRA Adaptation</div>
+            </div>
+
+            <!-- Connector -->
+            <div class="tech-connector" aria-hidden="true">
+              <div class="connector-line"></div>
+              <div class="connector-arrow"><i class="bi bi-chevron-right"></i></div>
+            </div>
+
+            <!-- Output Layer -->
+            <div class="tech-layer tech-layer-output">
+              <div class="layer-icon">
+                <i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i>
+              </div>
+              <div class="layer-label">Analytics</div>
+              <div class="layer-sublabel">Reports and RCA</div>
+            </div>
+          </div>
+
+          <!-- On-premise badge -->
+          <div class="tech-onprem-badge">
+            <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+            <span>100% On-premise</span>
+          </div>
+        </div>
+
+        <!-- Technology Cards -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-5">
+
+          <!-- RAG Card -->
+          <div class="col" data-aos="fade-up" data-aos-delay="200">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4 text-center">
+                <div class="card-icon card-icon-primary mx-auto mb-3">
+                  <i class="bi bi-collection-fill" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">RAG Technology</h4>
+                <p class="text-body-secondary mb-0">Retrieval-Augmented Generation: the system works with your regulations, instructions, and past incident database</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LoRA Card -->
+          <div class="col" data-aos="fade-up" data-aos-delay="300">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4 text-center">
+                <div class="card-icon card-icon-secondary mx-auto mb-3">
+                  <i class="bi bi-sliders" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">LoRA Training</h4>
+                <p class="text-body-secondary mb-0">The model adapts to your enterprise terminology, processes, and specifics without full retraining</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Analytics Card -->
+          <div class="col" data-aos="fade-up" data-aos-delay="400">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4 text-center">
+                <div class="card-icon card-icon-primary mx-auto mb-3">
+                  <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">AI Cause Analytics</h4>
+                <p class="text-body-secondary mb-0">Automatic construction of cause tree, Ishikawa diagram, and "5 Why" analysis down to root factors</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- On-Premise Card -->
+          <div class="col" data-aos="fade-up" data-aos-delay="500">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4 text-center">
+                <div class="card-icon card-icon-success mx-auto mb-3">
+                  <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">On-premise Mode</h4>
+                <p class="text-body-secondary mb-0">Fully autonomous operation on your servers. Data never leaves the security perimeter</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Technology Section -->
+
+    <!-- ==========================================================================
+         Cases Section (5.7)
+         ========================================================================== -->
+    <section id="cases" class="section-dark section-padding">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Evidence Base</h2>
+          <p class="text-body-secondary">Real investigation examples using KROT AI</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Case 1 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="case-card">
+              <div class="case-header">
+                <div class="case-icon-wrapper warning">
+                  <i class="bi bi-exclamation-triangle-fill"></i>
+                </div>
+                <div class="case-meta">
+                  <h4>Line Accident</h4>
+                  <span class="badge bg-secondary-subtle text-secondary">Metallurgy</span>
+                </div>
+              </div>
+              <div class="case-body">
+                <div class="case-block mb-4">
+                  <small class="text-danger fw-bold text-uppercase mb-2 d-block">Problem</small>
+                  <p class="mb-0 text-body-secondary small">Conveyor shutdown for 48 hours. $55K losses. Cause not determined by committee in 2 weeks.</p>
+                </div>
+                <div class="case-block">
+                  <small class="text-accent fw-bold text-uppercase mb-2 d-block">KROT AI Solution</small>
+                  <p class="mb-0 text-white small">50 documents uploaded. AI found metal fatigue in node #4 in 2 hours.</p>
+                </div>
+              </div>
+              <div class="case-footer">
+                <div class="case-result">
+                  <span class="result-value">2 hours</span>
+                  <span class="result-label">Instead of 2 weeks</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="case-card">
+              <div class="case-header">
+                <div class="case-icon-wrapper danger">
+                  <i class="bi bi-box-seam"></i>
+                </div>
+                <div class="case-meta">
+                  <h4>Warehouse Incident</h4>
+                  <span class="badge bg-secondary-subtle text-secondary">Logistics</span>
+                </div>
+              </div>
+              <div class="case-body">
+                <div class="case-block mb-4">
+                  <small class="text-danger fw-bold text-uppercase mb-2 d-block">Problem</small>
+                  <p class="mb-0 text-body-secondary small">Cargo damage. Conflicting statements from 3 witnesses. Risk of penalty.</p>
+                </div>
+                <div class="case-block">
+                  <small class="text-accent fw-bold text-uppercase mb-2 d-block">KROT AI Solution</small>
+                  <p class="mb-0 text-white small">AI identified inconsistencies in statements and pointed to maintenance regulation violation.</p>
+                </div>
+              </div>
+              <div class="case-footer">
+                <div class="case-result">
+                  <span class="result-value">100%</span>
+                  <span class="result-label">Conclusion accuracy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="case-card">
+              <div class="case-header">
+                <div class="case-icon-wrapper info">
+                  <i class="bi bi-cone-striped"></i>
+                </div>
+                <div class="case-meta">
+                  <h4>Injuries</h4>
+                  <span class="badge bg-secondary-subtle text-secondary">Construction</span>
+                </div>
+              </div>
+              <div class="case-body">
+                <div class="case-block mb-4">
+                  <small class="text-danger fw-bold text-uppercase mb-2 d-block">Problem</small>
+                  <p class="mb-0 text-body-secondary small">Systematic safety violations. High injury rate. Regulator fines.</p>
+                </div>
+                <div class="case-block">
+                  <small class="text-accent fw-bold text-uppercase mb-2 d-block">KROT AI Solution</small>
+                  <p class="mb-0 text-white small">Year-long log analysis. Identified violation pattern during crew shift changes.</p>
+                </div>
+              </div>
+              <div class="case-footer">
+                <div class="case-result">
+                  <span class="result-value">-40%</span>
+                  <span class="result-label">Injury reduction</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Comparison Section ======= -->
+    <section id="comparison" class="section-dark section-padding">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Comparison</h2>
+          <p class="text-body-secondary">Visual comparison of traditional approach vs KROT AI investigation</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="table-wrapper glass p-0 overflow-hidden rounded-4 position-relative" data-aos="fade-up" data-aos-delay="100">
+              <!-- KROT AI Column Glow -->
+              <div class="krot-column-glow"></div>
+              
+              <div class="table-responsive">
+                <table class="table table-comparison mb-0">
+                  <thead>
+                    <tr>
+                      <th class="py-4 px-4 border-0 bg-transparent" style="width: 30%;">Comparison Criteria</th>
+                      <th class="py-4 px-4 text-center border-0 bg-transparent text-body-secondary" style="width: 35%;">
+                        <div class="d-flex flex-column align-items-center gap-2">
+                          <span class="fs-5 fw-bold">Traditional RCA</span>
+                          <span class="badge bg-secondary-subtle rounded-pill fw-normal px-3" style="color: rgba(255,255,255,0.7);">Legacy</span>
+                        </div>
+                      </th>
+                      <th class="py-4 px-4 text-center border-0 position-relative" style="width: 35%;">
+                        <div class="d-flex flex-column align-items-center gap-2 position-relative z-2">
+                          <span class="fs-4 fw-bold text-accent d-flex align-items-center gap-2">
+                            <i class="bi bi-robot"></i> KROT AI
+                          </span>
+                          <span class="badge bg-accent-subtle text-accent rounded-pill fw-normal px-3">Recommended</span>
+                        </div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="py-4 px-4 fw-semibold text-white">Investigation Speed</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-hourglass-split fs-5"></i>
+                          <span>Weeks and months</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-lightning-charge-fill text-accent fs-5"></i>
+                          <span class="text-accent-gradient">Hours and days</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-4 px-4 fw-semibold text-white">Analysis Depth</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-layers fs-5"></i>
+                          <span>Superficial (level 1-2)</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-layers-fill text-accent fs-5"></i>
+                          <span>Deep (up to 5 levels)</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-4 px-4 fw-semibold text-white">Human Factor</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-person-x fs-5"></i>
+                          <span>High error risk</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-shield-check-fill text-accent fs-5"></i>
+                          <span>Eliminated (AI analysis)</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-4 px-4 fw-semibold text-white">Process Cost</td>
+                      <td class="py-4 px-4 text-center text-body-secondary">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-cash fs-5"></i>
+                          <span>High (payroll, downtime)</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-graph-down-arrow text-accent fs-5"></i>
+                          <span>Reduced significantly</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-4 px-4 fw-semibold text-white border-bottom-0">Knowledge Base</td>
+                      <td class="py-4 px-4 text-center text-body-secondary border-bottom-0">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                          <i class="bi bi-archive fs-5"></i>
+                          <span>Scattered archives</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-4 text-center fw-bold text-white position-relative border-bottom-0">
+                        <div class="d-flex align-items-center justify-content-center gap-2 position-relative z-2">
+                          <i class="bi bi-database-check text-accent fs-5"></i>
+                          <span>Unified digital database</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <!-- Mobile Scroll Hint -->
+            <div class="mobile-table-hint d-lg-none">
+              <i class="bi bi-arrow-left-right"></i>
+              <span>Scroll table to compare</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Comparison Section -->
+
+    <!-- ======= Security & Privacy Section ======= -->
+    <section id="security" class="section-dark section-padding">
+      <!-- Decorative glow elements -->
+      <div class="security-glow-primary" aria-hidden="true"></div>
+      <div class="security-glow-secondary" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Security and <span class="text-gradient">Privacy</span></h2>
+          <p class="text-body-secondary">KROT AI is built on principles of maximum protection for your organization confidential data</p>
+        </div>
+
+        <!-- Main Security Cards -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+          <div class="col" data-aos="fade-up" data-aos-delay="100">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4 text-center">
+                <div class="card-icon card-icon-success mx-auto mb-3">
+                  <i class="bi bi-server" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">100% On-Premise</h4>
+                <p class="text-body-secondary mb-0">The system is deployed entirely on your servers. Data never leaves your organization security perimeter</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-aos="fade-up" data-aos-delay="200">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4 text-center">
+                <div class="card-icon card-icon-primary mx-auto mb-3">
+                  <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">End-to-End Encryption</h4>
+                <p class="text-body-secondary mb-0">All communications and storage are protected by modern AES-256 encryption standards</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col" data-aos="fade-up" data-aos-delay="300">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4 text-center">
+                <div class="card-icon card-icon-secondary mx-auto mb-3">
+                  <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                </div>
+                <h4 class="h5 mb-3">Access Control</h4>
+                <p class="text-body-secondary mb-0">Role-based model with permission separation. Each employee sees only relevant information</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Extended Security Features -->
+        <div class="row g-4 mt-2">
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="card-icon card-icon-primary flex-shrink-0">
+                    <i class="bi bi-journal-check" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h4 class="h5 mb-2">Audit and Logging</h4>
+                    <p class="text-body-secondary mb-0">Complete history of all actions in the system. Who, when, and what was viewed — every action is recorded and can be verified for compliance</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="card card-glass h-100">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="card-icon card-icon-success flex-shrink-0">
+                    <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h4 class="h5 mb-2">Standards Compliance</h4>
+                    <p class="text-body-secondary mb-0">Architecture complies with data protection requirements and corporate security policies of large enterprises</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA Button -->
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="300">
+          <a href="#contact" class="btn btn-outline-primary rounded-pill px-4 scrollto">
+            Learn more about security <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section><!-- End Security Section -->
+
+    <!-- ======= CTA Section ======= -->
+    <section id="cta" class="cta-section section-padding">
+      <div class="container" data-aos="zoom-in">
+
+        <div class="row align-items-center">
+          <div class="col-lg-9 text-center text-lg-start">
+            <h3 class="h2 mb-3">Ready to optimize investigations??</h3>
+            <p class="text-body-secondary mb-lg-0">Discuss KROT AI implementation with our team and learn how the platform can help your enterprise.</p>
+          </div>
+          <div class="col-lg-3 text-center text-lg-end">
+            <a class="btn btn-outline-primary btn-lg rounded-pill scrollto" href="#contact">Discuss Implementation</a>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End CTA Section -->
+
+    <!-- ======= Pricing Section ======= -->
+    <section id="pricing" class="section-dark section-padding">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Service Packages</h2>
+          <p class="text-body-secondary">Choose the right collaboration format — from test investigation to full implementation</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-lg-3 g-4 justify-content-center">
+
+          <div class="col" data-aos="fade-up" data-aos-delay="100">
+            <div class="pricing-card">
+              <h3 class="h5 text-body-secondary mb-3">Test Investigation</h3>
+              <div class="price text-gradient mb-3">1 case</div>
+              <p class="text-body-secondary mb-4">Perfect for getting to know the platform capabilities</p>
+              <ul class="mb-4">
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> 1 incident</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Full investigation cycle</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Ready Report</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Analysis depth demonstration</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline-primary w-100 rounded-pill scrollto">Order Test</a>
+            </div>
+          </div>
+
+          <div class="col" data-aos="fade-up" data-aos-delay="200">
+            <div class="pricing-card featured">
+              <h3 class="h5 text-body-secondary mb-3">Pilot Project</h3>
+              <div class="price text-gradient mb-3">3-10 cases</div>
+              <p class="text-body-secondary mb-4">Full-scale testing on your department</p>
+              <ul class="mb-4">
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> 3-10 incidents over 1-2 months</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Integration with your documents</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Team training</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Support at all stages</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Efficiency assessment</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary w-100 rounded-pill scrollto">Submit Request</a>
+            </div>
+          </div>
+
+          <div class="col" data-aos="fade-up" data-aos-delay="300">
+            <div class="pricing-card">
+              <h3 class="h5 text-body-secondary mb-3">Full Implementation</h3>
+              <div class="price text-gradient mb-3">License</div>
+              <p class="text-body-secondary mb-4">On-premise solution for the entire company</p>
+              <ul class="mb-4">
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Unlimited cases</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Deployment on your servers</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Integration with ERP, HR, Access Control</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> Customization to standards</li>
+                <li><i class="bi bi-check-lg" aria-hidden="true"></i> 24/7 Technical support</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline-primary w-100 rounded-pill scrollto">Discuss Implementation</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Pricing Section -->
+
+    <!-- ======= Integrations Section ======= -->
+    <section id="integrations" class="section-dark section-padding">
+      <!-- Background Glow Effects -->
+      <div class="integrations-glow-primary" aria-hidden="true"></div>
+      <div class="integrations-glow-secondary" aria-hidden="true"></div>
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Integration with <span class="text-gradient">Your Systems</span></h2>
+          <p class="text-body-secondary">KROT AI easily integrates into your existing IT infrastructure</p>
+        </div>
+
+        <!-- Integration Hub Visualization -->
+        <div class="integrations-hub">
+
+          <!-- Central KROT AI Core -->
+          <div class="integration-core" data-aos="zoom-in" data-aos-delay="200">
+            <div class="core-rings">
+              <div class="core-ring core-ring-1"></div>
+              <div class="core-ring core-ring-2"></div>
+              <div class="core-ring core-ring-3"></div>
+            </div>
+            <div class="core-center">
+              <div class="core-icon">
+                <i class="bi bi-cpu-fill" aria-hidden="true"></i>
+              </div>
+              <div class="core-label">KROT AI</div>
+            </div>
+            <!-- Pulse effect -->
+            <div class="core-pulse"></div>
+            <div class="core-pulse core-pulse-2"></div>
+          </div>
+
+          <!-- Integration Items Grid -->
+          <div class="integrations-grid">
+
+            <!-- 1C -->
+            <div class="integration-item" data-aos="fade-up" data-aos-delay="100">
+              <div class="integration-connector">
+                <div class="connector-line"></div>
+                <div class="connector-dot"></div>
+              </div>
+              <div class="integration-card glass">
+                <div class="integration-icon integration-icon-orange">
+                  <i class="bi bi-calculator-fill" aria-hidden="true"></i>
+                </div>
+                <h4>1C/ERP</h4>
+                <p>Accounting, personnel, documents</p>
+              </div>
+            </div>
+
+            <!-- HR Systems -->
+            <div class="integration-item" data-aos="fade-up" data-aos-delay="150">
+              <div class="integration-connector">
+                <div class="connector-line"></div>
+                <div class="connector-dot"></div>
+              </div>
+              <div class="integration-card glass">
+                <div class="integration-icon integration-icon-blue">
+                  <i class="bi bi-people-fill" aria-hidden="true"></i>
+                </div>
+                <h4>HR Systems</h4>
+                <p>SAP HCM, Workday, Bitrix</p>
+              </div>
+            </div>
+
+            <!-- Access Control -->
+            <div class="integration-item" data-aos="fade-up" data-aos-delay="200">
+              <div class="integration-connector">
+                <div class="connector-line"></div>
+                <div class="connector-dot"></div>
+              </div>
+              <div class="integration-card glass">
+                <div class="integration-icon integration-icon-green">
+                  <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+                </div>
+                <h4>Access Control</h4>
+                <p>Access and time control</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Integration Features -->
+        <div class="row g-4 mt-5">
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="integration-feature glass">
+              <div class="feature-icon">
+                <i class="bi bi-plug-fill" aria-hidden="true"></i>
+              </div>
+              <h5>REST API</h5>
+              <p class="text-body-secondary mb-0">Open API for integration with any corporate systems</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="integration-feature glass">
+              <div class="feature-icon">
+                <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+              </div>
+              <h5>Bidirectional Exchange</h5>
+              <p class="text-body-secondary mb-0">Import data from systems and export investigation results</p>
+            </div>
+          </div>
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="integration-feature glass">
+              <div class="feature-icon">
+                <i class="bi bi-gear-fill" aria-hidden="true"></i>
+              </div>
+              <h5>Customization</h5>
+              <p class="text-body-secondary mb-0">Connector setup tailored to your infrastructure specifics</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+          <a href="#contact" class="btn btn-outline-primary rounded-pill px-4 scrollto">
+            Discuss Integration <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </div>
+    </section><!-- End Integrations Section -->
+
+    <!-- ======= FAQ Section ======= -->
+    <section id="faq" class="section-dark section-padding">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Common Questions</h2>
+          <p class="text-body-secondary">Answers to popular questions about KROT AI</p>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="faq-decoration faq-decoration-1">?</div>
+        <div class="faq-decoration faq-decoration-2">?</div>
+
+        <div class="row justify-content-center position-relative z-1">
+          <div class="col-lg-10">
+            <div class="accordion" id="faqAccordion">
+
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">
+                    How secure is our data??
+                  </button>
+                </h2>
+                <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    We offer on-premise deployment — the system runs entirely on your servers. Data never leaves your security perimeter. All communications are encrypted, access is strictly role-based.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="150">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">
+                    Where will the AI physically run??
+                  </button>
+                </h2>
+                <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    For on-premise implementation, AI models are deployed on your company servers. For pilot projects, work in a secure cloud with all security requirements and NDA is possible.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">
+                    Is dedicated staff needed to operate the system??
+                  </button>
+                </h2>
+                <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    No. The system is designed for use by your existing HSE team. The interface is intuitive, and we provide training as part of implementation. One specialist can handle multiple investigations simultaneously.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="250">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">
+                    Can the system be used across multiple sites??
+                  </button>
+                </h2>
+                <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Yes. Full implementation license allows using KROT AI at all company sites. Unified knowledge base helps identify systemic issues and trends across the organization.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5" aria-expanded="false" aria-controls="faq-5">
+                    What do you need from us for a pilot??
+                  </button>
+                </h2>
+                <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    To launch a pilot project, you need: select 3-10 incidents to investigate, provide basic regulations and instructions, assign a responsible person from the company. We take care of everything else.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item" data-aos="fade-up" data-aos-delay="350">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-6" aria-expanded="false" aria-controls="faq-6">
+                    What types of incidents can be investigated??
+                  </button>
+                </h2>
+                <div id="faq-6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    KROT AI is suitable for investigating a wide range of incidents: workplace accidents, equipment failures, process violations, near-miss incidents, environmental incidents. The system adapts to your industry specifics — oil & gas, metallurgy, chemicals, manufacturing, energy, and others.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End FAQ Section -->
+
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="section-dark section-padding">
+      <!-- Background Effects -->
+      <div class="contact-bg-pattern" aria-hidden="true"></div>
+      <div class="contact-glow-orb contact-glow-orb-1" aria-hidden="true"></div>
+      <div class="contact-glow-orb contact-glow-orb-2" aria-hidden="true"></div>
+      <div class="contact-glow-orb contact-glow-orb-3" aria-hidden="true"></div>
+
+      <div class="container position-relative" style="z-index: 1;">
+
+        <div class="section-header text-center" data-aos="fade-up">
+          <span class="section-badge">
+            <i class="bi bi-chat-square-dots me-2"></i>Contact Us
+          </span>
+          <h2 class="mt-3">Get Started with KROT AI</h2>
+          <p class="text-body-secondary mx-auto" style="max-width: 600px;">
+            Submit a request and our team will contact you within a business day to discuss details
+          </p>
+        </div>
+
+        <div class="row g-4 g-lg-5 mt-2">
+
+          <!-- Contact Info Column -->
+          <div class="col-lg-5" data-aos="fade-right" data-aos-delay="100">
+            <div class="contact-info-card-unified">
+              <!-- Decorative Elements -->
+              <div class="contact-card-glow"></div>
+              <div class="contact-card-grid"></div>
+
+              <!-- Header with Live Status -->
+              <div class="contact-card-header">
+                <div class="contact-live-indicator">
+                  <span class="contact-live-dot"></span>
+                  <span class="contact-live-text">Online</span>
+                </div>
+                <div class="contact-header-content">
+                  <div class="contact-avatar-wrapper">
+                    <div class="contact-avatar-ring"></div>
+                    <div class="contact-avatar-main">
+                      <i class="bi bi-headset"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="contact-card-title">Team KROT AI</h4>
+                    <p class="contact-card-subtitle">Ready to help with implementation</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stats Grid -->
+              <div class="contact-stats-grid">
+                <div class="contact-stat-item">
+                  <div class="contact-stat-icon">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                  </div>
+                  <div class="contact-stat-data">
+                    <span class="contact-stat-number">&lt;2h</span>
+                    <span class="contact-stat-text">Response time</span>
+                  </div>
+                </div>
+                <div class="contact-stat-item">
+                  <div class="contact-stat-icon">
+                    <i class="bi bi-emoji-smile-fill"></i>
+                  </div>
+                  <div class="contact-stat-data">
+                    <span class="contact-stat-number">98%</span>
+                    <span class="contact-stat-text">Satisfied</span>
+                  </div>
+                </div>
+                <div class="contact-stat-item">
+                  <div class="contact-stat-icon">
+                    <i class="bi bi-building"></i>
+                  </div>
+                  <div class="contact-stat-data">
+                    <span class="contact-stat-number">50+</span>
+                    <span class="contact-stat-text">Clients</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Methods -->
+              <div class="contact-methods">
+                <a href="mailto:info@1safety.ru" class="contact-method contact-method-email">
+                  <div class="contact-method-icon">
+                    <i class="bi bi-envelope-fill"></i>
+                  </div>
+                  <div class="contact-method-info">
+                    <span class="contact-method-label">Email us</span>
+                    <span class="contact-method-value">info@1safety.ru</span>
+                  </div>
+                  <div class="contact-method-action">
+                    <i class="bi bi-arrow-right"></i>
+                  </div>
+                </a>
+
+                <div class="contact-method">
+                  <div class="contact-method-icon">
+                    <i class="bi bi-geo-alt-fill"></i>
+                  </div>
+                  <div class="contact-method-info">
+                    <span class="contact-method-label">Location</span>
+                    <span class="contact-method-value">Skolkovo, Moscow</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Skolkovo Badge -->
+              <div class="contact-badge-skolkovo">
+                <div class="skolkovo-badge-icon">
+                  <i class="bi bi-patch-check-fill"></i>
+                </div>
+                <div class="skolkovo-badge-content">
+                  <span class="skolkovo-badge-title">Skolkovo Resident</span>
+                  <span class="skolkovo-badge-text">Official status</span>
+                </div>
+                <div class="skolkovo-badge-verified">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+              </div>
+
+              <!-- Social Footer -->
+              <div class="contact-social-footer">
+                <span class="contact-social-text">Our social media</span>
+                <div class="contact-social-buttons">
+                  <a href="#" class="contact-social-btn" aria-label="Telegram">
+                    <i class="bi bi-telegram"></i>
+                  </a>
+                  <a href="#" class="contact-social-btn" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Column -->
+          <div class="col-lg-7" data-aos="fade-left" data-aos-delay="200">
+            <div class="contact-form-card">
+              <div class="contact-form-glow"></div>
+
+              <form id="contact-form" class="contact-form" novalidate>
+
+                <!-- Web3Forms Configuration -->
+                <input type="hidden" name="access_key" value="ee51fa89-1b2b-4b65-9a9e-63916da3d731">
+                <input type="hidden" name="subject" value="New request from KROT AI website">
+                <input type="hidden" name="from_name" value="KROT AI Website">
+
+                <!-- Botcheck for spam protection (must be hidden) -->
+                <input type="checkbox" name="botcheck" class="d-none" style="display: none;" tabindex="-1" autocomplete="off">
+
+                <!-- Interest Selector - Horizontal -->
+                <div class="form-section">
+                  <label class="form-section-label">
+                    <span class="form-section-label-icon"><i class="bi bi-cursor-fill"></i></span>
+                    Select inquiry type
+                  </label>
+                  <div class="interest-grid">
+                    <div class="interest-item">
+                      <input type="radio" name="interest" id="interest-demo" value="demo" class="interest-input" checked>
+                      <label for="interest-demo" class="interest-btn">
+                        <span class="interest-btn-icon"><i class="bi bi-play-circle-fill"></i></span>
+                        <span class="interest-btn-text">Demo</span>
+                      </label>
+                    </div>
+                    <div class="interest-item">
+                      <input type="radio" name="interest" id="interest-pilot" value="pilot" class="interest-input">
+                      <label for="interest-pilot" class="interest-btn">
+                        <span class="interest-btn-icon"><i class="bi bi-lightning-fill"></i></span>
+                        <span class="interest-btn-text">Pilot</span>
+                      </label>
+                    </div>
+                    <div class="interest-item">
+                      <input type="radio" name="interest" id="interest-consult" value="consult" class="interest-input">
+                      <label for="interest-consult" class="interest-btn">
+                        <span class="interest-btn-icon"><i class="bi bi-chat-dots-fill"></i></span>
+                        <span class="interest-btn-text">Consultation</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Form Fields - Enhanced -->
+                <div class="form-section">
+                  <div class="form-fields-grid">
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-person-fill"></i></div>
+                        <input type="text" class="form-input" id="contact-name" name="name" placeholder="Your Name" required>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                      <span class="form-error-text">Enter your name</span>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-building"></i></div>
+                        <input type="text" class="form-input" id="contact-company" name="company" placeholder="Company" required>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                      <span class="form-error-text">Enter your company</span>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <input type="email" class="form-input" id="contact-email" name="email" placeholder="Email" required>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                      <span class="form-error-text">Enter a valid email</span>
+                    </div>
+
+                    <div class="form-field-wrapper">
+                      <div class="form-field-enhanced">
+                        <div class="form-field-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <input type="tel" class="form-input" id="contact-phone" name="phone" placeholder="Phone">
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                    </div>
+
+                    <div class="form-field-wrapper form-field-full">
+                      <div class="form-field-enhanced form-field-textarea">
+                        <div class="form-field-icon"><i class="bi bi-chat-text-fill"></i></div>
+                        <textarea class="form-input form-textarea" id="contact-message" name="message" placeholder="Tell us about your task (optional)" rows="3"></textarea>
+                        <div class="form-field-focus-line"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- hCaptcha Spam Protection -->
+                <div class="form-section">
+                  <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+                </div>
+
+                <!-- Submit Section - Enhanced -->
+                <div class="form-submit-section">
+                  <button type="submit" class="submit-btn-premium" id="contact-submit-btn">
+                    <span class="submit-btn-bg"></span>
+                    <span class="submit-btn-content">
+                      <span class="submit-btn-text">
+                        Submit Request
+                        <i class="bi bi-arrow-right"></i>
+                      </span>
+                      <span class="submit-btn-loading">
+                        <span class="submit-spinner"></span>
+                        Sending...
+                      </span>
+                      <span class="submit-btn-success">
+                        <i class="bi bi-check2"></i>
+                        Sent!
+                      </span>
+                    </span>
+                  </button>
+
+                  <p class="form-consent">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    By clicking the button, you agree to the
+                    <a href="privacy.html">privacy policy</a>
+                  </p>
+                </div>
+
+              </form>
+
+              <!-- Success State -->
+              <div class="contact-success-state" id="contact-success">
+                <div class="contact-success-icon">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <h3 class="contact-success-title">Request sent!</h3>
+                <p class="contact-success-text">
+                  Thank you for reaching out. Our team will contact you shortly.
+                </p>
+                <button type="button" class="btn btn-outline-light mt-4" id="contact-reset-btn">
+                  <i class="bi bi-arrow-left me-2"></i>Send another
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container py-5">
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-logo mb-3">KROT AI</div>
+          <p class="text-body-secondary mb-3">
+            AI platform for digital incident investigation. Skolkovo Resident.
+          </p>
+          <div class="social-links d-flex gap-2">
+            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="mb-3">Navigation</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#hero" class="scrollto">Home</a></li>
+            <li><a href="#solution" class="scrollto">Solution</a></li>
+            <li><a href="#advantages" class="scrollto">Benefits</a></li>
+            <li><a href="#how-it-works" class="scrollto">How It Works</a></li>
+            <li><a href="#pricing" class="scrollto">Packages</a></li>
+            <li><a href="#faq" class="scrollto">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="mb-3">Legal Information</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+          <h5 class="mb-3 mt-4">Contact</h5>
+          <ul class="footer-links list-unstyled">
+            <li class="text-body-secondary">Moscow, Skolkovo Innovation Center</li>
+            <li><a href="mailto:info@1safety.ru">info@1safety.ru</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="mb-3">Status</h5>
+          <p class="text-body-secondary mb-2">Innovation center resident</p>
+          <span class="badge bg-primary-subtle text-primary">Skolkovo</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom bg-body-tertiary">
+      <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="text-body-secondary">
+          &copy; 2025 KROT AI. All rights reserved
+        </div>
+        <div class="text-body-secondary">
+          <a href="https://1safety.ru" class="text-body-secondary">1safety.ru</a>
+        </div>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="../assets/vendor/aos/aos.js"></script>
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="../assets/js/main.js"></script>
+  <!-- Internationalization -->
+  <script src="../assets/js/i18n.js"></script>
+  <!-- Web3Forms Client Script (hCaptcha integration) -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+
+</body>
+
+</html>

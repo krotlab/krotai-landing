@@ -87,7 +87,6 @@
   display: flex;
   align-items: center;
   height: 100%;
-  margin-left: 1rem;
 }
 
 .theme-switch {
@@ -304,6 +303,370 @@ input:not(:checked) + .slider .moon-icon {
 @media (min-width: 992px) {
   .navbar-toggler {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Language Toggle (Modern Segmented Control)
+   ========================================================================== */
+
+.lang-toggle {
+  --toggle-padding: 4px;
+  --toggle-option-width: 36px;
+  --toggle-option-height: 28px;
+  --toggle-gap: 2px;
+  --toggle-radius: 20px;
+
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: var(--toggle-option-width) var(--toggle-option-width);
+  gap: var(--toggle-gap);
+  padding: var(--toggle-padding);
+  background: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--toggle-radius);
+}
+
+.lang-toggle-option {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--toggle-option-width);
+  height: var(--toggle-option-height);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bs-secondary-color);
+  border-radius: calc(var(--toggle-radius) - var(--toggle-padding));
+  transition: color 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lang-toggle-option:hover:not(.active) {
+  color: var(--bs-body-color);
+}
+
+.lang-toggle-option.active {
+  color: var(--bs-emphasis-color);
+  cursor: default;
+}
+
+/* Sliding indicator */
+.lang-toggle-indicator {
+  position: absolute;
+  z-index: 1;
+  top: var(--toggle-padding);
+  left: var(--toggle-padding);
+  width: var(--toggle-option-width);
+  height: var(--toggle-option-height);
+  background: var(--bs-body-bg);
+  border-radius: calc(var(--toggle-radius) - var(--toggle-padding));
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Move indicator to right when first option (RU) is NOT active */
+.lang-toggle-option:first-child:not(.active) ~ .lang-toggle-indicator {
+  transform: translateX(calc(var(--toggle-option-width) + var(--toggle-gap)));
+}
+
+/* Subtle hover effect on container */
+.lang-toggle:hover {
+  border-color: color-mix(in srgb, var(--krot-accent) 30%, var(--bs-border-color));
+}
+
+/* Focus styles */
+.lang-toggle-option:focus-visible {
+  outline: 2px solid var(--krot-accent);
+  outline-offset: 1px;
+}
+
+/* Light theme refinements */
+[data-bs-theme="light"] .lang-toggle {
+  background: color-mix(in srgb, var(--bs-body-bg) 50%, var(--bs-tertiary-bg));
+}
+
+[data-bs-theme="light"] .lang-toggle-indicator {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+/* ==========================================================================
+   Mobile Header Controls (Language + Theme + Burger)
+   ========================================================================== */
+
+.mobile-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.mobile-lang-btn,
+.mobile-theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--bs-body-color);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-lang-btn:hover,
+.mobile-lang-btn:focus,
+.mobile-theme-btn:hover {
+  color: var(--krot-accent);
+  background: var(--krot-accent-bg-subtle);
+}
+
+.mobile-lang-btn .bi,
+.mobile-theme-btn .bi {
+  font-size: 1.25rem;
+}
+
+/* Mobile theme button icon switching */
+.mobile-theme-btn .icon-dark {
+  display: none;
+}
+
+[data-bs-theme="light"] .mobile-theme-btn .icon-light {
+  display: none;
+}
+
+[data-bs-theme="light"] .mobile-theme-btn .icon-dark {
+  display: block;
+}
+
+/* ==========================================================================
+   Language Suggestion Banner (Floating Card Style)
+   ========================================================================== */
+
+.lang-banner {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1100;
+  max-width: 380px;
+  transform: translateY(20px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.3s ease;
+}
+
+.lang-banner.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lang-banner.hiding {
+  transform: translateY(20px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lang-banner-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 1rem;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 10px 25px -5px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+/* Gradient accent line at top */
+.lang-banner-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--krot-accent), var(--krot-accent-light, #60a5fa));
+  border-radius: 0 0 3px 3px;
+}
+
+.lang-banner-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.lang-banner-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--krot-accent-bg-subtle), transparent);
+  border: 1px solid var(--krot-accent-bg-subtle);
+  color: var(--krot-accent);
+  font-size: 1.375rem;
+  flex-shrink: 0;
+}
+
+.lang-banner-text {
+  flex: 1;
+  min-width: 0;
+  padding-right: 1.5rem;
+}
+
+.lang-banner-title {
+  display: block;
+  font-weight: 600;
+  color: var(--bs-emphasis-color);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  margin-bottom: 0.25rem;
+}
+
+.lang-banner-subtitle {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--bs-secondary-color);
+  line-height: 1.5;
+}
+
+.lang-banner-actions {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.lang-banner-accept {
+  flex: 1;
+  font-weight: 600;
+  padding: 0.625rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.lang-banner-dismiss {
+  padding: 0.625rem 1rem;
+  color: var(--bs-secondary-color);
+  border-color: var(--bs-border-color);
+}
+
+.lang-banner-dismiss:hover {
+  background: var(--bs-tertiary-bg);
+  border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+}
+
+.lang-banner-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--bs-tertiary-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.875rem;
+}
+
+.lang-banner-close:hover {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+
+/* Mobile: Bottom sheet style */
+@media (max-width: 575.98px) {
+  .lang-banner {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    max-width: none;
+    transform: translateY(100%);
+  }
+
+  .lang-banner.show {
+    transform: translateY(0);
+  }
+
+  .lang-banner.hiding {
+    transform: translateY(100%);
+  }
+
+  .lang-banner-content {
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: none;
+    padding: 1.25rem 1rem 1.5rem;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .lang-banner-content::before {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    background: var(--bs-border-color);
+    border-radius: 4px;
+    top: 0.5rem;
+  }
+
+  .lang-banner-header {
+    margin-top: 0.5rem;
+  }
+
+  .lang-banner-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+    border-radius: 10px;
+  }
+
+  .lang-banner-title {
+    font-size: 0.9375rem;
+  }
+
+  .lang-banner-subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .lang-banner-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .lang-banner-actions .btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+  }
+
+  .lang-banner-close {
+    top: 0.625rem;
+    right: 0.625rem;
   }
 }
 
