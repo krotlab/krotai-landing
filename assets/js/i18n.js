@@ -96,8 +96,12 @@
 
   /**
    * Russian-speaking locales (includes CIS countries)
+   * ru - русский, uk - украинский, be - белорусский,
+   * kk - казахский, ky - киргизский, uz - узбекский, tg - таджикский,
+   * tk - туркменский, hy - армянский, az - азербайджанский,
+   * ro - молдавский (румынский), ka - грузинский
    */
-  const russianLocales = ['ru', 'uk', 'be', 'kk', 'ky', 'uz', 'tg'];
+  const russianLocales = ['ru', 'uk', 'be', 'kk', 'ky', 'uz', 'tg', 'tk', 'hy', 'az', 'ro', 'ka'];
 
   /**
    * Check if user likely prefers English based on browser settings
@@ -234,7 +238,7 @@
     } else if (currentLang === 'en' && shouldSuggestRussian()) {
       targetLang = 'ru';
       bannerContent = {
-        title: 'Просмотреть на русском?',
+        title: 'Продолжить на русском?',
         subtitle: 'Язык вашего браузера — русский',
         accept: 'Перейти на русский',
         dismiss: 'Stay in English'
@@ -334,33 +338,30 @@
     const currentLang = getCurrentLang();
     const savedLang = getSavedLang();
 
-    // If user has saved preference and is on wrong version — redirect
-    // (This handles deep-linking edge case)
+    // If user has saved preference but landed on different version (e.g., shared link)
+    // Don't auto-redirect — just update preference to match current page
     if (savedLang && savedLang !== currentLang) {
-      // Only auto-redirect if user explicitly chose a language before
-      // Don't redirect if this is their first visit to a direct /en/ link
-      const isDirectEnLink = currentLang === 'en' && !getSavedLang();
-      if (!isDirectEnLink) {
-        // User has preference but landed on wrong version
-        // This could be a bookmark or shared link — don't auto-redirect
-        // Just update the preference to match current
-        saveLang(currentLang);
-      }
-    }
-
-    // If user came directly to /en/ — save that preference
-    if (currentLang === 'en' && !savedLang) {
-      saveLang('en');
+      saveLang(currentLang);
     }
 
     // Initialize switcher buttons
     initLangSwitcher();
 
-    // Show language banner for first-time non-Russian visitors (with delay)
-    if (!savedLang && getCurrentLang() === 'ru') {
-      setTimeout(() => {
-        showLanguageBanner();
-      }, CONFIG.bannerDelay);
+    // Show language banner for first-time visitors if browser language doesn't match page language
+    // Works both ways: RU page → suggest EN, EN page → suggest RU
+    if (!savedLang) {
+      const shouldShowBanner =
+        (currentLang === 'ru' && shouldSuggestEnglish()) ||
+        (currentLang === 'en' && shouldSuggestRussian());
+
+      if (shouldShowBanner) {
+        setTimeout(() => {
+          showLanguageBanner();
+        }, CONFIG.bannerDelay);
+      } else {
+        // Browser language matches page language — save preference silently
+        saveLang(currentLang);
+      }
     }
   }
 
