@@ -1,13 +1,5 @@
-# robots.txt for KROT AI (1safety.ru)
-
 User-agent: *
 Allow: /
 
-# Disallow service directories
-Disallow: /assets/vendor/
-
-# Sitemap location
+# Sitemap
 Sitemap: https://1safety.ru/sitemap.xml
-
-# Crawl-delay for polite crawling
-Crawl-delay: 1

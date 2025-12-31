@@ -1,21 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Главная страница -->
   <url>
     <loc>https://1safety.ru/</loc>
-    <lastmod>2025-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://1safety.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1safety.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1safety.ru/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+
+  <url>
+    <loc>https://1safety.ru/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://1safety.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1safety.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1safety.ru/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Политика конфиденциальности -->
   <url>
     <loc>https://1safety.ru/privacy.html</loc>
-    <lastmod>2025-12-18</lastmod>
-    <changefreq>yearly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://1safety.ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1safety.ru/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1safety.ru/privacy.html"/>
+    <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
+
+  <url>
+    <loc>https://1safety.ru/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://1safety.ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1safety.ru/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1safety.ru/privacy.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <!-- Условия использования -->
   <url>
     <loc>https://1safety.ru/terms.html</loc>
-    <lastmod>2025-12-18</lastmod>
-    <changefreq>yearly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://1safety.ru/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1safety.ru/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1safety.ru/terms.html"/>
+    <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
+
+  <url>
+    <loc>https://1safety.ru/en/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://1safety.ru/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://1safety.ru/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://1safety.ru/terms.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
 </urlset>

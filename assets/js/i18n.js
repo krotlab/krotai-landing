@@ -165,12 +165,57 @@
     return newPath + window.location.search + window.location.hash;
   }
 
+  // =========================================================================
+  // Scroll Position Preservation
+  // =========================================================================
+
+  const SCROLL_KEY = 'krot_scroll_position';
+
+  /**
+   * Save current scroll position before language switch
+   */
+  function saveScrollPosition() {
+    try {
+      const scrollData = {
+        y: window.scrollY,
+        timestamp: Date.now()
+      };
+      sessionStorage.setItem(SCROLL_KEY, JSON.stringify(scrollData));
+    } catch (e) {
+      // Silently fail
+    }
+  }
+
+  /**
+   * Restore scroll position after page load (if recently saved)
+   */
+  function restoreScrollPosition() {
+    try {
+      const data = sessionStorage.getItem(SCROLL_KEY);
+      if (!data) return;
+
+      const scrollData = JSON.parse(data);
+      // Only restore if saved within last 5 seconds (recent language switch)
+      if (Date.now() - scrollData.timestamp < 5000) {
+        // Wait for page to fully render
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: scrollData.y, behavior: 'instant' });
+        });
+      }
+      // Clear after use
+      sessionStorage.removeItem(SCROLL_KEY);
+    } catch (e) {
+      // Silently fail
+    }
+  }
+
   /**
    * Navigate to different language version
    * @param {string} lang
    */
   function switchToLang(lang) {
     saveLang(lang);
+    saveScrollPosition(); // Preserve scroll position
     const newUrl = buildLangUrl(lang);
 
     if (newUrl !== window.location.pathname + window.location.search + window.location.hash) {
@@ -208,6 +253,45 @@
         switchToLang(targetLang);
       });
     });
+  }
+
+  // =========================================================================
+  // UI: Language Toggle Tooltips
+  // =========================================================================
+
+  /**
+   * Initialize tooltips on language toggle elements
+   */
+  function initLangTooltips() {
+    const currentLang = getCurrentLang();
+
+    // Desktop toggle tooltip
+    const langToggle = document.querySelector('.lang-toggle');
+    if (langToggle) {
+      const tooltipText = currentLang === 'ru'
+        ? 'Switch language'
+        : 'Сменить язык';
+
+      langToggle.setAttribute('title', tooltipText);
+
+      // If Bootstrap tooltips are available, initialize them
+      if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+        new bootstrap.Tooltip(langToggle, {
+          placement: 'bottom',
+          trigger: 'hover'
+        });
+      }
+    }
+
+    // Mobile language button tooltip
+    const mobileLangBtn = document.querySelector('.mobile-lang-btn');
+    if (mobileLangBtn) {
+      const tooltipText = currentLang === 'ru'
+        ? 'Switch to English'
+        : 'Перейти на русский';
+
+      mobileLangBtn.setAttribute('title', tooltipText);
+    }
   }
 
   // =========================================================================
@@ -338,14 +422,18 @@
     const currentLang = getCurrentLang();
     const savedLang = getSavedLang();
 
+    // Restore scroll position if coming from language switch
+    restoreScrollPosition();
+
     // If user has saved preference but landed on different version (e.g., shared link)
     // Don't auto-redirect — just update preference to match current page
     if (savedLang && savedLang !== currentLang) {
       saveLang(currentLang);
     }
 
-    // Initialize switcher buttons
+    // Initialize switcher buttons and tooltips
     initLangSwitcher();
+    initLangTooltips();
 
     // Show language banner for first-time visitors if browser language doesn't match page language
     // Works both ways: RU page → suggest EN, EN page → suggest RU
