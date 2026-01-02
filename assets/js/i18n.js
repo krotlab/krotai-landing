@@ -197,10 +197,22 @@
       const scrollData = JSON.parse(data);
       // Only restore if saved within last 5 seconds (recent language switch)
       if (Date.now() - scrollData.timestamp < 5000) {
-        // Wait for page to fully render
-        requestAnimationFrame(() => {
+        // Wait for page to fully render (preloader, AOS, fonts, images)
+        const doRestore = () => {
           window.scrollTo({ top: scrollData.y, behavior: 'instant' });
-        });
+        };
+
+        // Try multiple strategies for best reliability:
+        // 1. After window.load (images, fonts loaded)
+        // 2. Plus small delay for preloader fade-out and AOS init
+        if (document.readyState === 'complete') {
+          // Page already loaded, just wait for preloader/AOS
+          setTimeout(doRestore, 150);
+        } else {
+          window.addEventListener('load', () => {
+            setTimeout(doRestore, 150);
+          }, { once: true });
+        }
       }
       // Clear after use
       sessionStorage.removeItem(SCROLL_KEY);
