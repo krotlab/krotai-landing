@@ -32,68 +32,7 @@
   <link href="../assets/css/base.css" rel="stylesheet">
   <link href="../assets/css/layout.css" rel="stylesheet">
   <link href="../assets/css/components.css" rel="stylesheet">
-
-  <style>
-    .legal-page {
-      padding-top: 120px;
-      padding-bottom: 80px;
-      min-height: 100vh;
-    }
-    .legal-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .legal-content h1 {
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, var(--krot-accent) 0%, var(--krot-accent-light) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .legal-content .last-updated {
-      color: var(--bs-secondary-color);
-      margin-bottom: 2.5rem;
-      font-size: 0.9rem;
-    }
-    .legal-content h2 {
-      font-size: 1.5rem;
-      margin-top: 2.5rem;
-      margin-bottom: 1rem;
-      color: var(--bs-heading-color);
-    }
-    .legal-content h3 {
-      font-size: 1.2rem;
-      margin-top: 1.5rem;
-      margin-bottom: 0.75rem;
-      color: var(--bs-heading-color);
-    }
-    .legal-content p,
-    .legal-content li {
-      color: var(--bs-body-color);
-      line-height: 1.8;
-    }
-    .legal-content ul {
-      padding-left: 1.5rem;
-    }
-    .legal-content li {
-      margin-bottom: 0.5rem;
-    }
-    .legal-content a {
-      color: var(--krot-accent);
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-      color: var(--bs-secondary-color);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .back-link:hover {
-      color: var(--krot-accent);
-    }
-  </style>
+  <link href="../assets/css/legal.css" rel="stylesheet">
 </head>
 
 <body>
@@ -104,6 +43,15 @@
       <div class="container">
         <a class="navbar-brand" href="/en/">KROT AI</a>
         <div class="d-flex align-items-center gap-3 ms-auto">
+          <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-checkbox" aria-label="Toggle theme">
+              <input type="checkbox" id="theme-checkbox" class="theme-checkbox">
+              <div class="slider round">
+                <i class="bi bi-sun-fill sun-icon"></i>
+                <i class="bi bi-moon-stars-fill moon-icon"></i>
+              </div>
+            </label>
+          </div>
           <div class="lang-toggle" role="group" aria-label="Language selection">
             <a href="/privacy.html" class="lang-toggle-option" hreflang="ru">RU</a>
             <span class="lang-toggle-option active" aria-current="page">EN</span>
@@ -225,7 +173,7 @@
             AI platform for digital incident investigation. Skolkovo resident.
           </p>
           <div class="social-links d-flex gap-2">
-            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="https://t.me/upsafety" aria-label="Telegram" target="_blank" rel="noopener"><i class="bi bi-telegram"></i></a>
             <a href="https://www.linkedin.com/company/krotai" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
@@ -274,6 +222,8 @@
 
   <!-- Vendor JS Files -->
   <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- Main JS (Theme Switcher) -->
+  <script src="../assets/js/main.js"></script>
   <!-- Internationalization -->
   <script src="../assets/js/i18n.js"></script>
 

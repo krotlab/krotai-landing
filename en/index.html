@@ -76,7 +76,6 @@
   <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- KROT AI Styles -->
   <link href="../assets/css/variables.css" rel="stylesheet">
@@ -100,13 +99,8 @@
           <a href="/" class="mobile-lang-btn" aria-label="Switch to Russian">
             <i class="bi bi-globe2"></i>
           </a>
-          <label class="mobile-theme-btn" for="theme-checkbox-mobile" aria-label="Toggle theme">
-            <input type="checkbox" id="theme-checkbox-mobile" class="theme-checkbox visually-hidden">
-            <i class="bi bi-sun-fill icon-light"></i>
-            <i class="bi bi-moon-stars-fill icon-dark"></i>
-          </label>
           <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvas" aria-controls="navbarOffcanvas" aria-label="Open menu">
-            <i class="bi bi-list text-white fs-2"></i>
+            <i class="bi bi-list text-body-emphasis fs-2"></i>
           </button>
         </div>
 
@@ -165,7 +159,7 @@
   <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarOffcanvas" aria-labelledby="navbarOffcanvasLabel">
     <div class="offcanvas-header border-bottom border-secondary">
       <h5 class="offcanvas-title text-gradient" id="navbarOffcanvasLabel">KROT AI</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
       <ul class="navbar-nav">
@@ -189,6 +183,18 @@
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#contact">Contact</a>
+        </li>
+        <li class="nav-item mt-3 d-flex align-items-center justify-content-between">
+          <span class="text-body-secondary">Theme</span>
+          <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-checkbox-mobile" aria-label="Toggle theme">
+              <input type="checkbox" id="theme-checkbox-mobile" class="theme-checkbox">
+              <div class="slider round">
+                <i class="bi bi-sun-fill sun-icon"></i>
+                <i class="bi bi-moon-stars-fill moon-icon"></i>
+              </div>
+            </label>
+          </div>
         </li>
         <li class="nav-item mt-3">
           <a class="btn btn-primary rounded-pill w-100" href="#contact">Request Demo</a>
@@ -305,8 +311,8 @@
                     <div class="demo-step-line"></div>
                   </div>
                   <div class="demo-step-content">
-                    <strong>AI Interviews</strong>
-                    <small>Context-aware adaptive questions</small>
+                    <strong>Voice Interview with Participants</strong>
+                    <small>Adaptive questions, interview protocol</small>
                   </div>
                   <div class="demo-step-status">
                     <i class="bi bi-check-lg"></i>
@@ -318,8 +324,8 @@
                     <div class="demo-step-line"></div>
                   </div>
                   <div class="demo-step-content">
-                    <strong>Cause Tree (3 levels)</strong>
-                    <small>Ishikawa, 5 Why — automated</small>
+                    <strong>AI Root Cause Generation (3 levels)</strong>
+                    <small>Ishikawa, 5 Why, cause tree</small>
                   </div>
                   <div class="demo-step-status">
                     <i class="bi bi-check-lg"></i>
@@ -330,8 +336,8 @@
                     <div class="demo-step-number">4</div>
                   </div>
                   <div class="demo-step-content">
-                    <strong>Ready Report</strong>
-                    <small>Company standard format</small>
+                    <strong>AI Report Generation</strong>
+                    <small>Conclusions, recommendations, measures</small>
                   </div>
                   <div class="demo-step-status">
                     <i class="bi bi-check-lg"></i>
@@ -492,8 +498,8 @@
                         <i class="bi bi-chat-dots-fill"></i>
                       </div>
                       <div>
-                        <h4>Smart Interviews</h4>
-                        <p class="mb-0 small text-body-secondary">AI conducts structured witness interviews, forming questions based on incident context and identifying information gaps.</p>
+                        <h4>Voice Interview</h4>
+                        <p class="mb-0 small text-body-secondary">KROT AI conducts structured witness interviews, forming questions based on incident context and identifying information gaps.</p>
                       </div>
                     </div>
                   </div>
@@ -749,7 +755,7 @@
                   <div class="step-icon-ring"></div>
                 </div>
                 <div class="hiw-step-content">
-                  <h4>AI Interview</h4>
+                  <h4>Voice Interview</h4>
                   <p>Adaptive questions to incident participants</p>
                 </div>
                 <div class="hiw-step-tags">
@@ -1810,7 +1816,7 @@
               <div class="contact-social-footer">
                 <span class="contact-social-text">Our social media</span>
                 <div class="contact-social-buttons">
-                  <a href="#" class="contact-social-btn" aria-label="Telegram">
+                  <a href="https://t.me/upsafety" target="_blank" rel="noopener" class="contact-social-btn" aria-label="Telegram">
                     <i class="bi bi-telegram"></i>
                   </a>
                   <a href="https://www.linkedin.com/company/krotai" target="_blank" rel="noopener" class="contact-social-btn" aria-label="LinkedIn">
@@ -1984,7 +1990,7 @@
             AI platform for digital incident investigation. Skolkovo Resident.
           </p>
           <div class="social-links d-flex gap-2">
-            <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="https://t.me/upsafety" aria-label="Telegram" target="_blank" rel="noopener"><i class="bi bi-telegram"></i></a>
             <a href="https://www.linkedin.com/company/krotai" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
@@ -2041,7 +2047,6 @@
   <!-- Vendor JS Files -->
   <script src="../assets/vendor/aos/aos.js"></script>
   <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
 
   <!-- Main JS File -->
   <script src="../assets/js/main.js"></script>
