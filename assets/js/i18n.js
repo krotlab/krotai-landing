@@ -188,6 +188,7 @@
 
   /**
    * Restore scroll position after page load (if recently saved)
+   * Also handles smooth transition overlay fade-out
    */
   function restoreScrollPosition() {
     try {
@@ -196,21 +197,38 @@
 
       const scrollData = JSON.parse(data);
       // Only restore if saved within last 5 seconds (recent language switch)
-      if (Date.now() - scrollData.timestamp < 5000) {
-        // Wait for page to fully render (preloader, AOS, fonts, images)
-        const doRestore = () => {
+      const isRecentSwitch = Date.now() - scrollData.timestamp < 5000;
+
+      if (isRecentSwitch) {
+        // Create overlay immediately (visible from start for seamless transition)
+        const overlay = document.createElement('div');
+        overlay.className = 'lang-transition-overlay active';
+        document.body.appendChild(overlay);
+
+        const doRestoreAndFade = () => {
+          // Restore scroll position instantly
           window.scrollTo({ top: scrollData.y, behavior: 'instant' });
+
+          // Fade out overlay
+          requestAnimationFrame(() => {
+            overlay.classList.add('fade-in');
+            overlay.classList.remove('active');
+
+            // Remove overlay after transition
+            setTimeout(() => {
+              if (overlay.parentNode) {
+                overlay.parentNode.removeChild(overlay);
+              }
+            }, 300);
+          });
         };
 
-        // Try multiple strategies for best reliability:
-        // 1. After window.load (images, fonts loaded)
-        // 2. Plus small delay for preloader fade-out and AOS init
+        // Wait for page to fully render
         if (document.readyState === 'complete') {
-          // Page already loaded, just wait for preloader/AOS
-          setTimeout(doRestore, 150);
+          setTimeout(doRestoreAndFade, 50);
         } else {
           window.addEventListener('load', () => {
-            setTimeout(doRestore, 150);
+            setTimeout(doRestoreAndFade, 50);
           }, { once: true });
         }
       }
@@ -222,16 +240,29 @@
   }
 
   /**
-   * Navigate to different language version
+   * Navigate to different language version with smooth transition
    * @param {string} lang
    */
   function switchToLang(lang) {
     saveLang(lang);
-    saveScrollPosition(); // Preserve scroll position
+    saveScrollPosition();
     const newUrl = buildLangUrl(lang);
 
     if (newUrl !== window.location.pathname + window.location.search + window.location.hash) {
-      window.location.href = newUrl;
+      // Create and show transition overlay for smooth fade
+      const overlay = document.createElement('div');
+      overlay.className = 'lang-transition-overlay';
+      document.body.appendChild(overlay);
+
+      // Trigger fade-in
+      requestAnimationFrame(() => {
+        overlay.classList.add('active');
+      });
+
+      // Navigate after fade completes
+      setTimeout(() => {
+        window.location.href = newUrl;
+      }, 250);
     }
   }
 
