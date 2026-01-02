@@ -243,11 +243,11 @@
    * Initialize language switcher buttons (desktop & mobile)
    */
   function initLangSwitcher() {
-    const switchers = document.querySelectorAll('.lang-switch');
     const currentLang = getCurrentLang();
 
+    // Handle .lang-switch buttons (old style)
+    const switchers = document.querySelectorAll('.lang-switch');
     switchers.forEach(switcher => {
-      // Update button text to show current language
       const currentLabel = switcher.querySelector('.lang-current');
       const targetLabel = switcher.querySelector('.lang-target');
 
@@ -258,10 +258,21 @@
         targetLabel.textContent = currentLang === 'ru' ? 'EN' : 'RU';
       }
 
-      // Handle click
       switcher.addEventListener('click', (e) => {
         e.preventDefault();
         const targetLang = currentLang === 'ru' ? 'en' : 'ru';
+        switchToLang(targetLang);
+      });
+    });
+
+    // Handle .lang-toggle-option links (new style toggle)
+    // Intercept clicks to save scroll position before navigation
+    const langToggleLinks = document.querySelectorAll('.lang-toggle-option[href], .mobile-lang-btn[href]');
+    langToggleLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        const targetLang = (href.includes('/en/') || href === '/en/' || href.endsWith('/en/')) ? 'en' : 'ru';
         switchToLang(targetLang);
       });
     });
