@@ -109,6 +109,35 @@
   color: var(--bs-secondary-color);
 }
 
+/* Hero Benefits List */
+#hero .hero-benefits {
+  max-width: 560px;
+  margin-bottom: 1rem;
+}
+
+#hero .hero-benefits li {
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+#hero .hero-benefits li i {
+  flex-shrink: 0;
+  margin-top: 0.2em;
+}
+
+/* Hero Description */
+#hero .hero-description {
+  font-size: clamp(0.9375rem, 1.6vw, 1.0625rem);
+  line-height: 1.7;
+  max-width: 560px;
+  color: var(--bs-secondary-color);
+  opacity: 0.9;
+}
+
 /* ==========================================================================
    Hero CTA Buttons
    ========================================================================== */

@@ -3229,6 +3229,34 @@
   font-size: 1.1rem;
 }
 
+/* Detailed Bento List (with descriptions) */
+.bento-list-detailed li {
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.bento-list-detailed li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bento-list-detailed li strong {
+  color: var(--bs-body-color);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.bento-list-detailed li span {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.bento-list-detailed li i {
+  margin-top: 0.15rem;
+}
+
 /* Secondary Cards */
 .bento-secondary {
   padding: 2rem;
