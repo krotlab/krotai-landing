@@ -98,12 +98,12 @@
 }
 
 .theme-switch input {
-  /* Скрываем визуально, но сохраняем для touch/click событий */
-  opacity: 0;
-  width: 0;
-  height: 0;
+  /* Визуально скрыт, но доступен для label for="..." */
   position: absolute;
-  pointer-events: none;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .slider {

@@ -68,6 +68,22 @@
     }
   });
 
+  // Explicit click handler for mobile (label→input may not work reliably)
+  document.addEventListener('click', function(e) {
+    const slider = e.target.closest('.slider');
+    if (slider) {
+      const label = slider.closest('.theme-switch');
+      if (label) {
+        const checkbox = label.querySelector('.theme-checkbox');
+        if (checkbox) {
+          // Toggle checkbox state
+          checkbox.checked = !checkbox.checked;
+          handleThemeChange(checkbox);
+        }
+      }
+    }
+  });
+
   /**
    * Navbar links active state on scroll
    */
