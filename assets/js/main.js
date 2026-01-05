@@ -61,26 +61,26 @@
   setTheme(currentTheme);
   syncThemeCheckboxes(currentTheme === 'dark');
 
-  // Event delegation for theme checkboxes
-  document.addEventListener('change', function(e) {
-    if (e.target.classList.contains('theme-checkbox')) {
-      handleThemeChange(e.target);
+  // Theme toggle: handle both click and change events
+  // Using click on wrapper for better mobile support
+  document.addEventListener('click', function(e) {
+    const themeSwitch = e.target.closest('.theme-switch');
+    if (themeSwitch) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const checkbox = themeSwitch.querySelector('.theme-checkbox');
+      if (checkbox) {
+        checkbox.checked = !checkbox.checked;
+        handleThemeChange(checkbox);
+      }
     }
   });
 
-  // Explicit click handler for mobile (label→input may not work reliably)
-  document.addEventListener('click', function(e) {
-    const slider = e.target.closest('.slider');
-    if (slider) {
-      const label = slider.closest('.theme-switch');
-      if (label) {
-        const checkbox = label.querySelector('.theme-checkbox');
-        if (checkbox) {
-          // Toggle checkbox state
-          checkbox.checked = !checkbox.checked;
-          handleThemeChange(checkbox);
-        }
-      }
+  // Fallback: also listen to change events (for keyboard/accessibility)
+  document.addEventListener('change', function(e) {
+    if (e.target.classList.contains('theme-checkbox')) {
+      handleThemeChange(e.target);
     }
   });
 
