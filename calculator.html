@@ -1,4 +1,249 @@
-<!doctype html>
-<html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Калькулятор эффективности — KROT AI</title><meta name="description" content="Сценарная оценка трудозатрат на расследования происшествий и потенциального экономического эффекта."><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0f172a;--panel:#1e293b;--text:#f8fafc;--muted:#a9b8cb;--line:#36465c;--accent:#22d3ee;--button:#06b6d4;--ink:#082431;--secondary:#8b5cf6;--positive:#86efac;--negative:#fca5a5} html[data-theme=light]{color-scheme:light;--bg:#f4f8fc;--panel:#fff;--text:#152338;--muted:#51647a;--line:#d8e2ed;--accent:#087f99;--button:#087f99;--ink:#fff;--secondary:#7c3aed;--positive:#166534;--negative:#b91c1c} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} a{color:var(--accent);text-underline-offset:3px} a:hover{text-decoration:underline} .wrap{max-width:1120px;padding:0 24px;margin:auto} header{border-bottom:1px solid var(--line);background:var(--panel)} nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px!important;padding-bottom:12px!important} .brand{font-weight:850;font-size:23px;letter-spacing:.03em;text-decoration:none;color:var(--accent)} .navlinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap} button,.button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 14px;text-decoration:none} .button.primary{background:var(--button);color:var(--ink);border-color:transparent;font-weight:700;display:inline-block} :focus-visible{outline:3px solid var(--accent);outline-offset:3px} main{padding-top:48px!important;padding-bottom:48px!important} .eyebrow{font-weight:700;color:var(--accent);font-size:13px;letter-spacing:.07em;text-transform:uppercase} h1{font-size:clamp(30px,5vw,52px);line-height:1.13;letter-spacing:-.035em;margin:12px 0 16px;max-width:850px} h2{font-size:21px;line-height:1.3;margin:0 0 16px} p{margin:0 0 14px} .intro{font-size:18px;color:var(--muted);max-width:780px} .notice{border-left:3px solid var(--accent);padding:10px 14px;margin:22px 0;background:var(--panel);border-radius:0 9px 9px 0;color:var(--muted)} .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start} .panel{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:24px;min-width:0} .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap} .reset{font-size:13px;padding:6px 10px} .field{margin:0 0 16px} label{font-weight:650;display:block;margin-bottom:6px} input{display:block;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:18px;font-variant-numeric:tabular-nums;padding:9px 12px} input[aria-invalid=true]{border-color:var(--negative)} small,.muted{color:var(--muted);font-size:13px;display:block} small{margin-top:5px} .metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px} .metric{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0} .metric span{display:block;font-size:13px;color:var(--muted);min-height:40px} .metric output{display:block;font-weight:750;font-size:clamp(19px,2.4vw,27px);line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin-top:8px} .metric.highlight{border-color:var(--accent)} .positive{color:var(--positive)} .negative{color:var(--negative)} .chart{margin:24px 0 0}.bartrack{height:13px;background:var(--bg);border-radius:8px;overflow:hidden;margin:6px 0 14px}.bar{height:100%;width:100%;background:#8798b0;border-radius:8px}.bar.after{background:linear-gradient(90deg,var(--button),var(--secondary))} .foot{margin-top:20px} .foot p,.foot li{color:var(--muted);font-size:14px}.foot ul{padding-left:20px}.cta{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.cta p{max-width:680px;color:var(--muted);margin:0} footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}.footerlinks{display:flex;gap:16px;flex-wrap:wrap} .error{color:var(--negative);font-weight:600} [hidden]{display:none!important}@media(max-width:750px){.grid{grid-template-columns:1fr}.wrap{padding-left:16px;padding-right:16px}.panel{padding:18px}main{padding-top:30px!important}.navlinks{gap:9px}.metric span{min-height:0}}@media(max-width:360px){.metrics{grid-template-columns:1fr}}</style></head>
-<body><header><nav class="wrap" aria-label="KROT AI"><a class="brand" href="index.html">KROT AI</a><div class="navlinks"><a href="index.html">На главную</a><a href="en/calculator.html" hreflang="en">EN</a><button type="button" id="theme">Сменить тему</button></div></nav></header>
-<main class="wrap"><div class="eyebrow">KROT AI / Экономика внедрения</div><h1>Калькулятор эффективности расследований</h1><p class="intro">Оцените, сколько времени может высвободить автоматизация расследований происшествий и какой экономический потенциал она создаёт для вашего предприятия.</p><p class="notice">Все начальные значения — условный пример, а не подтверждённые показатели или тарифы KROT AI. Измените их под своё предприятие.</p><div class="grid"><section class="panel" aria-labelledby="input-title"><div class="top"><h2 id="input-title">Параметры расчёта</h2><button class="reset" id="reset" type="button">Сбросить пример</button></div><div class="field"><label for="cases">Расследований в год</label><input id="cases" type="number" min="0" max="100000" step="1" value="50" inputmode="decimal" aria-describedby="cases-hint" required><small id="cases-hint">Количество завершённых расследований, подходящих для автоматизации.</small></div><div class="field"><label for="people">Участников на расследование</label><input id="people" type="number" min="1" max="1000" step="1" value="3" inputmode="decimal" aria-describedby="people-hint" required><small id="people-hint">Среднее число специалистов, участвующих в одном расследовании.</small></div><div class="field"><label for="hours">Часов на одного участника</label><input id="hours" type="number" min="0" max="100000" step="any" value="24" inputmode="decimal" aria-describedby="hours-hint" required><small id="hours-hint">Средние суммарные часы работы одного специалиста на одно расследование.</small></div><div class="field"><label for="rate">Полная стоимость часа, ₽</label><input id="rate" type="number" min="0" max="10000000" step="any" value="1500" inputmode="decimal" aria-describedby="rate-hint" required><small id="rate-hint">Включая оплату труда и начисления, если они учитываются в вашей модели.</small></div><div class="field"><label for="reduction">Предполагаемое сокращение трудозатрат, %</label><input id="reduction" type="number" min="0" max="100" step="any" value="30" inputmode="decimal" aria-describedby="reduction-hint" required><small id="reduction-hint">Ваша гипотеза для проверки в пилоте; не измеренный результат.</small></div><div class="field"><label for="initial">Разовые расходы на внедрение, ₽</label><input id="initial" type="number" min="0" max="1000000000000" step="any" value="300000" inputmode="decimal" aria-describedby="initial-hint" required><small id="initial-hint">Оценка единовременных затрат, включая настройку и обучение.</small></div><div class="field"><label for="annual">Годовые расходы на эксплуатацию, ₽</label><input id="annual" type="number" min="0" max="1000000000000" step="any" value="120000" inputmode="decimal" aria-describedby="annual-hint" required><small id="annual-hint">Оценка лицензий, сопровождения и инфраструктуры.</small></div><p class="error" id="error" role="alert" hidden>Проверьте значения: введите числа в допустимых пределах.</p></section><section class="panel" aria-labelledby="results-title"><h2 id="results-title">Результаты за год</h2><div class="metrics" aria-live="polite"><div class="metric"><span id="label-base">Текущая стоимость трудозатрат</span><output id="base" aria-labelledby="label-base">—</output></div><div class="metric"><span id="label-freed">Высвобождаемое время</span><output id="freed" aria-labelledby="label-freed" data-unit="ч">—</output></div><div class="metric"><span id="label-gross">Стоимостной потенциал высвобождаемого времени</span><output id="gross" aria-labelledby="label-gross">—</output></div><div class="metric highlight"><span id="label-net">Годовой эффект за вычетом эксплуатации</span><output id="net" aria-labelledby="label-net">—</output></div><div class="metric"><span id="label-first">Эффект первого года с учётом внедрения</span><output id="first" aria-labelledby="label-first">—</output></div><div class="metric"><span id="label-pay">Простой расчётный срок окупаемости</span><output id="pay" aria-labelledby="label-pay" data-unit="мес." data-none="Не достигается" data-noinitial="Нет начальных затрат">—</output></div></div><div class="chart"><span class="muted">До автоматизации</span><div class="bartrack" aria-hidden="true"><div class="bar" id="barBefore"></div></div><span class="muted">После автоматизации (сценарий)</span><div class="bartrack" aria-hidden="true"><div class="bar after" id="barAfter"></div></div></div><p class="muted">Это сценарная оценка, а не гарантия результата или сокращения денежных расходов. Высвобождённое время имеет экономическую ценность, но может не приводить к снижению фонда оплаты труда. Не учтены сроки запуска, налоги, дисконтирование, риски и иные эффекты. Значения предполагают полный год эксплуатации; эффект необходимо подтвердить пилотом.</p></section></div><section class="panel foot"><h2>Как считаем</h2><ul><li>Текущие трудозатраты = расследования × участники × часы одного участника × стоимость часа.</li><li>Потенциал = текущая стоимость трудозатрат × предполагаемое сокращение / 100.</li><li>Годовой эффект = потенциал − годовые расходы; эффект первого года = годовой эффект − разовые расходы.</li><li>Окупаемость = разовые расходы / положительный годовой эффект × 12 месяцев. При неположительном годовом эффекте окупаемость не достигается.</li></ul><p>Расчёт выполняется только в браузере: страница не отправляет введённые значения, не сохраняет их и не содержит сторонних скриптов. Сам сайт может обрабатывать технические данные согласно политике.</p><p><a href="privacy.html">Политика в отношении обработки персональных данных</a></p></section><section class="panel cta"><div><h2>Проверить предположения на пилоте</h2><p>Обсудим критерии оценки и подход к проверке экономического эффекта на ваших кейсах. Для связи используйте корпоративную почту.</p></div><a class="button primary" href="mailto:info@1safety.ru">info@1safety.ru</a></section></main><footer><div class="wrap footerlinks"><span>© KROT AI</span><a href="company.html">Реквизиты компании</a><a href="privacy.html">Политика в отношении обработки персональных данных</a><a href="terms.html">Условия использования</a></div></footer><script>(() => { "use strict"; const keys=['cases','people','hours','rate','reduction','initial','annual']; const ids=Object.fromEntries(keys.map(k=>[k,document.getElementById(k)])); const defaults=[50,3,24,1500,30,300000,120000]; const locale=document.documentElement.lang==='ru'?'ru-RU':'en-GB'; const money=new Intl.NumberFormat(locale,{style:'currency',currency:'RUB',maximumFractionDigits:0}); const number=new Intl.NumberFormat(locale,{maximumFractionDigits:1}); const $=id=>document.getElementById(id); const outputs=['base','freed','gross','net','first','pay']; function calculate(cases,people,hours,rate,reduction,initial,annual){const currentHours=cases*people*hours;const base=currentHours*rate;const freed=currentHours*reduction/100;const gross=base*reduction/100;const net=gross-annual;return {base,freed,gross,net,first:net-initial,pay:net>0?initial/net*12:null,after:base-gross};} function update(){const valid=keys.map(k=>{const el=ids[k];const ok=el.value!==''&&Number.isFinite(el.valueAsNumber)&&el.validity.valid;el.setAttribute('aria-invalid',String(!ok));return ok;});$('error').hidden=valid.every(Boolean);if(!valid.every(Boolean)){outputs.forEach(k=>{$(k).textContent='—';$(k).classList.remove('positive','negative')});$('barBefore').style.width='0%';$('barAfter').style.width='0%';return;}const values=keys.map(k=>ids[k].valueAsNumber);const r=calculate(...values);for(const k of ['base','gross','net','first']){$(k).textContent=money.format(r[k]);} $('freed').textContent=number.format(r.freed)+' '+$('freed').dataset.unit; $('pay').textContent=r.pay===null?$('pay').dataset.none:values[5]===0?$('pay').dataset.noinitial:number.format(r.pay)+' '+$('pay').dataset.unit;for(const k of ['net','first']){$(k).classList.toggle('negative',r[k]<0);$(k).classList.toggle('positive',r[k]>0);} $('barBefore').style.width=r.base>0?'100%':'0%';$('barAfter').style.width=(r.base>0?100*r.after/r.base:0)+'%';} keys.forEach(k=>ids[k].addEventListener('input',update));$('reset').addEventListener('click',()=>{keys.forEach((k,i)=>ids[k].value=defaults[i]);update();}); const mq=window.matchMedia('(prefers-color-scheme: light)');document.documentElement.dataset.theme=mq.matches?'light':'dark';$('theme').addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';});update();})();</script></body></html>
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="ru"><head><meta charset="utf-8"/><meta content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Калькулятор проактивной безопасности — KROT AI</title><meta content="Сценарная оценка эффекта анализа выявленных нарушений и предупреждения производственных происшествий." name="description"/><meta content="no-referrer" name="referrer"/><link href="assets/img/favicon.png" rel="icon"/><link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"/><link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/><link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet"/><link href="assets/css/variables.css?v=20260105d" rel="stylesheet"/><link href="assets/css/base.css?v=20260105d" rel="stylesheet"/><link href="assets/css/layout.css?v=20260105d" rel="stylesheet"/><link href="assets/css/components.css?v=20260105d" rel="stylesheet"/><link href="https://1safety.ru/calculator.html" hreflang="ru" rel="alternate"/><link href="https://1safety.ru/en/calculator.html" hreflang="en" rel="alternate"/><link href="https://1safety.ru/calculator.html" hreflang="x-default" rel="alternate"/><link href="https://1safety.ru/calculator.html" rel="canonical"/><script>try { const t=localStorage.getItem('theme'); if(t==='light'||t==='dark')document.documentElement.dataset.bsTheme=t; } catch(e) {}</script><style>
+/* Calculator page — uses the site's existing design tokens and components. */
+body.krot-calc { background:var(--bs-body-bg); }
+.krot-calc #header {padding:0;}
+.krot-calc #header .navbar {padding-top:1rem!important;padding-bottom:1rem!important;}
+.krot-calc #header .navbar-nav .nav-link {padding:.5rem .55rem;margin:0;font-size:.88rem;white-space:nowrap;}
+@media (min-width:992px) and (max-width:1199.98px) { .krot-calc #header .container {max-width:100%;padding-inline:1.25rem;} .krot-calc #header .navbar-nav .nav-link{padding:.4rem .3rem;font-size:.78rem;} .krot-calc #header .navbar .btn-primary{padding:.5rem .7rem;font-size:.8rem;} .krot-calc #header .navbar-nav .nav-item{margin-left:0!important;} }
+.krot-calc .calc-shell {position:relative; isolation:isolate; padding: 126px 0 64px; background:radial-gradient(ellipse at 10% 12%,rgba(6,182,212,.13),transparent 40%),radial-gradient(ellipse at 95% 58%,rgba(139,92,246,.11),transparent 43%),var(--krot-gradient-hero);}
+.krot-calc .calc-shell:before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--bs-border-color) 1px,transparent 1px),linear-gradient(90deg,var(--bs-border-color) 1px,transparent 1px);background-size:48px 48px;opacity:.12;mask-image:linear-gradient(#000,transparent 90%);}
+.krot-calc .calc-intro {max-width:930px;margin:0 auto 32px;text-align:center;}
+.krot-calc .calc-kicker {display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border:1px solid var(--krot-glass-border);border-radius:50rem;color:var(--krot-accent);background:var(--krot-accent-bg-subtle);font-size:.82rem;font-weight:650;letter-spacing:.035em;text-transform:uppercase;}
+.krot-calc .calc-intro h1 {font-size:clamp(2rem,4vw,3.55rem);font-weight:800;line-height:1.13;letter-spacing:-.03em;margin:1.05rem 0;}
+.krot-calc .calc-intro .intro {max-width:780px;margin:0 auto 1.4rem;font-size:1.08rem;color:var(--bs-secondary-color);}
+.krot-calc .notice {display:flex;align-items:flex-start;gap:.65rem;background:var(--krot-glass-bg);border:1px solid var(--krot-glass-border);border-left:3px solid var(--krot-accent);border-radius:.85rem;padding:1rem 1.25rem;color:var(--bs-secondary-color);font-size:.9rem;text-align:left;margin:0 0 1.4rem;}
+.krot-calc .notice i{color:var(--krot-accent);flex-shrink:0;}
+.krot-calc .calc-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:1.5rem;}
+.krot-calc .calc-panel {position:relative;min-width:0;background:var(--krot-glass-bg-stronger);border:1px solid var(--krot-glass-border);border-radius:1.5rem;padding:clamp(1.1rem,2.4vw,1.8rem);box-shadow:var(--bs-box-shadow-sm);overflow:hidden;}
+.krot-calc .calc-panel:before {content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--krot-gradient-accent);}
+.krot-calc .calc-panel h2 {font-size:1.23rem;font-weight:750;margin:0 0 1.25rem;line-height:1.35;}
+.krot-calc .calc-top {display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.krot-calc .calc-top h2{margin:0;}
+.krot-calc .calc-panel h2 i {color:var(--krot-accent);margin-right:.45rem;}
+.krot-calc .calc-field{margin:0 0 1.12rem;}
+.krot-calc .calc-field label{display:block;color:var(--bs-emphasis-color);font-weight:600;font-size:.94rem;margin-bottom:.4rem;}
+.krot-calc .calc-field small{display:block;color:var(--bs-secondary-color);font-size:.79rem;line-height:1.45;margin-top:.4rem;}
+.krot-calc .calc-field input{width:100%;padding:.68rem .85rem;font-size:1.02rem;border:1px solid var(--bs-border-color);border-radius:.8rem;color:var(--bs-body-color);background:var(--bs-body-bg);font-variant-numeric:tabular-nums;}
+.krot-calc .calc-field input:focus{border-color:var(--krot-accent);box-shadow:0 0 0 .2rem var(--bs-focus-ring-color);outline:none;}
+.krot-calc .calc-field input[aria-invalid=true]{border-color:var(--bs-danger);}
+.krot-calc .error {color:var(--bs-danger);font-size:.9rem;margin:0;}
+.krot-calc .calc-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}
+.krot-calc .calc-metric {display:flex;flex-direction:column;justify-content:space-between;gap:.65rem;min-height:110px;border:1px solid var(--bs-border-color);border-radius:1rem;background:var(--bs-body-bg);padding:1rem;}
+.krot-calc .calc-metric.highlight {background:var(--krot-accent-bg-subtle);border-color:var(--krot-accent);}
+.krot-calc .calc-metric span {color:var(--bs-secondary-color);font-size:.82rem;line-height:1.35;}
+.krot-calc .calc-metric output {font-weight:800;font-size:clamp(1.2rem,2vw,1.8rem);letter-spacing:-.035em;color:var(--bs-emphasis-color);line-height:1.14;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+.krot-calc .calc-metric output.positive{color:var(--bs-success-text-emphasis);}
+.krot-calc .calc-metric output.negative{color:var(--bs-danger-text-emphasis);}
+.krot-calc .calc-chart {margin-top:1.6rem;}
+.krot-calc .muted {font-size:.86rem;color:var(--bs-secondary-color);line-height:1.6;}
+.krot-calc .bartrack {height:13px;border-radius:20px;overflow:hidden;background:var(--bs-tertiary-bg);margin:.35rem 0 .9rem;}
+.krot-calc .bar {height:100%;background:#94a3b8;border-radius:20px;transition:width .2s ease;width:0;}
+.krot-calc .bar.after {background:var(--krot-gradient-accent);}
+.krot-calc .calc-foot,.krot-calc .calc-cta{margin-top:1.5rem;}
+.krot-calc .calc-foot li{margin-bottom:.55rem;color:var(--bs-secondary-color);}
+.krot-calc .calc-foot p,.krot-calc .calc-cta p{color:var(--bs-secondary-color);margin-bottom:.65rem;}
+.krot-calc .calc-cta {display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;}
+.krot-calc .calc-cta>div{flex:1 1 400px;}
+.krot-calc .calc-cta h2{margin-bottom:.5rem;}
+.krot-calc .calc-cta p{margin:0;}
+.krot-calc .calc-cta .btn{white-space:normal;overflow-wrap:anywhere;}
+@media(max-width:767.98px){.krot-calc .calc-shell{padding:105px 0 36px;}.krot-calc .calc-grid{grid-template-columns:1fr;gap:1rem;}.krot-calc .calc-intro{margin-bottom:1.2rem;}.krot-calc .calc-panel{border-radius:1.15rem;}.krot-calc .calc-metric{padding:.8rem;min-height:105px;}.krot-calc .calc-metric output{font-size:1.3rem;}.krot-calc .calc-foot,.krot-calc .calc-cta{margin-top:1rem;}}
+@media(max-width:360px){.krot-calc .calc-metrics{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){.krot-calc .bar{transition:none;}}
+
+.krot-calc .calc-subtitle{font-size:1rem;font-weight:700;color:var(--bs-emphasis-color);margin:1.45rem 0 .85rem;padding-top:.85rem;border-top:1px solid var(--bs-border-color);line-height:1.4;} .krot-calc .calc-top+.calc-subtitle,.krot-calc #results-title+div>.calc-subtitle:first-child{margin-top:0;padding-top:0;border-top:0;} .krot-calc .calc-metric:last-child:nth-child(odd){grid-column:1/-1;} .krot-calc .calc-metric output{font-size:clamp(1.05rem,2vw,1.65rem);}
+</style></head><body class="krot-calc"><header class="fixed-top header-scrolled" id="header">
+<nav class="navbar navbar-expand-lg py-3">
+<div class="container">
+<a class="navbar-brand" href="index.html">KROT AI</a>
+<!-- Mobile Controls (visible on < lg) -->
+<div class="mobile-header-controls d-lg-none">
+<a aria-label="Switch to English" class="mobile-lang-btn" href="en/calculator.html">
+<i class="bi bi-globe2"></i>
+</a>
+<button aria-controls="navbarOffcanvas" aria-label="Открыть меню" class="navbar-toggler border-0" data-bs-target="#navbarOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list text-body-emphasis fs-2"></i>
+</button>
+</div>
+<!-- Desktop Navigation (visible on lg+) -->
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+<li class="nav-item">
+<a class="nav-link" href="index.html#hero">Главная</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#solution">Решение</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#advantages">Преимущества</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#how-it-works">Как работает</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#pricing">Пакеты</a>
+</li>
+<li class="nav-item">
+<a aria-current="page" class="nav-link active" href="calculator.html">Калькулятор</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#faq">FAQ</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#contact">Контакты</a>
+</li>
+<li class="nav-item ms-lg-3">
+<div class="theme-switch-wrapper">
+<label aria-label="Переключить тему" class="theme-switch" for="theme-checkbox">
+<input class="theme-checkbox" id="theme-checkbox" type="checkbox"/>
+<div class="slider round">
+<i class="bi bi-sun-fill sun-icon"></i>
+<i class="bi bi-moon-stars-fill moon-icon"></i>
+</div>
+</label>
+</div>
+</li>
+<li class="nav-item ms-lg-2">
+<div aria-label="Выбор языка" class="lang-toggle" role="group">
+<span aria-current="page" class="lang-toggle-option active">RU</span>
+<a class="lang-toggle-option" href="en/calculator.html" hreflang="en">EN</a>
+<span class="lang-toggle-indicator"></span>
+</div>
+</li>
+<li class="nav-item ms-lg-3">
+<a class="btn btn-primary rounded-pill" href="index.html#contact">Запросить пилот</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+</header><div aria-labelledby="navbarOffcanvasLabel" class="offcanvas offcanvas-end" id="navbarOffcanvas" tabindex="-1">
+<div class="offcanvas-header border-bottom border-secondary">
+<h5 class="offcanvas-title text-gradient" id="navbarOffcanvasLabel">KROT AI</h5>
+<button aria-label="Закрыть" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<ul class="navbar-nav">
+<li class="nav-item">
+<a class="nav-link" href="index.html#hero">Главная</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#solution">Решение</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#advantages">Преимущества</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#how-it-works">Как работает</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#pricing">Пакеты</a>
+</li>
+<li class="nav-item">
+<a aria-current="page" class="nav-link active" href="calculator.html">Калькулятор</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#faq">FAQ</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#contact">Контакты</a>
+</li>
+<li class="nav-item mt-3 d-flex align-items-center justify-content-between">
+<span class="text-body-secondary">Тема</span>
+<div class="theme-switch-wrapper">
+<label aria-label="Переключить тему" class="theme-switch" for="theme-checkbox-mobile">
+<input class="theme-checkbox" id="theme-checkbox-mobile" type="checkbox"/>
+<div class="slider round">
+<i class="bi bi-sun-fill sun-icon"></i>
+<i class="bi bi-moon-stars-fill moon-icon"></i>
+</div>
+</label>
+</div>
+</li>
+<li class="nav-item mt-3">
+<a class="btn btn-primary rounded-pill w-100" href="index.html#contact">Запросить пилот</a>
+</li>
+</ul>
+</div>
+</div><main class="calc-shell"><div class="container"><div class="calc-intro"><div class="calc-kicker"><i aria-hidden="true" class="bi bi-shield-check"></i> KROT AI / Проактивная безопасность</div><h1>Калькулятор эффективности <span class="text-gradient">проактивной безопасности</span></h1><p class="intro">Оцените потенциал анализа выявленных нарушений и опасных ситуаций: от экономии времени специалистов до снижения риска происшествий и связанных с ними потерь.</p></div><p class="notice"><i aria-hidden="true" class="bi bi-info-circle"></i>Все исходные значения — условный сценарий, а не статистика, нормативы, тарифы или подтверждённые результаты KROT AI. Замените их данными вашего предприятия. Если нет обоснованной оценки риска, установите вероятность или снижение риска равными нулю.</p><div class="calc-grid"><section aria-labelledby="input-title" class="calc-panel"><div class="calc-top"><h2 id="input-title"><i aria-hidden="true" class="bi bi-sliders"></i>Параметры расчёта</h2><button class="btn btn-outline-primary btn-sm rounded-pill" id="reset" type="button">Сбросить пример</button></div><h3 class="calc-subtitle">1. Объём и трудозатраты анализа</h3><div class="calc-field"><label for="violations">Выявленных нарушений и опасных ситуаций в год</label><input aria-describedby="violations-hint" id="violations" inputmode="decimal" max="10000000" min="0" required="" step="1" type="number" value="1000"/><small id="violations-hint">Уникальные случаи, без повторного учёта одного нарушения.</small></div><div class="calc-field"><label for="coverage">Доля случаев для углублённого анализа, %</label><input aria-describedby="coverage-hint" id="coverage" inputmode="decimal" max="100" min="0" required="" step="any" type="number" value="20"/><small id="coverage-hint">Введите 100%, если анализируются все выявленные случаи.</small></div><div class="calc-field"><label for="hours">Человеко-часов на анализ одного случая</label><input aria-describedby="hours-hint" id="hours" inputmode="decimal" max="100000" min="0" required="" step="any" type="number" value="4"/><small id="hours-hint">Суммарные трудозатраты всех специалистов, а не длительность календарного периода.</small></div><div class="calc-field"><label for="rate">Полная стоимость человеко-часа, ₽</label><input aria-describedby="rate-hint" id="rate" inputmode="decimal" max="10000000" min="0" required="" step="any" type="number" value="1500"/><small id="rate-hint">С учётом оплаты труда и начислений.</small></div><div class="calc-field"><label for="reduction">Предполагаемое сокращение трудозатрат, %</label><input aria-describedby="reduction-hint" id="reduction" inputmode="decimal" max="100" min="0" required="" step="any" type="number" value="30"/><small id="reduction-hint">Гипотеза для проверки в пилоте на сопоставимых задачах.</small></div><h3 class="calc-subtitle">2. Сценарий предупреждения происшествий</h3><div class="calc-field"><label for="prob">Вероятность перерастания в происшествие, %</label><input aria-describedby="prob-hint" id="prob" inputmode="decimal" max="100" min="0" required="" step="any" type="number" value="2"/><small id="prob-hint">Средняя вероятность для отобранного случая в течение 12 месяцев при действующем подходе, без дополнительного эффекта КРОТ AI.</small></div><div class="calc-field"><label for="riskReduction">Предполагаемое относительное снижение риска, %</label><input aria-describedby="riskReduction-hint" id="riskReduction" inputmode="decimal" max="100" min="0" required="" step="any" type="number" value="25"/><small id="riskReduction-hint">Дополнительный эффект реально выполненных мероприятий по сравнению с текущим подходом. Не процент устранённых нарушений.</small></div><div class="calc-field"><label for="loss">Средний экономический ущерб от происшествия, ₽</label><input aria-describedby="loss-hint" id="loss" inputmode="decimal" max="1000000000000" min="0" required="" step="any" type="number" value="500000"/><small id="loss-hint">Например, простой, ремонт, потери продукции. Не стоимость жизни или здоровья; без повторного учёта трудозатрат анализа.</small></div><h3 class="calc-subtitle">3. Затраты</h3><div class="calc-field"><label for="initial">Разовые затраты на внедрение, ₽</label><input aria-describedby="initial-hint" id="initial" inputmode="decimal" max="1000000000000" min="0" required="" step="any" type="number" value="300000"/><small id="initial-hint">Условные затраты на запуск, настройку, обучение.</small></div><div class="calc-field"><label for="annual">Дополнительные годовые расходы, ₽</label><input aria-describedby="annual-hint" id="annual" inputmode="decimal" max="1000000000000" min="0" required="" step="any" type="number" value="120000"/><small id="annual-hint">Лицензии, инфраструктура, сопровождение и дополнительные затраты на реализацию мероприятий.</small></div><p class="error" hidden="" id="error" role="alert">Проверьте значения: введите числа в допустимых пределах.</p></section><section aria-labelledby="results-title" class="calc-panel"><h2 id="results-title"><i aria-hidden="true" class="bi bi-graph-up-arrow"></i>Результаты по годовому объёму нарушений</h2><div aria-live="polite"><h3 class="calc-subtitle">Эффективность анализа</h3><div class="calc-metrics"><div class="calc-metric"><span id="label-selected">Случаев для углублённого анализа</span><output aria-labelledby="label-selected" id="selected">—</output></div><div class="calc-metric"><span id="label-freed">Высвобождаемое время</span><output aria-labelledby="label-freed" data-unit="ч" id="freed">—</output></div><div class="calc-metric"><span id="label-gross">Стоимостной потенциал высвобождаемого времени</span><output aria-labelledby="label-gross" id="gross">—</output></div><div class="calc-metric"><span id="label-laborNet">Эффект только от трудозатрат за вычетом годовых расходов</span><output aria-labelledby="label-laborNet" id="laborNet">—</output></div></div><h3 class="calc-subtitle">Профилактический эффект — сценарий</h3><div class="calc-metrics"><div class="calc-metric"><span id="label-before">Ожидаемые происшествия при текущем подходе</span><output aria-labelledby="label-before" id="before">—</output></div><div class="calc-metric"><span id="label-after">Ожидаемые происшествия после мероприятий</span><output aria-labelledby="label-after" id="after">—</output></div><div class="calc-metric highlight"><span id="label-prevented">Потенциально предотвращённые происшествия (мат. ожидание)</span><output aria-labelledby="label-prevented" id="prevented">—</output></div><div class="calc-metric"><span id="label-avoided">Ожидаемые предотвращённые экономические потери</span><output aria-labelledby="label-avoided" id="avoided">—</output></div></div><div class="calc-chart"><span class="muted">Ожидаемые происшествия при текущем подходе</span><div aria-hidden="true" class="bartrack"><div class="bar" id="barBefore"></div></div><span class="muted">После реализации дополнительных мероприятий</span><div aria-hidden="true" class="bartrack"><div class="bar after" id="barAfter"></div></div></div><h3 class="calc-subtitle">Совокупная экономика</h3><div class="calc-metrics"><div class="calc-metric highlight"><span id="label-net">Совокупный годовой эффект за вычетом расходов</span><output aria-labelledby="label-net" id="net">—</output></div><div class="calc-metric"><span id="label-first">Совокупный эффект первого года</span><output aria-labelledby="label-first" id="first">—</output></div><div class="calc-metric"><span id="label-pay">Простой расчётный срок окупаемости</span><output aria-labelledby="label-pay" data-noinitial="Нет начальных затрат" data-none="Не достигается" data-unit="мес." id="pay">—</output></div></div></div><p class="muted mt-3 mb-0">Дробное число происшествий — математическое ожидание, не фактический прогноз для отдельного предприятия. Суммарный эффект не гарантирует денежной экономии: высвобождение времени не обязательно уменьшает фонд оплаты труда.</p></section></div><section class="calc-panel calc-foot"><h2>Методика и ограничения</h2><ul><li>Число анализируемых случаев = выявленные уникальные случаи × доля для углублённого анализа (округление до целого). Трудозатраты остальных случаев не учитываются.</li><li>Высвобождаемые часы = число анализируемых случаев × человеко-часы на случай × сокращение трудозатрат / 100. Стоимостной потенциал = высвобождаемые часы × стоимость часа.</li><li>Ожидаемые происшествия при текущем подходе = число анализируемых случаев × базовая вероятность / 100. После мероприятий = это значение × (1 − относительное снижение риска / 100). Разность — ожидаемое число потенциально предотвращённых происшествий.</li><li>Ожидаемые предотвращённые потери = ожидаемое число предотвращённых происшествий × средний экономический ущерб. Не складывайте риски нескольких нарушений, ведущих к одному событию: используйте непересекающиеся сценарии, иначе результат завышается.</li><li>Совокупный годовой эффект = стоимость высвобождаемого времени + ожидаемые предотвращённые потери − дополнительные годовые расходы. Эффект первого года = годовой эффект − разовые затраты. Окупаемость = разовые затраты / положительный годовой эффект × 12 месяцев.</li></ul><p>Расчёт предполагает стабильный годовой поток случаев, 12-месячный горизонт риска для каждого случая и полный год эксплуатации; это упрощённая оценка, а не прогноз фактических происшествий за календарный год. Не учтены сроки запуска, дисконтирование, налоги и неопределённость. Вероятность и относительное снижение риска требуют обоснования по данным предприятия и проверки пилотом. Анализ не заменяет устранение опасности или обязательное расследование происшествий.</p><p>Расчёт выполняется только в браузере. Параметры и результаты не отправляются и не сохраняются калькулятором. В браузере сохраняется только тема оформления; технические данные сайта могут обрабатываться согласно политике.</p><p><a href="privacy.html">Политика в отношении обработки персональных данных</a></p></section><section class="calc-panel calc-cta"><div><h2>Проверить эффект на пилоте</h2><p>Предлагаем согласовать выборку выявленных нарушений, критерии глубины анализа, трудозатраты и результативность мероприятий. Свяжитесь с командой KROT AI.</p></div><a class="btn btn-primary rounded-pill px-4 py-3" href="mailto:info@1safety.ru"><i aria-hidden="true" class="bi bi-envelope me-2"></i>info@1safety.ru</a></section></div></main><footer id="footer">
+<div class="container py-5">
+<div class="row g-4">
+<div class="col-lg-4 col-md-6">
+<div class="footer-logo mb-3">KROT AI</div>
+<p class="text-body-secondary mb-3">
+            ИИ-платформа для цифрового расследования происшествий. Резидент Сколково.
+          </p>
+<div class="social-links d-flex gap-2">
+<a aria-label="Telegram" href="https://t.me/upsafety" rel="noopener" target="_blank"><i class="bi bi-telegram"></i></a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/company/krotai" rel="noopener" target="_blank"><i class="bi bi-linkedin"></i></a>
+</div>
+</div>
+<div class="col-lg-2 col-md-6">
+<h5 class="mb-3">Навигация</h5>
+<ul class="footer-links list-unstyled">
+<li><a class="scrollto" href="index.html#hero">Главная</a></li>
+<li><a class="scrollto" href="index.html#solution">Решение</a></li>
+<li><a class="scrollto" href="index.html#advantages">Преимущества</a></li>
+<li><a class="scrollto" href="index.html#how-it-works">Как работает</a></li>
+<li><a class="scrollto" href="index.html#pricing">Пакеты</a></li>
+<li><a class="scrollto" href="index.html#faq">FAQ</a></li>
+<li><a href="calculator.html">Калькулятор</a></li></ul>
+</div>
+<div class="col-lg-3 col-md-6">
+<h5 class="mb-3">Правовая информация</h5>
+<ul class="footer-links list-unstyled">
+<li><a href="privacy.html">Политика конфиденциальности</a></li>
+<li><a href="terms.html">Условия использования</a></li>
+<li><a href="company.html">Реквизиты компании</a></li>
+</ul>
+<h5 class="mb-3 mt-4">Контакты</h5>
+<ul class="footer-links list-unstyled">
+<li class="text-body-secondary">ООО «КРОТ ЛАБ»</li>
+<li class="text-body-secondary">Москва, Россия</li>
+<li><a href="mailto:info@1safety.ru">info@1safety.ru</a></li>
+</ul>
+</div>
+<div class="col-lg-3 col-md-6">
+<h5 class="mb-3">Статус</h5>
+<div class="d-flex flex-column gap-3">
+<img alt="Резидент Сколково" class="align-self-start" height="50" src="assets/img/skolkovo.png"/>
+<img alt="МТК" class="align-self-start" height="50" src="assets/img/mtk.png"/>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-bottom bg-body-tertiary">
+<div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center">
+<div class="text-body-secondary">
+          © 2025 KROT AI. Все права защищены
+        </div>
+<div class="text-body-secondary">
+<a class="text-body-secondary" href="https://1safety.ru">1safety.ru</a>
+</div>
+</div>
+</div>
+</footer><script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script><script>(() => { "use strict";
+const keys=['violations','coverage','hours','rate','reduction','prob','riskReduction','loss','initial','annual'];
+const $=id=>document.getElementById(id); const ids=keys.map($);const defaults=ids.map(el=>el.defaultValue);
+const locale=document.documentElement.lang==='ru'?'ru-RU':'en-GB';
+const money=new Intl.NumberFormat(locale,{style:'currency',currency:'RUB',maximumFractionDigits:0});
+const number=new Intl.NumberFormat(locale,{maximumFractionDigits:2});
+const risk=new Intl.NumberFormat(locale,{maximumSignificantDigits:5});
+const outputs=['selected','freed','gross','laborNet','before','after','prevented','avoided','net','first','pay'];
+function calculate(n,coverage,hours,rate,reduction,prob,riskReduction,loss,initial,annual){
+ const selected=Math.round(n*coverage/100);const freed=selected*hours*reduction/100;const gross=freed*rate;
+ const before=selected*prob/100;const prevented=before*riskReduction/100;const after=before-prevented;const avoided=prevented*loss;
+ const net=gross+avoided-annual;return {selected,freed,gross,laborNet:gross-annual,before,after,prevented,avoided,net,first:net-initial,pay:net>0?initial/net*12:null};}
+function update(){const valid=ids.map(el=>{const ok=el.value!==''&&Number.isFinite(el.valueAsNumber)&&el.validity.valid;el.setAttribute('aria-invalid',String(!ok));return ok;}).every(Boolean);
+ $('error').hidden=valid;if(!valid){outputs.forEach(k=>{$(k).textContent='—';$(k).classList.remove('positive','negative')});$('barBefore').style.width='0%';$('barAfter').style.width='0%';return;}
+ const values=ids.map(el=>el.valueAsNumber);const r=calculate(...values);
+ for(const k of ['gross','laborNet','avoided','net','first'])$(k).textContent=money.format(r[k]);
+ $('selected').textContent=number.format(r.selected);$('freed').textContent=number.format(r.freed)+' '+$('freed').dataset.unit;
+ for(const k of ['before','after','prevented'])$(k).textContent=risk.format(r[k]);
+ $('pay').textContent=r.pay===null?$('pay').dataset.none:values[8]===0?$('pay').dataset.noinitial:number.format(r.pay)+' '+$('pay').dataset.unit;
+ for(const k of ['laborNet','net','first']){$(k).classList.toggle('negative',r[k]<0);$(k).classList.toggle('positive',r[k]>0);}
+ $('barBefore').style.width=r.before>0?'100%':'0%';$('barAfter').style.width=(r.before>0?100*r.after/r.before:0)+'%';}
+ ids.forEach(el=>el.addEventListener('input',update));$('reset').addEventListener('click',()=>{ids.forEach((el,i)=>el.value=defaults[i]);update();});
+ function syncTheme(){const dark=document.documentElement.dataset.bsTheme==='dark';document.querySelectorAll('.theme-checkbox').forEach(el=>el.checked=dark);}syncTheme();document.querySelectorAll('.theme-checkbox').forEach(el=>el.addEventListener('change',()=>{const t=el.checked?'dark':'light';document.documentElement.dataset.bsTheme=t;try{localStorage.setItem('theme',t)}catch(e){}syncTheme();}));update();})();</script></body></html>
